@@ -108,7 +108,7 @@ let S=mig({});try{const x=JSON.parse(localStorage.getItem(KEY));if(ok(x))S=mig(x
 let APP=null;const readApp=()=>{try{const x=JSON.parse(localStorage.getItem('hausifit_v1'));if(x&&(!APP||(x.ts||0)>=(APP.ts||0)))APP=x}catch{}};readApp();
 let cur=today(),undo=null,tt=0,view=['fitness','kalender','vision','todo'].includes(location.hash.slice(1))?location.hash.slice(1):'fitness',planen='kalender',mode='woche',ref=today(),filt='',tab=-1,sheet=null,mvg='',user=null,sync='lokal',ready=false,pt0=0,seen=today();
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
-const push=()=>{clearTimeout(pt0);if(!user||!ready)return;pt0=setTimeout(async()=>{try{const ts=S.ts;S.uid=user.uid;await FB.save(user.uid,JSON.stringify(S),ts);S.base=ts;keep();sync='ok'}catch(e){sync='fehler'}},900)};
+const push=()=>{clearTimeout(pt0);if(!user||!ready)return;pt0=setTimeout(async()=>{pt0=0;try{const ts=S.ts;S.uid=user.uid;await FB.save(user.uid,JSON.stringify(S),ts);S.base=ts;keep();sync='ok'}catch(e){sync='fehler'}},900)};
 const change=f=>{RA.post({t:'gut'});undo=JSON.stringify(S);f();LD=null;S.ts=Date.now();keep();push();draw();$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)};
 const val=(k,d=cur)=>S.days[d]?.[k]??0,put=(k,v,d=cur)=>{(S.days[d]??={})[k]=Math.round(v*100)/100};
 const week=(d=cur)=>WD.map((_,i)=>plus(d,i-wd(d))),month=d=>{const x=dt(d),n=new Date(x.getFullYear(),x.getMonth()+1,0).getDate(),a=d.slice(0,8);return Array.from({length:n},(_,i)=>a+String(i+1).padStart(2,'0'))};
@@ -118,7 +118,7 @@ const histOf=id=>{const o={};for(const h of APP?.ex?.[id]?.hist||[])if(h.w!=null
 let LD=null;const lifted=d=>{if(!LD){LD=new Set;for(const id in{...APP?.ex,...S.lift})for(const h of histOf(id))LD.add(h.d)}return LD.has(d)};
 const heb=(e,x,d=cur)=>{LD=null;(S.lift[e.id]??={})[d]={...x,ts:Math.max(Date.now(),(APP?.zts||0)+1),...(e.b?{b:e.b}:{})};if(S.st[d]?.train?.s=='x')delete S.st[d].train};
 const vor=(e,d=cur)=>e.h.filter(h=>h.d<d).at(-1),am=(e,d=cur)=>e.h.find(h=>h.d==d);
-const PLK=()=>SPL[APP?.fav]&&PKS('p_'+APP.fav)=='an'?APP.fav:APP?.split;
+const PLK=()=>{if(!APP)return;const o=k=>SPL[k]&&PKS('p_'+k)=='an',k=SPL[APP.fav]?APP.fav:APP.split;return[k,APP.split,...Object.keys(SPL)].find(o)||k};
 const plan=()=>{const k=PLK(),sp=SPL[k];return sp?sp.map(([n,sl],i)=>({n,ex:sl.map(([e,s,t],j)=>{const id=APP.sel?.[k]?.[i]?.[j]||e;return{id,s,t,n:S.alias[id]||APP.custom?.[id]?.name||EXN[id]||id,aid:S.aid.includes(id),b:k=='gk3'?'gk3_'+t:'',h:histOf(id)}})})):null};
 const lastDay=p=>p.ex.flatMap(e=>e.h.map(h=>h.d)).sort().at(-1)||'';
 const nextTab=p=>{const u=p.map((x,i)=>i).filter(i=>lastDay(p[i]));if(!u.length)return 0;const l=[...u].sort((a,b)=>lastDay(p[a])<lastDay(p[b])?1:-1)[0];if(lastDay(p[l])==today())return l;return u[(u.indexOf(l)+1)%u.length]};
@@ -209,7 +209,7 @@ function spark(H){if(H.length<3)return'<i class="spk"></i>';const w=H.slice(-6).
 const MM=p=>[...new Set(p.ex.map(e=>(MUS[e.id]||'').split(' ')[0]).filter(Boolean))].map(k=>MN[k]);
 function planFuss(p){const n=p.ex.length,da=p.ex.filter(e=>am(e)).length,of=p.ex.filter(e=>!am(e)&&vor(e)).length,w=cur==today()?'heute':'am '+kurz(cur);
  return `<div class="row pf">${of?`<button class="main" id="b-all" data-do="alle">${da?`Rest wie letztes Mal (${of})`:`Alles geschafft wie letztes Mal (${of})`}</button>`:''}<button data-do="app" id="b-app">Zum Training</button></div><p class="sm ${da==n?'':'dim'}">${da?`${da} von ${n} Übungen ${w} eingetragen.`:'Haken antippen heißt: gleiche Kilos und Wiederholungen. Übung antippen zum Ändern.'}</p>`}
-function planTile(m){const p=plan();{const k=PLK();if(p&&PKS('p_'+k)!='an')return zu('p_'+k,'t w3')}if(!p)return `<section class="t w3">${head(m.n)}<p>Melde dich einmal an. Dann stehen hier deine Übungen mit Gewicht und Wiederholungen vom letzten Mal.</p><p><a href="../#anmelden" data-geh="anmelden">Jetzt anmelden</a></p></section>`;
+function planTile(m){const p=plan();{const k=PLK();if(p&&PKS('p_'+k)!='an')return PKS('p_'+k)=='zu'?zu('p_'+k,'t w3'):''}if(!p)return `<section class="t w3">${head(m.n)}<p>Melde dich einmal an. Dann stehen hier deine Übungen mit Gewicht und Wiederholungen vom letzten Mal.</p><p><a href="../#anmelden" data-geh="anmelden">Jetzt anmelden</a></p></section>`;
  const i=tab<0||tab>=p.length?nextTab(p):tab,L=lastDay(p[i]);return `<section class="t w3">${head(m.n,L?'Letztes Mal am '+dt(L).toLocaleDateString('de-DE'):'Noch nicht trainiert')}<div class="tabs">${p.map((x,j)=>`<button id="tb${j}" data-do="tab" data-k="${j}" aria-pressed="${j==i}">${E(x.n)}</button>`).join('')}</div>
  ${planFuss(p[i])}<div class="pl"><div class="scan" id="hb" role="img" aria-label="Trainierte Muskeln: ${E(MM(p[i]).join(', '))}"><p class="m"><b>${E(p[i].n)}</b>${MM(p[i]).join('<br>')}</p><p class="d">${L==today()?'<b>Heute</b>trainiert':L?`<b>${gap(L,today())}</b>${gap(L,today())==1?'Tag':'Tage'} her`:'noch nie<br>trainiert'}</p></div><div class="exs">${p[i].ex.map(e=>{const H=e.h.filter(h=>h.d<=cur),a=H.at(-1),on=a?.d==cur;return `<div class="exw ${on?'on':''}"><button class="ex" id="ex-${E(e.id)}" data-do="ex" data-k="${E(e.id)}"><b>${E(e.n)}</b><span class="sub">${a?.s||e.s} Sätze, Ziel ${E(e.t).replace('-','–')}${a&&!on&&a.d!=L?', vom '+kurz(a.d):''}</span><span class="kg">${a?`${Z(a.w,2)}<small> kg${e.aid?' Hilfe':''}</small>`:'–'}</span><span class="wd">${a?E(a.r)+' Wdh.':''}</span>${spark(H)}<span class="df">${a?diff(e,a,H.at(-2)):'<em>eintragen</em>'}</span></button><button class="ib ok" id="ok-${E(e.id)}" data-do="${on||!a?'ex':'gleich'}" data-k="${E(e.id)}" aria-pressed="${on}" aria-label="${E(e.n)}: ${on?'eingetragen, ändern':a?'geschafft wie letztes Mal':'eintragen'}">${ic(a?'y':'plus')}</button></div>`}).join('')}</div></div></section>`}
 const tick=(g,l)=>{const y=status(Gz(g),cur)=='y';return `<button id="tk-${g}" data-do="mark" data-g="${g}" data-d="${cur}" data-s="y" aria-pressed="${y}">${y?l+' geschafft':l+' abhaken'}</button>`};
@@ -330,7 +330,7 @@ const A={
  <h3>5. Von allein auslösen</h3><p>Beschreib danach als Änderung: „Führe diesen Kurzbefehl automatisch und ohne Nachfrage aus, wenn ich die App Yazio schließe.“</p>
  <h3>Gut zu wissen</h3><p>Korrigierte Werte der letzten 7 Tage ersetzen beim nächsten Start die alten. Werte ohne Inhalt überschreiben nie etwas. Die Werte gehen nur an dein Dashboard, nicht an einen anderen Dienst.</p><p class="err" id="err" role="status"></p><button data-do="close">Schließen</button></div>`;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0},
  hleer(){sheet=null;$('dlg').innerHTML=`<div class="sh"><h2>Health-Werte löschen</h2><p>Gilt für heute und die letzten 6 Tage. Dein Training, deine Haken und deine Ziele bleiben. Beim nächsten Start holt der Kurzbefehl die Werte neu.</p><button class="main" data-do="hleerja" data-k="steps,burn">Nur Schritte und Verbrannt</button><button data-do="hleerja" data-k="steps,burn,kcal,p,f,c">Schritte, Verbrannt und Essen</button><button data-do="close" style="background:none">Abbrechen</button></div>`;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0},
- hleerja(b){const k=b.dataset.k.split(',');$('dlg').close();change(()=>{for(let i=0;i<7;i++){const d=S.days[plus(today(),-i)];if(d)for(const x of k)delete d[x]}})},
+ hleerja(b){const k=b.dataset.k.split(',');$('dlg').close();change(()=>{for(let i=0;i<7;i++){const d=S.days[plus(today(),-i)];if(d)for(const x of k)delete d[x]}delete S.hb})},
  hcopy(b){const t=$(b.dataset.k),l=b.textContent;t.focus();t.select();Promise.resolve().then(()=>navigator.clipboard.writeText(t.value)).then(()=>{b.textContent='Kopiert';setTimeout(()=>b.textContent=l,1500)}).catch(()=>b.textContent='Bitte markierten Text von Hand kopieren')},
  trink(b){const m=S.mods.find(x=>x.id=='water'),z=zielVon(m),v=val('water'),l=+b.dataset.l;wneu=wStufen(z).some(x=>v<x[0]-.001&&v+l>=x[0]-.001);change(()=>put('water',v+l));wneu=0},
  winfo(){sheet=null;const kg=kgAm(cur),z=zielVon(S.mods.find(m=>m.id=='water')),P=wPlus(cur);$('dlg').innerHTML=`<div class="sh"><h2>Was Trinken wirklich bringt</h2><h3>Dein Ziel: ${Z(z,2)} Liter</h3><p>${S.wauto&&kg?`Bei ${Z(kg,1)} kg brauchst du etwa ${Z(kg*.035,1)} Liter Wasser am Tag. Knapp die Hälfte steckt schon im Essen oder entsteht im Körper, übers Trinken bleiben rund ${Z(kg*.035*1410/2600,1)} Liter. Ich rechne mindestens 2 Liter${P?` und heute ${Z(P,1)} Liter fürs Training dazu`:' und an Trainingstagen einen halben Liter mehr'}. Deine Größe spielt dabei keine eigene Rolle.`:kg?'Das ist dein selbst gewählter Wert.':'Trag dein Gewicht ein, dann rechne ich dein Ziel passend aus.'}</p><h3>Gut belegt</h3><ul><li>Ab 2 Litern am Tag trägt Wasser dazu bei, dass Körper, Kopf und Temperatur normal arbeiten (EFSA).</li><li>Fehlen etwa 2 % Körpergewicht an Wasser, leiden Aufmerksamkeit und Koordination (Auswertung von 33 Studien).</li><li>Ein halber Liter vor den Mahlzeiten hat in drei Studien beim Abnehmen geholfen.</li><li>Wer schon Nierensteine hatte, bekommt mit viel Trinken seltener neue.</li></ul><h3>Nicht gut belegt</h3><p>Dass Wasser „entgiftet“ oder schöne Haut macht, dafür fehlen gute Studien. Deshalb steht es hier nicht als Ansporn.</p><h3>Gut zu wissen</h3><p>Kaffee und Tee zählen mit. Trink über den Tag verteilt und nie mehrere Liter in kurzer Zeit. Mit einer Herz- oder Nierenerkrankung klärst du die Menge mit deinem Arzt.</p><button data-do="close">Schließen</button></div>`;$('dlg').showModal();$('dlg').scrollTop=0},
@@ -389,27 +389,43 @@ ${HL()}`};
 const HL=()=>location.origin+location.pathname+'#health=';
 // Abgleich mit dem Konto der Hausi-Fit-App
 async function pull(){if(!user)return;try{const r=await FB.load(user.uid,'zentrale'),x=r&&JSON.parse(r.json);if(S.uid&&S.uid!=user.uid)S=mig({});
-  if(ok(x)&&(!S.base||r.ts>(S.ts||0))){S=mig(x);S.base=S.ts=r.ts;S.uid=user.uid;keep()}else if(S.ts&&(!r||S.ts>r.ts)){ready=true;push()}ready=true;sync='ok'}catch(e){sync='fehler'}
+  if(ok(x)&&(!S.base||r.ts>(S.ts||0))){S=mig(x);S.base=S.ts=r.ts;S.uid=user.uid;keep()}else if(S.ts&&(!r||S.ts>r.ts)){ready=true;push()}ready=true;stimmt=true;sync='ok'}catch(e){sync='fehler'}
  try{const a=await FB.load(user.uid,'state');if(a?.json&&(a.ts||0)>=(APP?.ts||0))APP=JSON.parse(a.json);for(const id in S.lift){for(const d in S.lift[id])if(S.lift[id][d].ts<=(APP?.zts||0)&&d<plus(today(),-30))delete S.lift[id][d];if(!Object.keys(S.lift[id]).length)delete S.lift[id]}}catch{}
  if(frei())vonApp();if(!$('dlg').open)draw();einspielen();healthRein()}
 // Werte, die die iPhone-App direkt aus Apple Health liest: {tag:{kcal,p,f,c,water,burn,steps,sleep,km,kg,kfa}}
-let hneu=null,hwas=0,bekannt=false;const frei=()=>bekannt&&(!user||ready),healthRein=()=>{if(!bekannt||(user&&!ready&&sync!='fehler'))return;if(hwas){const l=hwas;hwas=0;put('water',val('water',today())+l,today());S.ts=Date.now();keep();push();if(!$('dlg').open)draw();RA.post({t:'wasserOk',l})}if(!hneu)return;const T=hneu;hneu=null;let n=0;for(const d in T){if(d>today())continue;for(const k in T[d]){let v=T[d][k];if(!(v>0))continue;if(k=='kg'||k=='kfa'){v=Math.round(v*100)/100;let b=S.body.find(x=>x.d==d);if(b?.[k]==v)continue;if(!b)S.body.push(b={d});b[k]=v;n++}else{const al=S.days[d]?.[k]||0;if(k=='water')v=Math.max(al,v);v=Math.round(v*(['water','sleep','km'].includes(k)?100:1))/(['water','sleep','km'].includes(k)?100:1);if(v!=al){put(k,v,d);n++}}}}
- S.hk={ts:Date.now(),k:['iPhone']};if(n){S.ts=Date.now();keep();push()}else keep();if(!$('dlg').open)draw();RA.post({t:'healthOk',n})};
-window.hausiHealth=T=>{hneu=T;healthRein()};
-window.hausiWasser=l=>{hwas=l;healthRein()};
+// S.hb merkt den letzten Health-Wert je Tag. Nur was sich in Health geändert hat, kommt neu herein, eigene Einträge bleiben.
+// stimmt = Kontostand gerade geladen. Vorher wird nichts mit neuem Zeitstempel gespeichert, sonst überschreibt ein alter Stand das Konto.
+let hneu=null,hwas=[],bekannt=false,stimmt=false;const frei=()=>bekannt&&(!user||stimmt),rd=(k,v)=>{const q=['water','sleep','km','kg','kfa'].includes(k)?100:1;return Math.round(v*q)/q};
+const healthRein=()=>{if(!bekannt||(user&&!stimmt&&sync!='fehler'))return;const an=frei();let n=0;
+ if(an&&hwas.length){const W=hwas.filter(w=>!(S.wid||[]).includes(w.id));for(const w of W)put('water',val('water',w.tag)+w.l,w.tag);if(W.length){S.wid=[...(S.wid||[]),...W.map(w=>w.id)].slice(-60);n++}RA.post({t:'wasserOk',ids:hwas.map(w=>w.id)});hwas=[]}
+ const da=!!hneu;if(da){const T=hneu,H={},ab=plus(today(),-8);hneu=null;for(const d in S.hb||{})if(d>=ab)H[d]={...S.hb[d]};
+  for(const d in T){if(d>today())continue;for(const k in T[d]){if(!(T[d][k]>0))continue;const v=rd(k,T[d][k]),alt=H[d]?.[k];if(alt===v)continue;(H[d]??={})[k]=v;n++;
+   if(k=='kg'||k=='kfa'){let b=S.body.find(x=>x.d==d);if(!b)S.body.push(b={d});b[k]=v}else{const h=S.days[d]?.[k]||0,eigen=['kcal','p','f','c'].includes(k)&&alt!=null&&Math.abs(h-alt)>.6;put(k,k=='water'?Math.max(h,v):eigen?Math.max(v,h+v-alt):v,d)}}}
+  S.hb=H;S.hk={ts:Date.now(),k:['iPhone']}}
+ if(n&&an){S.ts=Date.now();keep();push()}else if(da)keep();if((n||da)&&!$('dlg').open)draw();if(da)RA.post({t:'healthOk',n})};
+const holen=()=>{if(user){stimmt=false;pull()}else healthRein()};
+window.hausiHealth=T=>{hneu=T;holen()};
+window.hausiWasser=W=>{hwas=W.filter(w=>w.l>0&&/^\d{4}-\d\d-\d\d$/.test(w.tag));holen()};
+window.vorWechsel=async()=>{if(!pt0||!user||!ready)return;clearTimeout(pt0);pt0=0;try{const ts=S.ts;S.uid=user.uid;await FB.save(user.uid,JSON.stringify(S),ts);S.base=ts;keep()}catch{}};
 setTimeout(()=>{if(!bekannt){bekannt=true;vonApp();draw();healthRein()}},9000);
 // Ziele aus dem Rechner und Gewicht aus den Messungen der App
-const vonApp=()=>{let n=0;const z=APP?.zielOut;if(z&&z.ts>(S.zin||0)){S.goals={kcal:z.kcal,p:z.p,f:z.f,c:z.c};if(z.bmr>500&&S.bmr==1800)S.bmr=z.bmr;S.zin=z.ts;n++}
- const G=APP?.meas?.gewicht||[],ab=S.gd||plus(today(),-1);for(const e of G)if(e.d>=ab&&e.v>25){let b=S.body.find(x=>x.d==e.d);if(!b){S.body.push({d:e.d,kg:e.v});n++}else if(!b.kg){b.kg=e.v;n++}}
- S.gd=today();if(!S.name&&APP?.name){S.name=APP.name;n++}if(n){S.ts=Date.now();keep();push()}return n};
+// S.ab merkt je Tag, was die App zuletzt hatte. Übernommen wird nur, was sich DORT seitdem geändert hat.
+const vonApp=()=>{if(!APP)return 0;let n=0;const z=APP.zielOut;if(z&&z.ts>(S.zin||0)){S.goals={kcal:z.kcal,p:z.p,f:z.f,c:z.c};if(z.bmr>500&&S.bmr==1800)S.bmr=z.bmr;S.zin=z.ts;n++}
+ const ab=plus(today(),-14),erst=!S.ab,alt=S.ab||{},neu={},r=v=>v>0?Math.round(v):0,kg={};for(const e of APP.meas?.gewicht||[])if(e.v>25)kg[e.d]=e.v;
+ for(const d of new Set([...Object.keys(APP.steps||{}),...Object.keys(APP.diary||{}),...Object.keys(kg),...Object.keys(alt)])){if(d<ab||d>today())continue;
+  const o=APP.diary?.[d]||{},N={steps:r(APP.steps?.[d]),kcal:r(o.kcal),p:r(o.p),kg:kg[d]||0},b=S.body.find(x=>x.d==d),H={steps:r(S.days[d]?.steps),kcal:r(S.days[d]?.kcal),p:r(S.days[d]?.p),kg:b?.kg||0},A=erst?{...N,kg:H.kg?N.kg:0}:alt[d]||{steps:0,kcal:0,p:0,kg:0};
+  if(N.steps||N.kcal||N.p||N.kg)neu[d]=N;
+  for(const k in N){if(N[k]===A[k]||N[k]===H[k]||(!N[k]&&H[k]!==A[k]))continue;n++;if(k!='kg'){if(N[k])put(k,N[k],d);else delete S.days[d]?.[k]}else if(N.kg){if(b)b.kg=N.kg;else S.body.push({d,kg:N.kg})}else{delete b.kg;if(!b.kfa)S.body=S.body.filter(x=>x!=b)}}}
+ const j=x=>JSON.stringify(Object.keys(x).sort().map(k=>[k,x[k]]));if(erst||j(neu)!=j(alt)){S.ab=neu;n++}
+ if(!S.name&&APP.name){S.name=APP.name;n++}if(n){S.ts=Date.now();keep();push()}return n};
 // Kurzstand für Widget, Erinnerungen und Sperrbildschirm der iPhone-App
 let stAlt='';const stand=()=>{if(!RA.nativ||view!='fitness'||cur!=today())return;const p=plan(),i=p?nextTab(p):0,w=S.mods.find(m=>m.id=='water'),g=Gz('train'),x={t:'stand',tag:today(),score:Math.round(score()),kcal:val('kcal'),zkcal:S.goals.kcal,p:val('p'),zp:S.goals.p,water:val('water'),zwater:w?zielVon(w):2,steps:val('steps'),zsteps:S.mods.find(m=>m.id=='steps')?.goal||10000,training:p?p[i].n:'',trainDone:status(g,today())=='y',trainPlan:planned(g,today()),tage:g.on?g.days:[],supp:S.supp.map(s=>s.n),look:S.look,name:S.name},j=JSON.stringify(x);if(j!=stAlt){stAlt=j;RA.post(x)}};
 window.zeige=(b,u)=>{readApp();if(frei())vonApp();if($('dlg').open)$('dlg').close();if(b=='planen')view=u||planen;else if(b=='heute'){view='fitness';cur=today()}if(!RA.nativ)try{history.replaceState(null,'','#'+view)}catch{}draw();if(b!='eintragen'&&b!='anpassen'){auf();scrollTo(0,0)}if(b=='eintragen')A.quick();if(b=='anpassen')settings()};
 const ausAdr=()=>{const m=location.hash.match(/^#(heute|planen|eintragen|anpassen)(?:-(\w+))?$/);if(m)window.zeige(m[1],m[2]);return!!m};
-window.onUser=u=>{bekannt=true;if(!u)ready=false;user=u;if(u)pull();else{vonApp();draw();einspielen();healthRein()}};
+window.onUser=u=>{bekannt=true;stimmt=false;if(!u)ready=false;user=u;if(u)pull();else{vonApp();draw();einspielen();healthRein()}};
 holPost();if(post){view='fitness';setTimeout(einspielen,9000)}
 addEventListener('hashchange',()=>{if(ausAdr())return;holPost();if(post){if(user)pull();else einspielen()}});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState!='visible')return;if(cur==seen)cur=today();seen=today();readApp();if(!$('dlg').open){draw();if(!post)frisch=neuer()}pull()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!='visible')return;stimmt=false;if(cur==seen)cur=today();seen=today();readApp();if(!$('dlg').open){draw();if(!post)frisch=neuer()}pull()});
 window.addEventListener('storage',e=>{if(e.key=='hausifit_v1'){readApp();if(frei())vonApp();if(!$('dlg').open)draw()}});
 const auf=()=>{const m=$('m');[...m.children].forEach((e,i)=>e.style.setProperty('--i',i));m.classList.remove('boot');void m.offsetWidth;m.classList.add('boot');setTimeout(()=>m.classList.remove('boot'),1400)};
 draw();if(!ausAdr())auf();requestAnimationFrame(lauf);ruhig.addEventListener('change',()=>requestAnimationFrame(lauf));

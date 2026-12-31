@@ -55,9 +55,9 @@ struct WasserIntent: AppIntent {
     init() {}
     func perform() async throws -> some IntentResult & ProvidesDialog {
         var s = Stand.lesen()
-        if ablage.string(forKey: "wasserTag") != s.tag { ablage.set(0.0, forKey: "wasserOffen") }
-        ablage.set(s.tag, forKey: "wasserTag")
-        ablage.set(ablage.double(forKey: "wasserOffen") + 0.25, forKey: "wasserOffen")
+        var offen = ablage.array(forKey: "wasser") as? [[String: Any]] ?? []
+        offen.append(["id": UUID().uuidString, "l": 0.25, "tag": s.tag])
+        ablage.set(offen, forKey: "wasser")
         s.water += 0.25
         s.sichern()
         return .result(dialog: "0,25 Liter eingetragen. Heute sind es \(s.water.formatted(.number.precision(.fractionLength(0...2)))) Liter.")

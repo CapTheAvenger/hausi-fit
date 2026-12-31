@@ -262,9 +262,9 @@ details.acc .accbody{padding:0 14px 12px}
 .pickchip.must{background:#b8860b;border-color:#e2a400;color:#fff}
 .mdetrow td{background:var(--surface2);font-size:12px;padding:8px 10px}
 </style>
-<link rel="stylesheet" href="oeko/schrift.css"><link rel="stylesheet" href="oeko/rahmen.css?v=dce2c6a5"><link rel="stylesheet" href="oeko/haut.css?v=dce2c6a5">
+<link rel="stylesheet" href="oeko/schrift.css"><link rel="stylesheet" href="oeko/rahmen.css?v=f4ce3a8f"><link rel="stylesheet" href="oeko/haut.css?v=f4ce3a8f">
 <link rel="apple-touch-icon" href="zentrale/icon.png"><link rel="icon" href="zentrale/icon.png">
-<script src="oeko/rahmen.js?v=dce2c6a5"></script><script src="oeko/pakete.js?v=dce2c6a5"></script><script src="oeko/koerper.js?v=dce2c6a5"></script>
+<script src="oeko/rahmen.js?v=f4ce3a8f"></script><script src="oeko/pakete.js?v=f4ce3a8f"></script><script src="oeko/koerper.js?v=f4ce3a8f"></script>
 </head>
 <body>
 <header class="app">
@@ -1367,6 +1367,8 @@ var FB = null;            // set by the module script when Firebase is ready (va
 let cloudUser = null;
 let cloudTimer = null;
 let syncState = 'off';    // off | ok | err
+let bereit = false;       // true, sobald der Kontostand geladen ist. Vorher nichts von selbst speichern, sonst gewinnt ein alter Stand.
+const BASIS = 'hausifit_basis';   // Konto, mit dem dieses Gerät schon einmal abgeglichen wurde
 function setSync(st){
   syncState = st;
   const el = document.getElementById('syncdot');
@@ -1376,6 +1378,7 @@ function cloudSave(){
   if(!FB || !cloudUser) return;
   clearTimeout(cloudTimer);
   cloudTimer = setTimeout(async ()=>{
+    cloudTimer = null;
     try{
       await FB.saveState(cloudUser.uid, JSON.stringify(S), S.ts);
       setSync('ok');
@@ -1402,27 +1405,33 @@ function applyDash(z){
   S.zts = neu; save(); return true;
 }
 /* Schritte, Essen und Gewicht aus der Zentrale (Apple Health) in Tagebuch, Schritte und Messungen übernehmen. */
+/* S.zt merkt je Tag, was die Zentrale zuletzt hatte. Übernommen wird nur, was sich DORT seitdem geändert hat.
+   So bleiben Korrekturen in der App stehen, und Gelöschtes kommt nicht zurück. */
 function applyTage(z){
-  if(!z || !z.days || !(z.ts > (S.zdt||0))) return false;
-  const ab = dTime(todayISO()) - 14*DAYMS; let n = 0;
-  for(const d in z.days){ if(dTime(d) < ab || d > todayISO()) continue;
-    const x = z.days[d];
-    if(x.steps > 0 && (S.steps||{})[d] !== Math.round(x.steps)){ S.steps = S.steps||{}; S.steps[d] = Math.round(x.steps); n++; }
-    if(x.kcal > 0 || x.p > 0){ S.diary = S.diary||{}; const o = S.diary[d]||{}, k = x.kcal>0?Math.round(x.kcal):o.kcal, q = x.p>0?Math.round(x.p):o.p;
-      if(o.kcal!==k || o.p!==q){ S.diary[d] = Object.assign({}, o, {kcal:k, p:q}); n++; } }
+  if(!z || !z.days) return false;
+  const ab = dTime(todayISO()) - 14*DAYMS, alt = S.zt||{}, neu = {}, r = v=>v>0?Math.round(v):0; let n = 0;
+  const kg = {}; for(const b of z.body||[]) if(b.kg > 25) kg[b.d] = b.kg;
+  for(const d of new Set([...Object.keys(z.days), ...Object.keys(kg), ...Object.keys(alt)])){
+    if(!/^\d{4}-\d\d-\d\d$/.test(d) || dTime(d) < ab || d > todayISO()) continue;
+    const x = z.days[d]||{}, N = {s:r(x.steps), k:r(x.kcal), p:r(x.p), w:kg[d]||0}, A = alt[d]||{s:0,k:0,p:0,w:0};
+    const o = (S.diary||{})[d]||{}, m = (S.meas.gewicht||[]).find(e=>e.d===d), H = {s:(S.steps||{})[d]||0, k:o.kcal||0, p:o.p||0, w:m?m.v:0};
+    if(N.s||N.k||N.p||N.w) neu[d] = N;
+    for(const f of ['s','k','p','w']){
+      if(N[f]===A[f] || N[f]===H[f] || (!N[f] && H[f]!==A[f])) continue;
+      n++;
+      if(f==='s'){ S.steps = S.steps||{}; if(N.s) S.steps[d] = N.s; else delete S.steps[d]; }
+      else if(f==='w'){ if(N.w) logWeight(d, N.w); else S.meas.gewicht = S.meas.gewicht.filter(e=>e.d!==d); }
+      else{ S.diary = S.diary||{}; const e = S.diary[d] = Object.assign({}, S.diary[d]); const q = f==='k'?'kcal':'p'; if(N[f]) e[q] = N[f]; else delete e[q]; if(e.kcal==null && e.p==null) delete S.diary[d]; }
+    }
   }
-  for(const b of z.body||[]) if(b.kg > 25 && dTime(b.d) >= ab && b.d <= todayISO()){
-    const m = (S.meas.gewicht||[]).find(e=>e.d===b.d);
-    if(!m || m.v !== b.kg){ logWeight(b.d, b.kg); n++; }
-  }
-  S.zdt = z.ts;
-  if(n) save();
+  const j = x=>JSON.stringify(Object.keys(x).sort().map(k=>[k,x[k]]));
+  if(n || j(neu)!==j(alt)){ S.zt = neu; save(); }
   return n > 0;
 }
 /* Tagesziele aus dem Rechner an die Zentrale geben (sie holt sie sich, die App schreibt dort nie hinein). */
 function zieleRaus(still){ const R=calcAll(), m=macroCalc(R.intake); S.zielOut={ts:Date.now(),kcal:Math.round(R.intake),p:Math.round(m.p),f:Math.round(m.f),c:Math.round(m.c),bmr:Math.round(R.bmr)}; save(); if(!still) toast(t('ziel_ok')); }
 /* Ein Tagesziel für alles: gilt in der Zentrale eins, nutzen es auch Tagesplaner und Tagebuch. */
-function zielHeute(){ const z=ZD(); if(z&&z.goals&&z.goals.kcal>0) return {kcal:Math.round(z.goals.kcal),p:Math.round(z.goals.p)}; const R=calcAll(); return {kcal:Math.round(R.intake),p:Math.round(macroCalc(R.intake).p)}; }
+function zielHeute(){ const z=ZD(), o=S.zielOut; if(o && o.ts > ((z&&z.zin)||0)) return {kcal:o.kcal,p:o.p}; if(z&&z.goals&&z.goals.kcal>0) return {kcal:Math.round(z.goals.kcal),p:Math.round(z.goals.p)}; const R=calcAll(); return {kcal:Math.round(R.intake),p:Math.round(macroCalc(R.intake).p)}; }
 function ZD(){ try{ return JSON.parse(localStorage.getItem('zentrale2')||'null'); }catch(e){ return null; } }
 async function pullDash(uid){
   const q = [];
@@ -1441,7 +1450,10 @@ async function pullDash(uid){
   const a = applyDash(z), b = applyTage(z);
   return a || b;
 }
+/* Vor einem Seitenwechsel im Web: ausstehendes Speichern abwarten */
+window.vorWechsel = async ()=>{ if(!cloudTimer || !FB || !cloudUser) return; clearTimeout(cloudTimer); cloudTimer = null; try{ await FB.saveState(cloudUser.uid, JSON.stringify(S), S.ts); }catch(e){} };
 async function onAuth(user){
+  bereit = false;
   if(DEMO){ document.getElementById('login').classList.remove('open'); return; }
   cloudUser = user;
   if(!user){
@@ -1453,16 +1465,19 @@ async function onAuth(user){
   }
   document.getElementById('login').classList.remove('open');
   try{
+    const fremd = !!localStorage.getItem(BASIS) && localStorage.getItem(BASIS)!==user.uid;   /* anderes Konto auf diesem Gerät */
     const remote = await FB.loadState(user.uid);
+    if(fremd && !(remote && remote.json)) S = defaultState();
     if(remote && remote.json){
       const rts = remote.ts || 0;
-      if(rts >= (S.ts||0)){
+      /* fremdes oder neues Gerät ohne eigene Trainings: das Konto gewinnt immer */
+      const neuHier = fremd || localStorage.getItem(BASIS)!==user.uid && !Object.values(S.ex||{}).some(e=>e && e.hist && e.hist.length);
+      if(neuHier || rts >= (S.ts||0)){
         try{
           const obj = JSON.parse(remote.json);
           S = Object.assign(defaultState(), obj, {foodTab:S.foodTab, neu27:1});
           try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){}
           if(S.fav && DATA.splits.some(s=>s.id===S.fav)) S.split = S.fav;
-          setTheme(S.theme);
         }catch(e){}
       }else{
         await FB.saveState(user.uid, JSON.stringify(S), S.ts);
@@ -1470,7 +1485,7 @@ async function onAuth(user){
     }else{
       await FB.saveState(user.uid, JSON.stringify(S), S.ts||Date.now());
     }
-    setSync('ok');
+    setSync('ok'); bereit = true; try{ localStorage.setItem(BASIS, user.uid); }catch(e){}
     await pullDash(user.uid);
   }catch(e){ setSync('err'); }
   renderAll(); RA.post({t:'angemeldet',neu:!!einrichten()});
@@ -1479,6 +1494,7 @@ async function onAuth(user){
 /* pull fresh data when returning to the app */
 document.addEventListener('visibilitychange', async ()=>{
   if(document.visibilityState!=='visible' || !FB || !cloudUser) return;
+  bereit = false;
   try{
     const remote = await FB.loadState(cloudUser.uid);
     if(remote && remote.json && (remote.ts||0) > (S.ts||0)){
@@ -1486,7 +1502,7 @@ document.addEventListener('visibilitychange', async ()=>{
       try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){}
       renderAll();
     }
-    setSync('ok');
+    setSync('ok'); bereit = true;
     if(await pullDash(cloudUser.uid)) renderAll();
   }catch(e){}
 });
@@ -1693,7 +1709,7 @@ function setupGoal(kind){
   if(kind==='gain') S.calc.deficit = 0;
   save(); renderHome();
 }
-function fertigHeute(){ zieleRaus(true); RA.geh('heute'); }
+function fertigHeute(){ zieleRaus(true); RA.post({t:'angemeldet',neu:false}); RA.geh('heute'); }
 function renderSetup(){
   const c = S.calc, st = S.setup.step||0;
   const R = calcAll(), m = macroCalc(R.intake);
@@ -3795,7 +3811,7 @@ function showTab(id){
 }
 /* Aufruf aus der Leiste, aus der Adresse und aus der iPhone-App */
 window.zeige=(b,u)=>{
-  const z=ZD(); if(z && (!z.uid || (cloudUser && z.uid===cloudUser.uid))){ const a=applyDash(z), c=applyTage(z); if(a||c) farbwelt(); }
+  const z=ZD(); if(z && (cloudUser ? bereit && z.uid===cloudUser.uid : S.guest && !z.uid)){ applyDash(z); applyTage(z); }
   farbwelt(); closeModal();
   if(b==='anmelden'){ nachLogin=true; b='ich'; u='konto'; }
   if(!UNTER[b]) b='training';

@@ -27,7 +27,7 @@ details.acc summary{min-height:48px;font-weight:600}details.acc summary::after{c
 .chip .star{color:inherit;display:inline-grid;margin:0}.chip .star svg,.chip svg.an{fill:currentColor}
 .numwrap,input[type=number],input[type=text],input[type=date],input[type=email],input[type=password],select{border-radius:4px;border-color:var(--line);background:var(--bg)}
 input[type=email],input[type=password]{width:100%;border:1px solid var(--line);color:var(--ink);font-size:16px;padding:9px 10px;min-height:44px;font-family:inherit}
-.numwrap input[type]{border:0;background:none}.excard .numwrap input{font:300 22px Oxanium,sans-serif;padding:7px 0}.stepbtn{min-width:36px;min-height:42px}
+.numwrap input[type]{border:0;background:none}.excard .numwrap input{font:300 22px Oxanium,sans-serif;padding:7px 0}.stepbtn{min-width:34px;min-height:42px;padding:8px 4px}@media(max-width:480px){.excard .exrow{gap:6px}.excard .exrow .fld:first-child{flex:2!important}.excard .numwrap input{font-size:20px}}
 :focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 .subtabs,.seg{border-radius:3px}.subtab{border-radius:2px;font-weight:600}.subtab.on{background:var(--a);color:#0a0703}
 .expat,.rc-cat,.suplbl,table.mini th{text-transform:none;letter-spacing:0;font-size:13px;color:var(--a);font-weight:500}

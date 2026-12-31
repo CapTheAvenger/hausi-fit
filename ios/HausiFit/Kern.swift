@@ -68,9 +68,10 @@ import ActivityKit
 
     func wachWerden() {
         stand = .lesen()
-        let l = ablage.double(forKey: "wasserOffen")
-        if l > 0, fertig.contains(ObjectIdentifier(zentrale)) {
-            if ablage.string(forKey: "wasserTag") == Stand.heute() { js(zentrale, "window.hausiWasser&&hausiWasser(\(l))") } else { ablage.set(0.0, forKey: "wasserOffen") }
+        // Wasser aus Widget und Siri: jede Buchung hat eine Nummer, die Zentrale zählt sie genau einmal
+        if let w = ablage.array(forKey: "wasser"), !w.isEmpty, fertig.contains(ObjectIdentifier(zentrale)),
+           let j = try? JSONSerialization.data(withJSONObject: w) {
+            js(zentrale, "window.hausiWasser&&hausiWasser(\(String(decoding: j, as: UTF8.self)))")
         }
         Task { await healthHolen() }
     }
@@ -91,7 +92,9 @@ import ActivityKit
             if let j = try? JSONSerialization.data(withJSONObject: d), let s = try? JSONDecoder().decode(Stand.self, from: j), s != stand {
                 stand = s; s.sichern(); Erinnerungen.planen(s)
             }
-        case "wasserOk": ablage.set(max(0, ablage.double(forKey: "wasserOffen") - (d["l"] as? Double ?? 0)), forKey: "wasserOffen")
+        case "wasserOk":
+            let ids = Set(d["ids"] as? [String] ?? [])
+            ablage.set((ablage.array(forKey: "wasser") as? [[String: Any]] ?? []).filter { !ids.contains($0["id"] as? String ?? "") }, forKey: "wasser")
         case "healthOk": healthText = "Zuletzt übernommen: " + Date.now.formatted(date: .omitted, time: .shortened) + " Uhr"
         case "anmelden": geh("anmelden")
         case "angemeldet":

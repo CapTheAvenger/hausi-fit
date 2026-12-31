@@ -9,11 +9,12 @@ import StoreKit
     func laden() async {
         if hoeren == nil { hoeren = Task { for await r in Transaction.updates { if case .verified(let t) = r { await t.finish(); await melden() } } } }
         if produkte.isEmpty { produkte = (try? await Product.products(for: Self.ids)) ?? [] }
-        if !produkte.isEmpty { await melden() }
+        await melden()   // auch ohne Netz: vorhandene Käufe kennt das iPhone selbst
     }
     private func melden() async {
         var hab: [String] = []
         for await r in Transaction.currentEntitlements { if case .verified(let t) = r, t.revocationDate == nil { hab.append(t.productID) } }
+        if hab.isEmpty && produkte.isEmpty { return }
         let preise = Dictionary(uniqueKeysWithValues: produkte.map { ($0.id, $0.displayPrice) })
         guard let a = try? JSONSerialization.data(withJSONObject: hab), let b = try? JSONSerialization.data(withJSONObject: preise) else { return }
         Kern.shared.js(Kern.shared.app, "window.kaeufeDa&&kaeufeDa(\(String(decoding: a, as: UTF8.self)),\(String(decoding: b, as: UTF8.self)))")
