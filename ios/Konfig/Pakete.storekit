@@ -1,0 +1,227 @@
+{
+ "identifier": "9A1F27C0",
+ "nonRenewingSubscriptions": [],
+ "products": [
+  {
+   "displayPrice": "14.99",
+   "familyShareable": false,
+   "internalID": "6600000004",
+   "localizations": [
+    {
+     "description": "Alle Trainingspläne",
+     "displayName": "Alle Trainingspläne",
+     "locale": "de"
+    }
+   ],
+   "productID": "io.github.captheavenger.hausifit.plaene.alle",
+   "referenceName": "Alle Trainingspläne",
+   "type": "NonConsumable"
+  },
+  {
+   "displayPrice": "4.99",
+   "familyShareable": false,
+   "internalID": "6600000005",
+   "localizations": [
+    {
+     "description": "Nur 2er Split",
+     "displayName": "Nur 2er Split",
+     "locale": "de"
+    }
+   ],
+   "productID": "io.github.captheavenger.hausifit.plan.split2",
+   "referenceName": "Nur 2er Split",
+   "type": "NonConsumable"
+  },
+  {
+   "displayPrice": "4.99",
+   "familyShareable": false,
+   "internalID": "6600000006",
+   "localizations": [
+    {
+     "description": "Nur 3er Split",
+     "displayName": "Nur 3er Split",
+     "locale": "de"
+    }
+   ],
+   "productID": "io.github.captheavenger.hausifit.plan.split3",
+   "referenceName": "Nur 3er Split",
+   "type": "NonConsumable"
+  },
+  {
+   "displayPrice": "4.99",
+   "familyShareable": false,
+   "internalID": "6600000007",
+   "localizations": [
+    {
+     "description": "Nur 4er Split",
+     "displayName": "Nur 4er Split",
+     "locale": "de"
+    }
+   ],
+   "productID": "io.github.captheavenger.hausifit.plan.split4",
+   "referenceName": "Nur 4er Split",
+   "type": "NonConsumable"
+  },
+  {
+   "displayPrice": "4.99",
+   "familyShareable": false,
+   "internalID": "6600000008",
+   "localizations": [
+    {
+     "description": "Nur 5-Tage-Plan",
+     "displayName": "Nur 5-Tage-Plan",
+     "locale": "de"
+    }
+   ],
+   "productID": "io.github.captheavenger.hausifit.plan.split5",
+   "referenceName": "Nur 5-Tage-Plan",
+   "type": "NonConsumable"
+  },
+  {
+   "displayPrice": "2.99",
+   "familyShareable": false,
+   "internalID": "6600000009",
+   "localizations": [
+    {
+     "description": "Kalorienrechner",
+     "displayName": "Kalorienrechner",
+     "locale": "de"
+    }
+   ],
+   "productID": "io.github.captheavenger.hausifit.rechner",
+   "referenceName": "Kalorienrechner",
+   "type": "NonConsumable"
+  },
+  {
+   "displayPrice": "2.99",
+   "familyShareable": false,
+   "internalID": "6600000010",
+   "localizations": [
+    {
+     "description": "Wissen und Supplements",
+     "displayName": "Wissen und Supplements",
+     "locale": "de"
+    }
+   ],
+   "productID": "io.github.captheavenger.hausifit.wissen",
+   "referenceName": "Wissen und Supplements",
+   "type": "NonConsumable"
+  }
+ ],
+ "settings": {
+  "_locale": "de",
+  "_storefront": "DEU",
+  "_storeKitErrors": []
+ },
+ "subscriptionGroups": [
+  {
+   "id": "21000001",
+   "localizations": [],
+   "name": "Komplett",
+   "subscriptions": [
+    {
+     "adHocOffers": [],
+     "codeOffers": [],
+     "displayPrice": "59.99",
+     "familyShareable": false,
+     "groupNumber": 1,
+     "internalID": "6700000000",
+     "introductoryOffer": null,
+     "localizations": [
+      {
+       "description": "Alles, ein Jahr",
+       "displayName": "Alles, ein Jahr",
+       "locale": "de"
+      }
+     ],
+     "productID": "io.github.captheavenger.hausifit.komplett.jahr",
+     "recurringSubscriptionPeriod": "P1Y",
+     "referenceName": "Alles, ein Jahr",
+     "subscriptionGroupID": "21000001",
+     "type": "RecurringSubscription"
+    },
+    {
+     "adHocOffers": [],
+     "codeOffers": [],
+     "displayPrice": "7.99",
+     "familyShareable": false,
+     "groupNumber": 1,
+     "internalID": "6700000001",
+     "introductoryOffer": null,
+     "localizations": [
+      {
+       "description": "Alles, monatlich",
+       "displayName": "Alles, monatlich",
+       "locale": "de"
+      }
+     ],
+     "productID": "io.github.captheavenger.hausifit.komplett.monat",
+     "recurringSubscriptionPeriod": "P1M",
+     "referenceName": "Alles, monatlich",
+     "subscriptionGroupID": "21000001",
+     "type": "RecurringSubscription"
+    }
+   ]
+  },
+  {
+   "id": "21000002",
+   "localizations": [],
+   "name": "Ernährung",
+   "subscriptions": [
+    {
+     "adHocOffers": [],
+     "codeOffers": [],
+     "displayPrice": "3.99",
+     "familyShareable": false,
+     "groupNumber": 1,
+     "internalID": "6700000002",
+     "introductoryOffer": null,
+     "localizations": [
+      {
+       "description": "Ernährung komplett",
+       "displayName": "Ernährung komplett",
+       "locale": "de"
+      }
+     ],
+     "productID": "io.github.captheavenger.hausifit.ernaehrung.monat",
+     "recurringSubscriptionPeriod": "P1M",
+     "referenceName": "Ernährung komplett",
+     "subscriptionGroupID": "21000002",
+     "type": "RecurringSubscription"
+    }
+   ]
+  },
+  {
+   "id": "21000003",
+   "localizations": [],
+   "name": "Zentrale",
+   "subscriptions": [
+    {
+     "adHocOffers": [],
+     "codeOffers": [],
+     "displayPrice": "2.99",
+     "familyShareable": false,
+     "groupNumber": 1,
+     "internalID": "6700000003",
+     "introductoryOffer": null,
+     "localizations": [
+      {
+       "description": "Zentrale Plus",
+       "displayName": "Zentrale Plus",
+       "locale": "de"
+      }
+     ],
+     "productID": "io.github.captheavenger.hausifit.zentrale.monat",
+     "recurringSubscriptionPeriod": "P1M",
+     "referenceName": "Zentrale Plus",
+     "subscriptionGroupID": "21000003",
+     "type": "RecurringSubscription"
+    }
+   ]
+  }
+ ],
+ "version": {
+  "major": 4,
+  "minor": 0
+ }
+}

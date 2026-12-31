@@ -1,0 +1,11 @@
+[hidden]{display:none!important}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+#nav,#tabbar{view-transition-name:leiste}
+.nativ #nav,.nativ #tabbar{display:none!important}
+.nativ,.nativ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.nativ input,.nativ textarea{-webkit-user-select:text;user-select:text}
+.unter{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}.unter::-webkit-scrollbar{display:none}
+.unter button{flex:0 0 auto;scroll-snap-align:center;min-height:40px;padding:6px 14px;font:600 14px Oxanium,sans-serif;border:1px solid var(--line);border-radius:3px;background:none;color:var(--dim);box-shadow:none;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.unter button[aria-pressed=true]{background:linear-gradient(180deg,var(--hot),var(--a) 60%);color:#0a0703;border-color:var(--a);box-shadow:0 0 16px color-mix(in srgb,var(--a) 34%,transparent)}
+.schloss{display:grid;justify-items:center;text-align:center;gap:10px;padding:26px 18px}.schloss .ic{color:var(--a);filter:drop-shadow(0 0 10px var(--a))}
+@media(max-width:600px){#nav{align-items:center}#nav button{height:54px;gap:4px;line-height:1.2;font-size:13px}#nav .plus{width:58px;height:58px;margin:-14px 5px 0}}@media(max-width:375px){#nav button{font-size:12px}}

@@ -1,0 +1,35 @@
+import re,json
+s=open('/home/claude/hausi-fit/index.html',encoding='utf8').read()
+l=[x for x in s.split('\n') if re.match(r'\s*const DATA\s*=',x)][0]; d=json.loads(l[l.index('=')+1:].strip().rstrip(';'))
+T=lambda k:re.search(r'\b'+k+r':"([^"]*)"',s).group(1)
+spl={x['id']:[[T(q['nameKey']),[[z['exercise'],z['set'],z['rep']] for z in q['slots']]] for q in x['days']] for x in d['splits']}
+exn={k:v['name'] for k,v in d['exercises'].items()}
+K=[('brust','Brust'),('nacken','Nacken|Oberer Trapez'),('schulter','Schulter'),('trizeps','Trizeps'),('bizeps','Bizeps|Brach'),('ruecken','Latissimus|Rücken|rücken|Trapez'),('quad','ordere Oberschenkel|Rectus'),('ham','intere Oberschenkel'),('po','Gesäß'),('waden','waden|Schollen'),('bauch','auchm|Hüftb')]
+def mus(t):
+    o=[]
+    for p in t.split(','):
+        for k,q in K:
+            if re.search(q,p):
+                if k not in o:o.append(k)
+                break
+    return ' '.join(o)
+mm={k:mus(v.get('muskel','')) for k,v in d['exercises'].items()}
+print('ohne Muskel:',[k for k,v in mm.items() if not v])
+cfg=re.search(r'firebaseConfig = (\{.*?\});',s,re.S).group(1)
+J=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
+o=open('/home/claude/hausi-fit/werkstatt/vorlage.html',encoding='utf8').read().replace('__SPL__',J(spl)).replace('__EXN__',J(exn)).replace('__MUS__',J(mm)).replace('__STEP__',J({k:v['step'] for k,v in d['exercises'].items() if v.get('step') and v['step']!=2.5})).replace('__CFG__',re.sub(r'\s*\n\s*','',cfg))
+# Körper-Hologramm auch für Hausi Fit bereitstellen (gleicher Code, eine Quelle)
+Q=o.split('\n');von=next(i for i,x in enumerate(Q) if x.startswith('const rgb='));bis=next(i for i,x in enumerate(Q) if x.startswith('const PTS='));kv=next(i for i,x in enumerate(Q) if x.startswith('const lerp='));kb=next(i for i,x in enumerate(Q) if x.startswith('const sicht='))
+kp='/* Erzeugt von werkstatt/bau.py aus vorlage.html, nicht von Hand ändern. */\n(()=>{const MUS='+J(mm)+";\nconst ruhig=matchMedia('(prefers-reduced-motion:reduce)'),cv={b:null,w:null};let FC={},glow=new Set,weak=new Set,mx=0,my=0,wp=0,last=0,lief=0;\n"+'\n'.join(Q[von:bis]+Q[kv:kb])+"""
+const lauf=t=>{if(!lief)return;if(!cv.b||!cv.b.isConnected){lief=0;return}if(t-last>32){last=t;const r=cv.b.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&r.width)koerper(t)}if(!ruhig.matches)requestAnimationFrame(lauf);else lief=0};
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+window.KP={an(c,ids){farben();cv.b=c;glow=new Set;weak=new Set;for(const i of ids)(MUS[i]||'').split(' ').forEach((m,j)=>m&&(j?weak:glow).add(m));koerper(performance.now());last=0;if(!lief){lief=1;requestAnimationFrame(lauf)}},aus(){lief=0;cv.b=null}};
+})();"""
+open('/home/claude/hausi-fit/oeko/koerper.js','w',encoding='utf8').write(kp)
+m=re.search(r'<script>(\{.*?\n\})</script>',o,re.S);open('/home/claude/hausi-fit/zentrale/app.js','w',encoding='utf8').write(m.group(1));o=o.replace(m.group(0),'<script src="app.js?v=__V__"></script>')
+import hashlib,glob;W='/home/claude/hausi-fit/'
+O=hashlib.sha1(b''.join(open(f,'rb').read() for f in sorted(glob.glob(W+'oeko/*.*')))).hexdigest()[:8]
+o=o.replace('__V__',hashlib.sha1((m.group(1)+O).encode()).hexdigest()[:8]).replace('__O__',O)
+h=open(W+'index.html',encoding='utf8').read();h=re.sub(r'(oeko/[a-z]+\.(?:css|js)\?v=)(?:__O__|[0-9a-f]{8})',lambda k:k.group(1)+O,h);open(W+'index.html','w',encoding='utf8').write(h)
+open('/home/claude/hausi-fit/zentrale/index.html','w',encoding='utf8').write(o); print(len(o.encode()),len(m.group(1).encode()),[(k,[q[0] for q in v]) for k,v in spl.items()])
+# Symbol: ios/HausiFit/Assets.xcassets/AppIcon.appiconset/icon.png, verkleinert als zentrale/icon.png

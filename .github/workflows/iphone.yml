@@ -1,0 +1,41 @@
+# Baut die iPhone-App auf einem Mac und legt Bildschirmfotos aus dem Simulator in den Branch app-bilder.
+name: iPhone-App
+on:
+  push:
+    branches: [app]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  bauen:
+    runs-on: macos-26
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bauen
+        id: bau
+        run: |
+          ls -d /Applications/Xcode*.app; mkdir -p aus
+          X=$(ls -d /Applications/Xcode_2[67]*.app | grep -viE 'beta|_rc' | sort -V | tail -1); sudo xcode-select -s "$X"; xcodebuild -version | tee aus/xcode.txt
+          cd ios; set -o pipefail
+          G=$(xcrun simctl list devices available | grep -E 'iPhone .*Pro \(' | tail -1 | grep -oE '[0-9A-F-]{36}'); echo "G=$G" >> $GITHUB_ENV
+          xcodebuild -project HausiFit.xcodeproj -scheme HausiFit -destination "id=$G" -derivedDataPath bau CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build > ../aus/bau.log 2>&1 || { grep -E 'error|warning: ' ../aus/bau.log | sort -u > ../aus/fehler.txt; tail -40 ../aus/bau.log >> ../aus/fehler.txt; echo "schlecht=1" >> $GITHUB_ENV; }
+          grep -E 'warning:|error:' ../aus/bau.log | sort -u | head -60 > ../aus/hinweise.txt || true
+      - name: Ansehen
+        if: env.schlecht != '1'
+        run: |
+          xcrun simctl boot $G || true; xcrun simctl bootstatus $G -b
+          xcrun simctl status_bar $G override --time 09:41 --batteryState charged --batteryLevel 100
+          xcrun simctl install $G ios/bau/Build/Products/Debug-iphonesimulator/HausiFit.app
+          export SIMCTL_CHILD_DEMO="$(python3 -c "import re,base64,datetime;t=datetime.date.today();print(base64.b64encode(re.sub(r'@(-?\d+)',lambda m:str(t+datetime.timedelta(int(m[1]))),open('ios/Konfig/demo.json').read()).encode()).decode())")"
+          for a in heute training essen-myday essen-calc planen-kalender ich-pakete eintragen optionen; do
+            xcrun simctl launch --terminate-running-process $G io.github.captheavenger.hausifit -ansicht $a -healthGefragt YES > /dev/null; sleep 11
+            xcrun simctl io $G screenshot aus/$a.png
+          done
+          xcrun simctl launch --terminate-running-process $G io.github.captheavenger.hausifit > /dev/null; sleep 12; xcrun simctl io $G screenshot aus/rechte.png
+          xcrun simctl spawn $G log show --last 5m --predicate 'process == "HausiFit"' --style compact 2>/dev/null | grep -iE 'error|fault|konsole' | tail -40 > aus/log.txt || true
+      - name: Ablegen
+        if: always()
+        run: |
+          rm -f aus/bau.log.gz; tail -400 aus/bau.log > aus/ende.log; rm aus/bau.log
+          cd aus; git init -q -b app-bilder; git config user.name bau; git config user.email bau@users.noreply.github.com; git add -A; git commit -qm "Bilder"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" app-bilder

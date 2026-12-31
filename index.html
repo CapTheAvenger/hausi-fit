@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#04070b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -255,7 +254,7 @@ details.acc .accbody{padding:0 14px 12px}
 .amtin::-webkit-outer-spin-button,.amtin::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .covrow{display:flex;align-items:center;gap:8px;margin:3px 0}
 .covrow .cl{flex:0 0 96px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.covrow .cb{flex:1;height:8px;border-radius:4px;background:var(--line,#8883);overflow:hidden}
+.covrow .cb{flex:1;height:8px;border-radius:4px;background:var(--line,var(--low));overflow:hidden}
 .covrow .cb>div{height:100%}
 .covrow .cv{flex:0 0 44px;font-size:12px;font-weight:650;text-align:right}
 .pickchip{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:12.5px;margin:3px 3px 0 0;cursor:pointer;color:var(--ink)}
@@ -263,18 +262,17 @@ details.acc .accbody{padding:0 14px 12px}
 .pickchip.must{background:#b8860b;border-color:#e2a400;color:#fff}
 .mdetrow td{background:var(--surface2);font-size:12px;padding:8px 10px}
 </style>
+<link rel="stylesheet" href="oeko/schrift.css"><link rel="stylesheet" href="oeko/rahmen.css?v=98e0765d"><link rel="stylesheet" href="oeko/haut.css?v=98e0765d">
+<link rel="apple-touch-icon" href="zentrale/icon.png"><link rel="icon" href="zentrale/icon.png">
+<script src="oeko/rahmen.js?v=98e0765d"></script><script src="oeko/pakete.js?v=98e0765d"></script><script src="oeko/koerper.js?v=98e0765d"></script>
 </head>
 <body>
 <header class="app">
-  <div>
-    <h1>🏋️ Hausi Fit</h1>
-    <div class="hsub" id="hsub"></div>
-  </div>
-  <div class="hbtns">
-    <button class="hbtn" id="langbtn">DE</button>
-    <button class="hbtn" id="themebtn">◑</button>
-  </div>
+  <div><h1 id="titel">Hausi Fit</h1><div class="hsub" id="hsub"></div></div>
+  <div class="hbtns"><button class="hbtn" id="ichbtn" data-geh="ich"></button></div>
 </header>
+<nav class="tabbar" id="tabbar" aria-label="Bereiche"></nav>
+<div class="unter" id="unter" role="group" aria-label="Unterbereiche"></div>
 <main>
   <section class="view" id="v-home"></section>
   <section class="view" id="v-train"></section>
@@ -283,14 +281,13 @@ details.acc .accbody{padding:0 14px 12px}
   <section class="view" id="v-food"></section>
   <section class="view" id="v-more"></section>
 </main>
-<nav class="tabbar" id="tabbar"></nav>
 <div class="modal-bg" id="modalbg" onclick="closeModal()"></div>
 <div class="modal" id="modal"></div>
 <div class="toast" id="toast"></div>
 
 <div id="login">
   <div class="loginbox">
-    <h1>🏋️ Hausi Fit</h1>
+    <h1>Hausi Fit</h1>
     <div class="sub" id="loginSub"></div>
     <button class="gbtn" id="googleBtn" onclick="doGoogle()">
       <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.2 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.2 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.6 39.6 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C41 35.4 44 30.2 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>
@@ -317,6 +314,7 @@ const CT = {"45° Beinpresse hohe Fußstellung":{"de":"45° Beinpresse hohe Fuß
 /* ================= I18N ================= */
 const I18N = {
 de:{
+ziel_btn:"Als Tagesziele in „Heute“ übernehmen", ziel_ok:"Tagesziele übernommen", u_plan:"Mein Plan", u_home:"Tagescheck", u_wissen:"Wissen", u_pakete:"Pakete", u_konto:"Konto", look:"Farbwelt und Ziele", look_btn:"Zentrale anpassen", iphone:"iPhone", iphone_btn:"Apple Health, Erinnerungen, Widget", alle_gleich:"Alle wie letztes Mal", heute_von:"{a} von {b} Übungen heute", noch_kcal:"kcal übrig", ueber_kcal:"kcal drüber", zu_text:"Dieser Bereich gehört zu einem Paket, das du noch nicht gebucht hast.", zu_btn:"Pakete ansehen", pk_sub:"Hier bestimmst du, was die App zeigt.", pk_frei:"Alles offen", pk_verkauf:"Verkauf testen", pk_frei_t:"Alles ist offen. Schalte aus, was du nicht brauchst.", pk_verkauf_t:"So sieht die App für Kunden aus: Nur Gratis-Bereiche und gebuchte Pakete sind offen. Die Preise sind Beispiele, hier wird nichts bezahlt.", pk_an:"Buchen", pk_ab:"Gebucht", pk_abo:"Abo", pk_einmal:"einmalig", pk_bereiche:"Bereiche ein- und ausschalten", pk_gratis:"gratis", pk_restore:"Käufe wiederherstellen", pk_angebot:"Angebote",
   tab_home:"Start",
   abs_q:"Warum steht so wenig Bauchtraining im Plan?",
   abs_a:"Weil dein Kurs ausdrücklich davon abrät. In den Plänen stehen vor allem Verbundübungen, die den Rumpf ohnehin mitbeanspruchen. Ein Sixpack entsteht nicht durch Crunches, sondern dadurch, dass die vorhandenen Bauchmuskeln aus dem Speckmantel auftauchen – das erledigt das Kaloriendefizit. Zusätzliches Bauchtraining ist erlaubt und schadet nicht, es ist nur ineffektiv. In Sjards eigenen Plänen kommt es in 2 von 15 vor, mit je 2 Sätzen.",
@@ -531,7 +529,7 @@ de:{
   know_title:"Wissen", know_sub:"Die wichtigsten Grundlagen aus dem Coaching – kompakt zusammengefasst.",
   split4:"4er Split", split2:"2er Split", split3:"3er Split (PPL)", split5:"2er+3er (5 Tage)", gk3:"Ganzkörper (2–3 Tage)", gk_a:"Tag A", gk_b:"Tag B", gk_c:"Tag C",
   day_1:"Tag 1 · Oberkörper", day_2:"Tag 2 · Beine & Bauch", day_3:"Tag 3 · Push (Brust/Schulter)", day_4:"Tag 4 · Pull (Rücken/Arme)",
-  fav_hint:"⭐ = dein aktueller Split (steht vorne und ist beim Start ausgewählt)",
+  fav_hint:"Stern = dein aktueller Split (steht vorne und ist beim Start ausgewählt)",
   login_sub:"Melde dich an – deine Daten werden sicher in der Cloud gespeichert.",
   login:"Anmelden", register:"Konto erstellen", email:"E-Mail", password:"Passwort (min. 6 Zeichen)",
   google_login:"Mit Google anmelden", or:"oder",
@@ -645,6 +643,7 @@ de:{
   pat_Beine_Glutes_isoliert:"Glutes isoliert", pat_Bauch_oder_Beine_Extra:"Bauch / Extra",
 },
 en:{
+ziel_btn:"Use as daily targets in Today", ziel_ok:"Daily targets saved", u_plan:"My plan", u_home:"Daily check", u_wissen:"Knowledge", u_pakete:"Packages", u_konto:"Account", look:"Colours and targets", look_btn:"Customise dashboard", iphone:"iPhone", iphone_btn:"Apple Health, reminders, widget", alle_gleich:"All same as last time", heute_von:"{a} of {b} exercises today", noch_kcal:"kcal left", ueber_kcal:"kcal over", zu_text:"This area is part of a package you have not booked yet.", zu_btn:"See packages", pk_sub:"Choose what the app shows.", pk_frei:"All open", pk_verkauf:"Test selling", pk_frei_t:"Everything is open. Switch off what you do not need.", pk_verkauf_t:"This is what customers see: only free areas and booked packages are open. Prices are examples, nothing is charged.", pk_an:"Book", pk_ab:"Booked", pk_abo:"Subscription", pk_einmal:"one-time", pk_bereiche:"Switch areas on and off", pk_gratis:"free", pk_restore:"Restore purchases", pk_angebot:"Offers",
   tab_home:"Home",
   abs_q:"Why is there so little ab work in the plan?",
   abs_a:"Because your course explicitly advises against it. The plans are built around compound lifts, which work the core anyway. A six-pack does not come from crunches but from the abs you already have emerging from the fat covering them – that is the calorie deficit's job. Extra ab work is allowed and does no harm, it is simply ineffective. In Sjard's own plans it appears in 2 of 15, with 2 sets each.",
@@ -859,7 +858,7 @@ en:{
   know_title:"Knowledge", know_sub:"The key fundamentals from the coaching – summarized concisely.",
   split4:"4-day split", split2:"2-day split", split3:"3-day split (PPL)", split5:"2+3 split (5 days)", gk3:"Full body (2–3 days)", gk_a:"Day A", gk_b:"Day B", gk_c:"Day C",
   day_1:"Day 1 · Upper body", day_2:"Day 2 · Legs & abs", day_3:"Day 3 · Push (chest/shoulders)", day_4:"Day 4 · Pull (back/arms)",
-  fav_hint:"⭐ = your current split (shown first and preselected at start)",
+  fav_hint:"Star = your current split (shown first and preselected at start)",
   login_sub:"Sign in – your data is stored safely in the cloud.",
   login:"Sign in", register:"Create account", email:"Email", password:"Password (min. 6 characters)",
   google_login:"Sign in with Google", or:"or",
@@ -973,6 +972,7 @@ en:{
   pat_Beine_Glutes_isoliert:"Glute isolation", pat_Bauch_oder_Beine_Extra:"Abs / extra",
 },
 es:{
+ziel_btn:"Usar como objetivos diarios en Hoy", ziel_ok:"Objetivos guardados", u_plan:"Mi plan", u_home:"Chequeo", u_wissen:"Guía", u_pakete:"Paquetes", u_konto:"Cuenta", look:"Colores y objetivos", look_btn:"Personalizar panel", iphone:"iPhone", iphone_btn:"Apple Health, avisos, widget", alle_gleich:"Todo como la última vez", heute_von:"{a} de {b} ejercicios hoy", noch_kcal:"kcal restantes", ueber_kcal:"kcal de más", zu_text:"Esta sección pertenece a un paquete que aún no tienes.", zu_btn:"Ver paquetes", pk_sub:"Elige qué muestra la app.", pk_frei:"Todo abierto", pk_verkauf:"Probar venta", pk_frei_t:"Todo está abierto. Desactiva lo que no necesites.", pk_verkauf_t:"Así la ven los clientes: solo lo gratuito y lo reservado está abierto. Precios de ejemplo, no se cobra nada.", pk_an:"Reservar", pk_ab:"Reservado", pk_abo:"Suscripción", pk_einmal:"pago único", pk_bereiche:"Activar o desactivar secciones", pk_gratis:"gratis", pk_restore:"Restaurar compras", pk_angebot:"Ofertas",
   tab_home:"Inicio",
   abs_q:"¿Por qué hay tan poco abdominal en el plan?",
   abs_a:"Porque tu curso lo desaconseja expresamente. Los planes se basan en ejercicios compuestos, que ya trabajan el core. Un six-pack no sale de los crunches, sino de que los abdominales que ya tienes asomen bajo la grasa: de eso se encarga el déficit calórico. El trabajo abdominal extra está permitido y no hace daño, simplemente es poco efectivo. En los planes de Sjard aparece en 2 de 15, con 2 series cada uno.",
@@ -1187,7 +1187,7 @@ es:{
   know_title:"Conocimiento", know_sub:"Los fundamentos clave del coaching – resumidos de forma concisa.",
   split4:"Split de 4 días", split2:"Split de 2 días", split3:"Split de 3 días (PPL)", split5:"Split 2+3 (5 días)", gk3:"Cuerpo completo (2–3 días)", gk_a:"Día A", gk_b:"Día B", gk_c:"Día C",
   day_1:"Día 1 · Tren superior", day_2:"Día 2 · Piernas y abdomen", day_3:"Día 3 · Push (pecho/hombros)", day_4:"Día 4 · Pull (espalda/brazos)",
-  fav_hint:"⭐ = tu split actual (aparece primero y se preselecciona al abrir)",
+  fav_hint:"Estrella = tu split actual (aparece primero y se preselecciona al abrir)",
   login_sub:"Inicia sesión – tus datos se guardan de forma segura en la nube.",
   login:"Iniciar sesión", register:"Crear cuenta", email:"Correo", password:"Contraseña (mín. 6 caracteres)",
   google_login:"Iniciar sesión con Google", or:"o",
@@ -1360,6 +1360,7 @@ function load(){
 }
 load();
 if(S.fav && DATA.splits.some(s=>s.id===S.fav)) S.split = S.fav;
+if(S.foodTab==='top' && !S.neu27){ S.foodTab='myday'; } S.neu27=1;
 
 /* ================= Cloud sync (Firebase) ================= */
 var FB = null;            // set by the module script when Firebase is ready (var => window.FB)
@@ -1400,6 +1401,29 @@ function applyDash(z){
   if(!n) return false;
   S.zts = neu; save(); return true;
 }
+/* Schritte, Essen und Gewicht aus der Zentrale (Apple Health) in Tagebuch, Schritte und Messungen übernehmen. */
+function applyTage(z){
+  if(!z || !z.days || !(z.ts > (S.zdt||0))) return false;
+  const ab = dTime(todayISO()) - 14*DAYMS; let n = 0;
+  for(const d in z.days){ if(dTime(d) < ab || d > todayISO()) continue;
+    const x = z.days[d];
+    if(x.steps > 0 && (S.steps||{})[d] !== Math.round(x.steps)){ S.steps = S.steps||{}; S.steps[d] = Math.round(x.steps); n++; }
+    if(x.kcal > 0 || x.p > 0){ S.diary = S.diary||{}; const o = S.diary[d]||{}, k = x.kcal>0?Math.round(x.kcal):o.kcal, q = x.p>0?Math.round(x.p):o.p;
+      if(o.kcal!==k || o.p!==q){ S.diary[d] = Object.assign({}, o, {kcal:k, p:q}); n++; } }
+  }
+  for(const b of z.body||[]) if(b.kg > 25 && dTime(b.d) >= ab && b.d <= todayISO()){
+    const m = (S.meas.gewicht||[]).find(e=>e.d===b.d);
+    if(!m || m.v !== b.kg){ logWeight(b.d, b.kg); n++; }
+  }
+  S.zdt = z.ts;
+  if(n) save();
+  return n > 0;
+}
+/* Tagesziele aus dem Rechner an die Zentrale geben (sie holt sie sich, die App schreibt dort nie hinein). */
+function zieleRaus(still){ const R=calcAll(), m=macroCalc(R.intake); S.zielOut={ts:Date.now(),kcal:Math.round(R.intake),p:Math.round(m.p),f:Math.round(m.f),c:Math.round(m.c),bmr:Math.round(R.bmr)}; save(); if(!still) toast(t('ziel_ok')); }
+/* Ein Tagesziel für alles: gilt in der Zentrale eins, nutzen es auch Tagesplaner und Tagebuch. */
+function zielHeute(){ const z=ZD(); if(z&&z.goals&&z.goals.kcal>0) return {kcal:Math.round(z.goals.kcal),p:Math.round(z.goals.p)}; const R=calcAll(); return {kcal:Math.round(R.intake),p:Math.round(macroCalc(R.intake).p)}; }
+function ZD(){ try{ return JSON.parse(localStorage.getItem('zentrale2')||'null'); }catch(e){ return null; } }
 async function pullDash(uid){
   const q = [];
   try{ const l = JSON.parse(localStorage.getItem('zentrale2')||'null'); if(l && l.uid===uid) q.push(l); }catch(e){}
@@ -1412,17 +1436,19 @@ async function pullDash(uid){
       if(!o || x.lift[id][d].ts > o.ts) z.lift[id][d] = x.lift[id][d];
     }
     if(x.ld && (!z.ld || x.ld.ts > z.ld.ts)) z.ld = x.ld;
+    if(x.days && (!z.ts || x.ts > z.ts)){ z.ts = x.ts; z.days = x.days; z.body = x.body; }
   }
-  return applyDash(z);
+  const a = applyDash(z), b = applyTage(z);
+  return a || b;
 }
 async function onAuth(user){
   if(DEMO){ document.getElementById('login').classList.remove('open'); return; }
   cloudUser = user;
   if(!user){
-    if(S.guest){ document.getElementById('login').classList.remove('open'); setSync('off'); return; }
+    if(S.guest){ document.getElementById('login').classList.remove('open'); setSync('off'); RA.post({t:'angemeldet',neu:!!einrichten()}); return; }
     document.getElementById('login').classList.add('open');
     setSync('off');
-    renderLogin();
+    renderLogin(); RA.post({t:'anmelden'});
     return;
   }
   document.getElementById('login').classList.remove('open');
@@ -1433,7 +1459,7 @@ async function onAuth(user){
       if(rts >= (S.ts||0)){
         try{
           const obj = JSON.parse(remote.json);
-          S = Object.assign(defaultState(), obj);
+          S = Object.assign(defaultState(), obj, {foodTab:S.foodTab, neu27:1});
           try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){}
           if(S.fav && DATA.splits.some(s=>s.id===S.fav)) S.split = S.fav;
           setTheme(S.theme);
@@ -1447,7 +1473,8 @@ async function onAuth(user){
     setSync('ok');
     await pullDash(user.uid);
   }catch(e){ setSync('err'); }
-  renderAll();
+  renderAll(); RA.post({t:'angemeldet',neu:!!einrichten()});
+  if(nachLogin && !einrichten()){ nachLogin=false; RA.geh('heute'); }
 }
 /* pull fresh data when returning to the app */
 document.addEventListener('visibilitychange', async ()=>{
@@ -1455,10 +1482,8 @@ document.addEventListener('visibilitychange', async ()=>{
   try{
     const remote = await FB.loadState(cloudUser.uid);
     if(remote && remote.json && (remote.ts||0) > (S.ts||0)){
-      S = Object.assign(defaultState(), JSON.parse(remote.json));
+      S = Object.assign(defaultState(), JSON.parse(remote.json), {foodTab:S.foodTab, neu27:1});
       try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){}
-      if(S.theme==='auto') document.documentElement.removeAttribute('data-theme');
-      else document.documentElement.setAttribute('data-theme', S.theme);
       renderAll();
     }
     setSync('ok');
@@ -1482,6 +1507,7 @@ function renderLogin(){
   const o2 = document.getElementById('orsep2'); if(o2) o2.textContent = t('or');
 }
 function startGuest(){
+  setTimeout(()=>RA.post({t:'angemeldet',neu:!!einrichten()}),0);
   S.guest = true; save();
   document.getElementById('login').classList.remove('open');
   renderAll(); showTab('home');
@@ -1537,7 +1563,7 @@ function fmt(n, dec=0){
   if(n===null||n===undefined||isNaN(n)) return '–';
   return Number(n).toLocaleString(S.lang==='de'?'de-DE':(S.lang==='es'?'es-ES':'en-US'),{minimumFractionDigits:dec, maximumFractionDigits:dec});
 }
-function todayISO(){ const d=new Date(); return d.toISOString().slice(0,10); }
+function todayISO(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function fmtDate(iso){
   const d = new Date(iso+'T12:00:00');
   return d.toLocaleDateString(S.lang==='de'?'de-DE':(S.lang==='es'?'es-ES':'en-US'),{day:'2-digit',month:'2-digit'});
@@ -1656,9 +1682,9 @@ function setupFinish(){
   S.setup = {done:true, step:4};
   const w = +S.calc.weight||0;
   if(w>0) logWeight(todayISO(), w);
-  save(); renderAll(); showTab('home'); window.scrollTo(0,0);
+  save(); fertigHeute();
 }
-function setupSkip(){ S.setup = {done:true, step:0}; save(); renderAll(); showTab('home'); }
+function setupSkip(){ S.setup = {done:true, step:0}; save(); fertigHeute(); }
 function setupName(v){ S.name = (v||'').trim().slice(0,24); save(); }
 function setupGoal(kind){
   S.calc.deficit = kind==='lose' ? 20 : (kind==='hold' ? 0 : 0);
@@ -1666,6 +1692,7 @@ function setupGoal(kind){
   if(kind==='gain') S.calc.deficit = 0;
   save(); renderHome();
 }
+function fertigHeute(){ zieleRaus(true); RA.geh('heute'); }
 function renderSetup(){
   const c = S.calc, st = S.setup.step||0;
   const R = calcAll(), m = macroCalc(R.intake);
@@ -1728,7 +1755,7 @@ function renderSetup(){
   } else {
     h += `<h2 style="margin:0 2px 4px">${esc(t('su4_title'))}</h2>
       <div class="note" style="margin:0 2px 14px">${esc(t('su4_sub'))}</div>`;
-    for(const sp of DATA.splits){
+    for(const sp of DATA.splits.filter(x=>planAn(x.id))){
       const on = S.split===sp.id;
       h += `<div class="card" style="margin:0 0 8px;padding:10px 12px;cursor:pointer;${on?'border-color:var(--accent)':''}" onclick="S.split='${sp.id}';S.dayIdx=0;save();renderHome()">
         <div style="display:flex;gap:10px;align-items:baseline">
@@ -1786,7 +1813,7 @@ function renderHome(){
   h += `<div class="card"><div class="exrow" style="margin-top:0">
       <div class="fld" style="flex:1.4"><label>${esc(t('steps_today'))}</label>
         <div class="numwrap"><input type="number" inputmode="numeric" id="stepsIn" step="500" min="0" placeholder="0" value="${stToday??''}"><span class="numunit">${esc(t('steps_unit'))}</span></div></div>
-      <button class="btn savebtn" onclick="addStepsToday()">✓</button>
+      <button class="btn savebtn" onclick="addStepsToday()">${RA.ic('ja')}</button>
     </div>
     ${st7!=null? `<div class="statline" style="margin-top:6px"><span class="sl">${esc(t('steps_avg7'))}</span>
       <span class="sv" style="color:${st7>=5000?'var(--good)':'var(--muted)'}">${fmt(st7)} ${esc(t('steps_unit'))}</span></div>
@@ -1797,9 +1824,9 @@ function renderHome(){
   // Adhärenz-Checkliste
   const ck = checkState(), done = checkDone(), total = 7;
   const auto = (ok,lab,hint,tab)=>`<div class="list-item" ${tab?`onclick="showTab('${tab}')" style="cursor:pointer"`:''}>
-    <span>${ok?'✅':'⬜'} ${esc(lab)}</span><span class="note" style="text-align:right">${esc(hint)}</span></div>`;
+    <span>${haken(ok)} ${esc(lab)}</span><span class="note" style="text-align:right">${esc(hint)}</span></div>`;
   const rate = (key,lab)=>`<div style="padding:7px 0;border-bottom:1px solid var(--rule,rgba(128,128,128,.15))">
-    <div class="statline" style="border:0;padding:0 0 4px"><span class="sl">${ck[key]?'✅':'⬜'} ${esc(lab)}</span></div>
+    <div class="statline" style="border:0;padding:0 0 4px"><span class="sl">${haken(ck[key])} ${esc(lab)}</span></div>
     <div class="chips" style="margin:0">${[0,1,2,3,4,5].map(n=>
       `<button class="chip ${ck.vals[key]===n?'on':''}" style="min-width:38px;padding:4px 8px" onclick="setCheck('${key}',${n})">${n}</button>`).join('')}</div></div>`;
   h += `<details class="acc" data-acc="home-check" ${done<total?'open':''}><summary>${esc(t('check_title'))}
@@ -1809,7 +1836,7 @@ function renderHome(){
     ${auto(ck.prot, t('check_prot'), ck.prot? fmt(S.diary[todayISO()].p)+' '+t('g') : t('check_open'), 'food')}
     ${auto(ck.steps, t('check_steps'), ck.steps? fmt(S.steps[todayISO()]) : t('check_open'), null)}
     ${auto(ck.train, t('check_train'), ck.train? t('check_donetoday') : t('check_restday'), 'train')}
-    <div class="statline"><span class="sl">${ck.sleep?'✅':'⬜'} ${esc(t('check_sleep'))}</span>
+    <div class="statline"><span class="sl">${haken(ck.sleep)} ${esc(t('check_sleep'))}</span>
       <span class="sv"><span class="numwrap" style="display:inline-flex;width:110px">
         <input type="number" inputmode="decimal" step="0.5" min="0" max="14" value="${ck.vals.sleep??''}" placeholder="0"
           onchange="setCheck('sleep', this.value===''?null:+this.value)"><span class="numunit">h</span></span></span></div>
@@ -1825,7 +1852,7 @@ function renderHome(){
     <span class="sv">${fmt(md.p)} / ${fmt(md.f)} / ${fmt(md.c)} ${t('g')}</span></div></div>`;
   // next workout
   h += `<div class="card" onclick="showTab('train')" style="cursor:pointer">
-    <div class="expat">${esc(t('dash_next'))}${S.fav?' ⭐':''}</div>
+    <div class="expat">${esc(t('dash_next'))}</div>
     <div style="font-size:16px;font-weight:650;margin:2px 0">${esc(t(sp.nameKey))} · ${esc(t(day.nameKey))}</div>
     <div class="note">${esc(firstEx)}…</div></div>`;
   // last measurement
@@ -1857,18 +1884,22 @@ function lastLog(eid){
   return null;
 }
 function renderTrain(){
+  if(S.vor && planAn(S.vor.s)){ S.split = S.vor.s; S.dayIdx = S.vor.i; delete S.vor; save(); }   /* gesperrter Plan ist wieder frei */
+  if(!planAn(S.split)){ const e = DATA.splits.find(x=>planAn(x.id)); if(e){ S.vor = S.vor||{s:S.split,i:S.dayIdx}; S.split = e.id; S.dayIdx = 0; } }
   const sp = getSplit();
   if(S.dayIdx >= sp.days.length) S.dayIdx = 0;
-  let h = '<div class="chips" style="flex-wrap:wrap;overflow:visible">';   /* fuenf Plaene: umbrechen statt seitlich verstecken */
-  const ordered = DATA.splits.slice().sort((a,b)=>(a.id===S.fav?-1:0)-(b.id===S.fav?-1:0));
+  if(!DATA.splits.some(x=>planAn(x.id))){ document.getElementById('v-train').innerHTML = schloss('p_split3'); return; }
+  let h = trainHeld() + '<div class="chips" style="flex-wrap:wrap;overflow:visible">';   /* fuenf Plaene: umbrechen statt seitlich verstecken */
+  const ordered = DATA.splits.filter(x=>PK.stand('p_'+x.id,S.pk)!=='weg').sort((a,b)=>(a.id===S.fav?-1:0)-(b.id===S.fav?-1:0));
   for(const s of ordered){
     const isFav = s.id===S.fav, isOn = s.id===S.split;
-    const star = isOn ? `<span class="star" onclick="event.stopPropagation();toggleFav('${s.id}')">${isFav?'⭐':'☆'}</span>` : (isFav?' ⭐':'');
-    h += `<button class="chip ${isOn?'on':''}" onclick="S.split='${s.id}';S.dayIdx=0;save();renderTrain()">${esc(t(s.nameKey))}${star}</button>`;
+    const star = isOn ? `<span class="star" onclick="event.stopPropagation();toggleFav('${s.id}')">${isFav?RA.ic('stern',16).replace('fill="none"','fill="currentColor"'):RA.ic('stern',16)}</span>` : (isFav?RA.ic('stern',14).replace('fill="none"','fill="currentColor"'):'');
+    if(!planAn(s.id)){ h += `<button class="chip" onclick="kaufBox('p_${s.id}')">${RA.ic('schloss',15)} ${esc(t(s.nameKey))}</button>`; continue; }
+    h += `<button class="chip ${isOn?'on':''}" onclick="delete S.vor;S.split='${s.id}';S.dayIdx=0;save();showTab('train')">${esc(t(s.nameKey))}${star}</button>`;
   }
   h += '</div><div class="chips">';
   sp.days.forEach((d,i)=>{
-    h += `<button class="chip ${i===S.dayIdx?'on':''}" onclick="S.dayIdx=${i};save();renderTrain()">${esc(t(d.nameKey))}</button>`;
+    h += `<button class="chip ${i===S.dayIdx?'on':''}" onclick="S.dayIdx=${i};save();showTab('train')">${esc(t(d.nameKey))}</button>`;
   });
   h += '</div>';
   h += `<div class="note" style="margin:0 2px 4px">${esc(t(sp.nameKey+'_sub'))}</div>`;
@@ -1886,10 +1917,10 @@ function renderTrain(){
     const w = ('w' in sv ? sv.w : st.w) ?? '';
     const r = sv.r || slot.rep;
     const sets = sv.s ?? slot.set;
-    h += `<div class="card excard">
+    h += `<div class="card excard ${ll&&ll.d===todayISO()?'fertig':''}">
       <div class="exhead"><div style="min-width:0">
         <div class="expat">${esc(t('pat_'+slot.pattern))}</div>
-        <button class="exname" onclick="openPicker('${sp.id}',${S.dayIdx},${si})">${esc(exName(eid))} <span class="sw">⇄ ${esc(t('swap'))}</span></button>
+        <button class="exname" onclick="openPicker('${sp.id}',${S.dayIdx},${si})">${esc(exName(eid))} <span class="sw">${RA.ic('tausch',15)} ${esc(t('swap'))}</span></button>
         <div class="extarget">${esc(t('target'))}: ${esc(slot.rep)} ${esc(t('reps'))} × ${slot.set} ${esc(t('sets'))}${(S.rirOn && slot.rir!=null)? ' · RIR '+slot.rir : ''}</div>
         ${meta.muskel? `<details class="acc" data-acc="ex-${eid}" style="margin:6px 0 0"><summary><span>${esc(tc(meta.muskel))}</span></summary><div class="accbody">
           ${meta.cue? `<div class="note" style="margin:0">${esc(tc(meta.cue))}</div>`:''}
@@ -1910,7 +1941,7 @@ function renderTrain(){
           <div class="numwrap"><input type="number" inputmode="numeric" id="s_${eid}_${si}" value="${sets??''}" onchange="slotVals('${eid}',true).s=+this.value||null;save()"></div></div>
         ${S.rirOn? `<div class="fld"><label>RIR</label>
           <div class="numwrap"><input type="number" inputmode="numeric" min="0" max="6" id="rir_${eid}_${si}" value="${sv.rir??(slot.rir??'')}" onchange="slotVals('${eid}',true).rir=this.value===''?null:+this.value;save()"></div></div>`:''}
-        <button class="btn savebtn" onclick="logSet('${eid}',${si})">✓</button>
+        <button class="btn savebtn" onclick="logSet('${eid}',${si})" aria-label="${esc(t('saved'))}">${RA.ic('ja')}</button>
       </div>
       ${st.hist && st.hist.length ? `<div class="histwrap">${esc(t('history'))}: ${st.hist.slice(-5).reverse().map(x=>`<span class="histchip">${fmtDate(x.d)} · ${fmtW(x.w)}${t('kg')}×${esc(x.r??'')}${(S.rirOn && x.rir!=null)?' @'+x.rir:''}</span>`).join('')}</div>`:''}
     </div>`;
@@ -1919,14 +1950,14 @@ function renderTrain(){
     <div class="note" style="margin:0">${esc(t('abs_a'))}</div></div></details>`;
   const done = day.slots.every((sl,si)=>{ const e=S.ex[slotExercise(sp.id,S.dayIdx,si)];
     return e && e.hist && e.hist.length && e.hist[e.hist.length-1].d===todayISO(); });
-  h += `<button class="btn ${done?'':'sec'}" style="width:100%;margin:4px 0 10px" onclick="finishDay()">✓ ${esc(t('train_finish'))}</button>
+  h += `<button class="btn ${done?'':'sec'}" style="width:100%;margin:4px 0 10px" onclick="finishDay()">${esc(t('train_finish'))}</button>
     <div class="note" style="margin:0 2px 16px">${esc(t('train_finish_note').replace('{d}', t(sp.days[(S.dayIdx+1)%sp.days.length].nameKey)))}</div>`;
-  document.getElementById('v-train').innerHTML = h;
+  document.getElementById('v-train').innerHTML = h; heldAn();
 }
 function finishDay(){
   const sp = getSplit();
   S.dayIdx = (S.dayIdx+1) % sp.days.length;
-  save(); toast(t('train_finished')); renderTrain(); window.scrollTo(0,0);
+  save(); RA.post({t:'gut'}); toast(t('train_finished')); renderTrain(); window.scrollTo(0,0);
 }
 function setRir(on){ S.rirOn = !!on; save(); renderMore(); }
 function toggleFav(id){
@@ -1943,16 +1974,18 @@ function exMeta(eid){
    bei Isolationsübungen 1-3 — die App startete bisher gar nichts. */
 let _restT = null, _restEnd = 0;
 function startRest(eid){
+  if(!PK.an('pause',S.pk)) return;
   const m = exMeta(eid);
   const sec = m.typ==='grund' ? 180 : 90;
   _restEnd = Date.now() + sec*1000;
+  RA.post({t:'pause',ende:_restEnd,name:exName(eid)});
   if(_restT) clearInterval(_restT);
   _restT = setInterval(tickRest, 250);
   tickRest();
 }
 function stopRest(){
   if(_restT) clearInterval(_restT);
-  _restT = null; _restEnd = 0;
+  _restT = null; _restEnd = 0; RA.post({t:'pauseEnde'});
   const bar = document.getElementById('restbar'); if(bar) bar.remove();
 }
 function tickRest(){
@@ -2009,7 +2042,7 @@ function logSet(eid, si){
   if(e.hist.length && e.hist[e.hist.length-1].d === d) e.hist[e.hist.length-1] = entry;
   else e.hist.push(entry);
   if(e.hist.length>60) e.hist = e.hist.slice(-60);
-  save(); toast(t('saved')); renderTrain();
+  save(); RA.post({t:'gut'}); toast(t('saved')); renderTrain();
   if(S.restOn!==false) startRest(eid);
 }
 function openPicker(splitId, dayIdx, slotIdx){
@@ -2262,9 +2295,10 @@ function renderCalc(){
   const rfDays = c.gender==='m'?rf.m:rf.f;
   const inp=(id,lab,val,step,min)=>`<div class="fld"><label for="cf_${id}">${esc(lab)}</label><input id="cf_${id}" type="number" inputmode="decimal" step="${step||1}" min="${min||0}" value="${val}" onchange="${id==='weight'?'setCalcWeight(+this.value)':'S.calc.'+id+'=+this.value;save();calcSoon()'}"></div>`;
   let h = `<div style="display:flex;gap:8px;margin:6px 0 2px">
-    <button class="btn sec" style="flex:1" onclick="saveMyCalc()">💾 ${esc(t('calc_savemine'))}</button>
-    ${S.calcSaved? `<button class="btn sec" style="flex:1" onclick="loadMyCalc()">↩️ ${esc(t('calc_loadmine'))}</button>`:''}
-  </div>${window._calcSavedFlash? `<div id="calcsavedflash" class="note" style="text-align:center;margin:4px 0;color:#2e9e5b;font-weight:650">${esc(t('calc_savedok'))}</div>`:''}
+    <button class="btn sec" style="flex:1" onclick="saveMyCalc()">${esc(t('calc_savemine'))}</button>
+    ${S.calcSaved? `<button class="btn sec" style="flex:1" onclick="loadMyCalc()">${esc(t('calc_loadmine'))}</button>`:''}
+  </div>${window._calcSavedFlash? `<div id="calcsavedflash" class="note" style="text-align:center;margin:4px 0;color:var(--hot);font-weight:650">${esc(t('calc_savedok'))}</div>`:''}
+  <button class="btn" style="width:100%;margin-top:8px" onclick="zieleRaus()">${esc(t('ziel_btn'))}</button>
   <h2>${esc(t('calc_title'))}</h2>
   <div class="card"><h3 style="margin-top:0">${esc(t('your_data'))}</h3>
     <div class="rowflex" style="margin-bottom:10px">
@@ -3205,14 +3239,11 @@ function addDiary(){
   toast(t('saved')); renderFood();
 }
 function diaryTakePlan(){
-  const R = calcAll(), m = macroCalc(R.intake);
-  document.getElementById('dgKcal').value = Math.round(R.intake);
-  document.getElementById('dgProt').value = Math.round(m.p);
+  document.getElementById('dgKcal').value = zielHeute().kcal;
+  document.getElementById('dgProt').value = zielHeute().p;
 }
 function renderFood(){
-  let h = `<div class="subtabs">
-    ${['top','myday','log','db','recipes','shop'].map(k=>`<button class="subtab ${S.foodTab===k?'on':''}" onclick="S.foodTab='${k}';save();renderFood()">${esc(t('food_'+k))}</button>`).join('')}
-  </div>`;
+  let h = ['myday','log'].includes(S.foodTab) ? essenHeld() : '';
   if(S.foodTab==='top'){
     const N = DATA.nutrition;
     const macroVal = (fc, it) => {
@@ -3253,7 +3284,7 @@ function renderFood(){
       const target = Math.round(calcAll().intake)||1;
       const pct = Math.round(tk/target*100);
       h += `<div class="card" style="padding:10px 14px">
-        <div style="display:flex;justify-content:space-between;align-items:baseline"><b>🧮 ${esc(t('microplan_title'))}</b><span class="note">${fmt(tg)} g</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><b>${esc(t('microplan_title'))}</b><span class="note">${fmt(tg)} g</span></div>
         <div style="margin-top:4px;font-size:16px"><b>${fmt(tk)}</b> ${t('kcal')} <span class="note">= ${pct} % ${esc(t('microplan_of'))} (${fmt(target)})</span></div>
         <div class="note" style="margin-top:2px">${esc(t('protein'))} ${fmt(tp,1)} g · ${esc(t('carbs'))} ${fmt(tcb,1)} g · ${esc(t('fat'))} ${fmt(tf,1)} g</div></div>`;
     }
@@ -3261,15 +3292,15 @@ function renderFood(){
       const rda = mi.rda[sex];
       const planSum = mi.sources.reduce((acc,s)=>acc + (+S.microAmt[s.n]||0)/100*s.v, 0);
       const planPct = Math.round(planSum/rda*100);
-      const planBadge = planSum>0 ? `<span class="note" style="font-weight:650;color:${planPct>=100?'var(--good,#2e9e5b)':'var(--accent)'}">${planPct} %</span>` : `<span class="note" style="font-weight:400">${fmt(rda)} ${mi.unit}/${t('today')}</span>`;
+      const planBadge = planSum>0 ? `<span class="note" style="font-weight:650;color:${planPct>=100?'var(--good,var(--hot))':'var(--accent)'}">${planPct} %</span>` : `<span class="note" style="font-weight:400">${fmt(rda)} ${mi.unit}/${t('today')}</span>`;
       h += `<details class="acc" ${S.microOpen===mi.key?'open':''} ontoggle="S.microOpen=this.open?'${mi.key}':(S.microOpen==='${mi.key}'?null:S.microOpen)"><summary><span>${mi.icon} ${esc(t('micro_'+mi.key))}</span>
         ${planBadge}</summary><div class="accbody">
         <div class="statline"><span class="sl">${esc(t('micro_need'))} (${esc(t('mann_frau'))})</span>
           <span class="sv">${fmt(mi.rda.m)} / ${fmt(mi.rda.f)} ${mi.unit}</span></div>`;
       if(planSum>0){
         h += `<div class="statline"><span class="sl">${esc(t('micro_plan'))}</span>
-          <span class="sv" style="color:${planPct>=100?'var(--good,#2e9e5b)':'var(--accent)'}">${fmt(planSum, planSum<10?1:0)} ${mi.unit} · ${planPct} %</span></div>
-          <div style="height:6px;border-radius:3px;background:var(--line,#8883);overflow:hidden;margin:4px 0 2px"><div style="height:100%;width:${Math.min(100,planPct)}%;background:${planPct>=100?'#2e9e5b':'var(--accent)'}"></div></div>`;
+          <span class="sv" style="color:${planPct>=100?'var(--good,var(--hot))':'var(--accent)'}">${fmt(planSum, planSum<10?1:0)} ${mi.unit} · ${planPct} %</span></div>
+          <div style="height:6px;border-radius:3px;background:var(--line,var(--low));overflow:hidden;margin:4px 0 2px"><div style="height:100%;width:${Math.min(100,planPct)}%;background:${planPct>=100?'var(--hot)':'var(--accent)'}"></div></div>`;
       }
       h += `<table class="mini" style="margin-top:8px"><thead><tr><th></th><th class="num">${esc(t('per100'))}</th><th class="num">${esc(t('micro_for100'))}</th><th class="num">${esc(t('micro_amt'))}</th></tr></thead><tbody>`;
       for(const s of mi.sources){
@@ -3290,7 +3321,7 @@ function renderFood(){
   }
   else if(S.foodTab==='myday'){
     const md=S.myday;
-    if(!md.kcalMan) md.kcal=Math.round(calcAll().intake);
+    if(!md.kcalMan) md.kcal=zielHeute().kcal;
     if(!md.protMan) md.prot=Math.round(macroCalc(md.kcal).p);
     h += `<h2 style="margin-top:4px">${esc(t('myday_title'))}</h2><div class="note" style="margin:0 2px 10px">${esc(t('myday_sub'))}</div>`;
     h += `<div class="card"><div style="display:flex;gap:10px">
@@ -3349,8 +3380,8 @@ function renderFood(){
       /* Engpass-Karte: sagt, WARUM der Plan unter dem Ziel bleibt, statt ihn still zu zeigen */
       if(R.diag){
         const D = R.diag, MN = {p:t('protein'), c:t('carbs'), f:t('fat')};
-        let dh = `<div class="card" style="padding:10px 12px;border-color:#d9822b">
-          <h3 style="margin:0 0 4px;font-size:13px;color:#d9822b">\u{1F50E} ${esc(t('myday_short_title'))}</h3>
+        let dh = `<div class="card" style="padding:10px 12px;border-color:var(--bad)">
+          <h3 style="margin:0 0 4px;font-size:13px;color:var(--bad)">\u{1F50E} ${esc(t('myday_short_title'))}</h3>
           <div class="note" style="margin:0 0 6px">${esc(t('myday_short_lead')
             .replace('{pct}', D.pct).replace('{k}', fmt(+S.myday.kcal||0)).replace('{miss}', fmt(D.missing)))}</div>`;
         let any = false;
@@ -3378,7 +3409,7 @@ function renderFood(){
           return {m, amt, pct:R.rda[m.key]>0 ? Math.round(amt/R.rda[m.key]*100) : null};
         }).filter(x=>x.pct>=3);
         let det = `<b>${esc(t('protein'))}</b> ${fmt(gr*f.p/100,1)} g · <b>${esc(t('carbs'))}</b> ${fmt(gr*f.c/100,1)} g · <b>${esc(t('fat'))}</b> ${fmt(gr*f.f/100,1)} g`;
-        if(mParts.length) det += '<br>' + mParts.map(x=>`${x.m.icon} ${esc(t('micro_'+x.m.key))}: ${fmt(x.amt, x.amt<10?1:0)} ${x.m.unit} (<b style="color:${x.pct>=100?'#2e9e5b':'var(--accent)'}">${x.pct} %</b>)`).join(' · ');
+        if(mParts.length) det += '<br>' + mParts.map(x=>`${x.m.icon} ${esc(t('micro_'+x.m.key))}: ${fmt(x.amt, x.amt<10?1:0)} ${x.m.unit} (<b style="color:${x.pct>=100?'var(--hot)':'var(--accent)'}">${x.pct} %</b>)`).join(' · ');
         else det += `<br><span class="note">${esc(t('myday_nomicro'))}</span>`;
         h += `<tr onclick="toggleMydayRow(${i})" style="cursor:pointer"><td>${f.ic} ${esc(tc(f.n))} <span class="note">▾</span></td>
           <td class="num" style="font-weight:650">${fmt(gr)} g${convLine(f.n, gr)}</td>
@@ -3408,8 +3439,8 @@ function renderFood(){
       });
       h += `</div></details>`;
       const bar=(label,pct,corr)=>{ let col;
-        if(corr){ col = (pct>=90&&pct<=115)?'#2e9e5b':((pct>=70&&pct<135)?'var(--accent)':'#d9822b'); }
-        else{ col = pct>=100?'#2e9e5b':(pct>=70?'var(--accent)':'#d9822b'); }
+        if(corr){ col = (pct>=90&&pct<=115)?'var(--hot)':((pct>=70&&pct<135)?'var(--accent)':'var(--bad)'); }
+        else{ col = pct>=100?'var(--hot)':(pct>=70?'var(--accent)':'var(--bad)'); }
         return `<div class="covrow"><span class="cl">${label}</span><div class="cb"><div style="width:${Math.min(100,pct)}%;background:${col}"></div></div><span class="cv" style="color:${col}">${pct>999?'999+':Math.round(pct)} %</span></div>`; };
       h += `<div class="card"><h3 style="margin-top:0">${esc(t('myday_cov'))}</h3>`;
       h += bar(esc(t('kcal')), R.T.k/(+S.myday.kcal||1)*100, true);
@@ -3417,7 +3448,7 @@ function renderFood(){
       h += bar(esc(t('carbs'))+' ~'+fmt(R.C||0)+' g', R.T.c/Math.max(R.C||1,1)*100, true);
       h += bar(esc(t('fat'))+' ~'+fmt(R.Fmin)+' g', R.T.f/R.Fmin*100, true);
       h += bar('🌾 '+esc(t('fiber'))+' ~'+fmt(R.Ftarget)+' g', R.T.fi/Math.max(R.Ftarget,1)*100);
-      h += `<div style="height:1px;background:var(--line,#8883);margin:8px 0"></div>`;
+      h += `<div style="height:1px;background:var(--line,var(--low));margin:8px 0"></div>`;
       R.micros.forEach((m,j)=>{
         const lbl = m.icon+' '+esc(t('micro_'+m.key)) + (MICRO_SUPP.has(m.key)? ' 💊':'');
         h += bar(lbl, R.rda[m.key]>0 ? R.T.mi[j]/R.rda[m.key]*100 : 0);
@@ -3432,7 +3463,7 @@ function renderFood(){
         <div class="statline"><span class="sl">💡 ${esc(t('myday_density'))}</span><span class="sv">${fmt(R.T.p/Math.max(R.T.k,1)*1000)} g / 1000 ${t('kcal')}</span></div></div>`;
       /* Sicherheits- und Qualitätshinweise */
       if(R.warns && R.warns.length){
-        h += `<div class="card" style="padding:10px 14px;border-left:3px solid #d9822b"><h3 style="margin-top:0">🛡️ ${esc(t('myday_safety'))}</h3>`;
+        h += `<div class="card" style="padding:10px 14px;border-left:3px solid var(--bad)"><h3 style="margin-top:0">🛡️ ${esc(t('myday_safety'))}</h3>`;
         for(const w of R.warns){
           let txt='';
           if(w.type==='ul') txt = t('warn_ul').replace('{n}', t('micro_'+w.key)).replace('{v}', fmt(w.val)+' '+w.unit).replace('{ul}', fmt(w.ul)+' '+w.unit);
@@ -3448,7 +3479,7 @@ function renderFood(){
       if(R.gaps && R.gaps.length){
         h += `<div class="card"><h3 style="margin-top:0">⚠️ ${esc(t('myday_gaps'))}</h3><div class="note" style="margin:0 0 6px">${esc(t('myday_gaps_note'))}</div>`;
         for(const gp of R.gaps){
-          h += `<div style="margin:10px 0 2px;font-weight:650">${gp.icon} ${esc(gp.macro? t(gp.key) : t('micro_'+gp.key))} <span style="color:#d9822b">${gp.cov} %</span></div>`;
+          h += `<div style="margin:10px 0 2px;font-weight:650">${gp.icon} ${esc(gp.macro? t(gp.key) : t('micro_'+gp.key))} <span style="color:var(--bad)">${gp.cov} %</span></div>`;
           if(gp.sugg.length){
             h += `<div>`+gp.sugg.map(sg=>{ const nEsc=esc(sg.n).replace(/'/g,"\\'");
               return `<button class="pickchip" onclick="S.myday.sel['${nEsc}']=1;save();calcMyday()">＋ ${sg.ic} ${esc(tc(sg.n))}</button>`; }).join('')+`</div>`;
@@ -3462,8 +3493,7 @@ function renderFood(){
     }
   }
   else if(S.foodTab==='log'){
-    const R = calcAll(), m = macroCalc(R.intake);
-    const zielK = Math.round(R.intake), zielP = Math.round(m.p);
+    const zielK = zielHeute().kcal, zielP = zielHeute().p;
     const heute = (S.diary||{})[todayISO()] || {};
     const arr = diaryArr();
     const a14k = diaryAvg(14,'kcal'), a14p = diaryAvg(14,'p'), a7k = diaryAvg(7,'kcal');
@@ -3474,7 +3504,7 @@ function renderFood(){
           <div class="fld" style="flex:1.2"><label>${esc(t('date'))}</label><input type="date" id="dgDate" value="${todayISO()}"></div>
           <div class="fld"><label>${esc(t('kcal'))}</label><div class="numwrap"><input type="number" inputmode="numeric" step="50" min="0" id="dgKcal" placeholder="${zielK}" value="${heute.kcal??''}"></div></div>
           <div class="fld"><label>${esc(t('protein'))} (${t('g')})</label><div class="numwrap"><input type="number" inputmode="numeric" step="5" min="0" id="dgProt" placeholder="${zielP}" value="${heute.p??''}"></div></div>
-          <button class="btn savebtn" onclick="addDiary()">✓</button>
+          <button class="btn savebtn" onclick="addDiary()">${RA.ic('ja')}</button>
         </div>
         <button class="btn sec" style="width:100%;margin-top:8px" onclick="diaryTakePlan()">${esc(t('log_takeplan').replace('{k}',fmt(zielK)).replace('{p}',fmt(zielP)))}</button>
       </div>`;
@@ -3593,26 +3623,26 @@ function calcPortion(i){
 
 /* ================= More ================= */
 function renderMore(){
-  let h = '';
+  let h = ''; const TEIL = {};
   // ===== Wissen =====
   h += `<h2 style="margin-top:6px">${esc(t('know_title'))}</h2><div class="note" style="margin:0 2px 10px">${esc(t('know_sub'))}</div>`;
   for(const a of DATA.articles){
-    h += `<details class="acc"><summary><span>${a.ic} ${esc(tc(a.title))}</span></summary><div class="accbody">
+    h += `<details class="acc"><summary><span><span class="emo">${a.ic}</span> ${esc(tc(a.title))}</span></summary><div class="accbody">
       <ul class="artlist">${a.points.map(p=>`<li>${esc(tc(p))}</li>`).join('')}</ul></div></details>`;
   }
   // ===== Supplemente =====
   h += `<h2>${esc(t('suppl_title'))}</h2><div class="note" style="margin:0 2px 10px">${esc(t('suppl_sub'))}</div>`;
   const suppCard = (s)=>`<div class="card" style="padding:12px 14px">
-    <div style="display:flex;align-items:center;gap:10px"><div style="font-size:24px">${s.ic}</div>
+    <div style="display:flex;align-items:center;gap:10px"><div class="emo" style="font-size:24px">${s.ic}</div>
       <div style="font-size:16px;font-weight:650">${esc(tc(s.name))}</div></div>
     <div style="margin-top:8px"><span class="suplbl">${esc(t('suppl_dose'))}</span> ${esc(tc(s.dose))}</div>
     <div style="margin-top:4px"><span class="suplbl">${esc(t('suppl_why'))}</span> ${esc(tc(s.why))}</div></div>`;
-  h += `<h3 style="margin:6px 2px">✅ ${esc(t('suppl_top'))}</h3>`;
+  h += `<h3 style="margin:6px 2px">${esc(t('suppl_top'))}</h3>`;
   DATA.supps.filter(s=>s.tag==='top').forEach(s=>h+=suppCard(s));
-  h += `<h3 style="margin:12px 2px 6px">🔵 ${esc(t('suppl_sit'))}</h3>`;
+  h += `<h3 style="margin:12px 2px 6px">${esc(t('suppl_sit'))}</h3>`;
   DATA.supps.filter(s=>s.tag==='situativ').forEach(s=>h+=suppCard(s));
   h += `<div class="note" style="margin:6px 2px 4px">${esc(t('suppl_disc'))}</div>`;
-  // ===== Homeworkouts =====
+  TEIL.wissen = h; h = '';
   h += `<h2>${esc(t('hw_title'))}</h2>`;
   for(const hw of DATA.homeworkouts){
     h += `<details class="acc"><summary>${esc(t(hw.nameKey))}</summary><div class="accbody">`;
@@ -3635,6 +3665,8 @@ function renderMore(){
     }
     h += `</div></details>`;
   }
+  TEIL.hw = h; h = '';
+  if(activeTab==='pakete'){ document.getElementById('v-more').innerHTML = paketeSeite(); return; }
   h += `<h2>${esc(t('account'))}</h2>
   <div class="card">
     <div class="statline"><span class="sl">${esc(t('logged_in_as'))}</span><span class="sv">${esc(cloudUser ? (cloudUser.email||'') : '–')}</span></div>
@@ -3649,12 +3681,8 @@ function renderMore(){
         <button class="${S.lang==='en'?'on':''}" onclick="setLang('en')">English</button>
         <button class="${S.lang==='es'?'on':''}" onclick="setLang('es')">Español</button>
       </div></div>
-    <div class="fld" style="margin-bottom:10px"><label>${esc(t('theme'))}</label>
-      <div class="seg">
-        <button class="${S.theme==='auto'?'on':''}" onclick="setTheme('auto')">${esc(t('theme_auto'))}</button>
-        <button class="${S.theme==='light'?'on':''}" onclick="setTheme('light')">${esc(t('theme_light'))}</button>
-        <button class="${S.theme==='dark'?'on':''}" onclick="setTheme('dark')">${esc(t('theme_dark'))}</button>
-      </div></div>
+    <div class="fld" style="margin-bottom:10px"><label>${esc(t('look'))}</label><button class="btn sec" style="width:100%" data-geh="anpassen">${esc(t('look_btn'))}</button></div>
+    ${RA.nativ? `<div class="fld" style="margin-bottom:10px"><label>${esc(t('iphone'))}</label><button class="btn" style="width:100%" onclick="RA.post({t:'optionen'})">${esc(t('iphone_btn'))}</button></div>`:''}
     <div class="fld" style="margin-bottom:10px"><label>${esc(t('rir_setting'))}</label>
       <div class="seg">
         <button class="${!S.rirOn?'on':''}" onclick="setRir(false)">${esc(t('rir_off'))}</button>
@@ -3670,23 +3698,23 @@ function renderMore(){
   <div class="card"><h3 style="margin-top:0">${esc(t('backup'))}</h3>
     <div class="note" style="margin-bottom:10px">${esc(t('backup_note'))}</div>
     <div class="rowflex">
-      <button class="btn" onclick="exportData()">⬇ ${esc(t('export_btn'))}</button>
-      <button class="btn sec" onclick="document.getElementById('impfile').click()">⬆ ${esc(t('import_btn'))}</button>
+      <button class="btn" onclick="exportData()">${esc(t('export_btn'))}</button>
+      <button class="btn sec" onclick="document.getElementById('impfile').click()">${esc(t('import_btn'))}</button>
     </div>
     <input type="file" id="impfile" accept=".json,application/json" style="display:none" onchange="importData(this)">
     <div class="divider"></div>
     <button class="btn sec" style="width:100%;color:var(--bad)" onclick="resetAll()">${esc(t('reset_btn'))}</button>
   </div>`;
-  document.getElementById('v-more').innerHTML = h;
+  TEIL.konto = h;
+  document.getElementById('v-more').innerHTML = TEIL[activeTab] ?? h;
 }
 function setLang(l){ S.lang=l; save(); renderAll(); }
 function setTheme(th){
   S.theme=th; save();
-  if(th==='auto') document.documentElement.removeAttribute('data-theme');
-  else document.documentElement.setAttribute('data-theme', th);
   renderAll();
 }
 function exportData(){
+  if(RA.nativ) return RA.post({t:'teilen',name:'hausi-fit-backup-'+todayISO()+'.json',text:JSON.stringify(S,null,1)});
   const blob = new Blob([JSON.stringify(S,null,1)], {type:'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -3715,43 +3743,120 @@ function resetAll(){
 }
 
 /* ================= Shell ================= */
-const TABS = [
-  {id:'home', ico:'🏠'}, {id:'train', ico:'🏋️'}, {id:'calc', ico:'🔢'}, {id:'meas', ico:'📈'}, {id:'food', ico:'🥦'}, {id:'more', ico:'☰'}, {id:'dash', ico:'🎯'},
-];
-let activeTab = 'home';
+const BER={train:'training',hw:'training',calc:'essen',food:'essen',home:'ich',meas:'ich',wissen:'ich',pakete:'ich',konto:'ich'};
+const SICHT={hw:'more',wissen:'more',pakete:'more',konto:'more'};
+const LETZT={training:'train',essen:'food',ich:'home'};
+/* [Reiter, Name, Paket-Bereich, Unterreiter der Ernährung] */
+const UNTER={
+  training:()=>[['train',t('u_plan')],['hw',t('hw_title'),'hw']],
+  essen:()=>[['food',t('food_myday'),'myday','myday'],['food',t('food_log'),'log','log'],['calc',t('tab_calc'),'calc'],['food',t('food_top'),'top','top'],['food',t('food_db'),'db','db'],['food',t('food_recipes'),'recipes','recipes'],['food',t('food_shop'),'shop','shop']],
+  ich:()=>[['home',t('u_home'),'home'],['meas',t('tab_meas'),'meas'],['wissen',t('u_wissen'),'wissen'],['pakete',t('u_pakete')],['konto',t('u_konto')]]
+};
+const planAn=id=>PK.an('p_'+id,S.pk);
+const haken=ok=>`<span class="haken ${ok?'an':''}">${ok?RA.ic('ja'):''}</span>`;
+let activeTab = (S.setup && !S.setup.done) ? 'home' : 'train';
+const einrichten=()=>S.setup && !S.setup.done;
+const jetzt=()=>UNTER[BER[activeTab]]().find(u=>u[0]===activeTab && (!u[3] || u[3]===S.foodTab)) || [activeTab];
 function renderTabs(){
-  document.getElementById('tabbar').innerHTML = TABS.map(tb=>
-    `<button class="${activeTab===tb.id?'on':''}" onclick="showTab('${tb.id}')"><span class="ico">${tb.ico}</span>${esc(t('tab_'+tb.id))}</button>`).join('');
+  const b=BER[activeTab], nav=document.getElementById('tabbar'), z=document.getElementById('unter');
+  window.SPRACHE=S.lang;
+  nav.innerHTML=RA.leiste(b); nav.hidden=z.hidden=!!einrichten();
+  document.getElementById('titel').textContent=einrichten()?'Hausi Fit':RA.N[b][RA.L()];
+  const i=document.getElementById('ichbtn'); i.innerHTML=RA.ic('ich'); i.setAttribute('aria-label',RA.N.ich[RA.L()]); i.setAttribute('aria-pressed',b==='ich'); i.hidden=!!einrichten();
+  z.innerHTML=UNTER[b]().filter(u=>!u[2]||PK.stand(u[2],S.pk)!=='weg').map(u=>{
+    const on=u[0]===activeTab&&(!u[3]||u[3]===S.foodTab), zu=u[2]&&!PK.an(u[2],S.pk);
+    return `<button type="button" aria-pressed="${on}" onclick="${u[3]?`S.foodTab='${u[3]}';save();`:''}showTab('${u[0]}')">${zu?RA.ic('schloss',15):''}${esc(u[1])}</button>`;}).join('');
+  const e=z.querySelector('[aria-pressed=true]'); if(e) z.scrollLeft=e.offsetLeft-z.clientWidth/2+e.offsetWidth/2;
 }
 function showTab(id){
-  if(id==='dash'){ location.href='zentrale/'; return; }
-  activeTab = id;
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  document.getElementById('v-'+id).classList.add('active');
+  if(!BER[id]) id='train';
+  if(einrichten()) id='home';
+  activeTab=id;
+  /* ausgeblendeter Bereich: auf den ersten sichtbaren desselben Bereichs ausweichen */
+  if(!einrichten() && jetzt()[2] && PK.stand(jetzt()[2],S.pk)==='weg'){
+    const u=UNTER[BER[id]]().find(x=>!x[2]||PK.stand(x[2],S.pk)!=='weg');
+    if(u){ if(u[3]) S.foodTab=u[3]; activeTab=id=u[0]; }else{ activeTab=id='pakete'; }
+  }
+  LETZT[BER[id]]=id;
+  const v=document.getElementById('v-'+(SICHT[id]||id));
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active')); v.classList.add('active');
   renderTabs();
-  if(id==='home') renderHome();
-  if(id==='train') renderTrain();
-  if(id==='calc') renderCalc();
-  if(id==='meas') renderMeas();
-  if(id==='food') renderFood();
-  if(id==='more') renderMore();
-  window.scrollTo(0,0);
+  const f=jetzt()[2];
+  if(!einrichten() && f && !PK.an(f,S.pk)) v.innerHTML=schloss(f);
+  else if(id==='home') renderHome();
+  else if(id==='train') renderTrain();
+  else if(id==='calc') renderCalc();
+  else if(id==='meas') renderMeas();
+  else if(id==='food') renderFood();
+  else renderMore();
+  if(!RA.nativ && !einrichten()) try{ history.replaceState(null,'',location.pathname+location.search+'#'+BER[id]+'-'+(id==='food'?S.foodTab:id)); }catch(e){}
+  heldAn(); window.scrollTo(0,0);
 }
+/* Aufruf aus der Leiste, aus der Adresse und aus der iPhone-App */
+window.zeige=(b,u)=>{
+  const z=ZD(); if(z && (!z.uid || (cloudUser && z.uid===cloudUser.uid))){ const a=applyDash(z), c=applyTage(z); if(a||c) farbwelt(); }
+  farbwelt(); closeModal();
+  if(b==='anmelden'){ nachLogin=true; b='ich'; u='konto'; }
+  if(!UNTER[b]) b='training';
+  const treffer=UNTER[b]().find(x=>u && (x[3]===u || x[0]===u)); if(treffer && treffer[3]) S.foodTab=treffer[3];
+  showTab(treffer?treffer[0]:LETZT[b]);
+};
+let nachLogin=false;
+function ausAdresse(h){ const m=(typeof h==='string'?h:location.hash).match(/^#(training|essen|ich|anmelden)(?:-(\w+))?$/); if(m) window.zeige(m[1],m[2]); return !!m; }
+window.addEventListener('hashchange',ausAdresse);
+function farbwelt(){ const z=ZD(); document.documentElement.dataset.look=(z&&z.look)||'glut'; }
 function renderAll(){
+  farbwelt();
   const dateStr = new Date().toLocaleDateString(S.lang==='de'?'de-DE':(S.lang==='es'?'es-ES':'en-US'),{weekday:'long', day:'numeric', month:'long'});
   document.getElementById('hsub').innerHTML = `<span class="syncdot ${syncState==='ok'?'ok':(syncState==='err'?'err':'')}" id="syncdot"></span>` + esc(dateStr);
-  renderLogin();
-  document.getElementById('langbtn').textContent = S.lang.toUpperCase();
-  renderTabs(); showTab(activeTab);
+  document.documentElement.lang=S.lang; renderLogin(); showTab(activeTab);
 }
-document.getElementById('langbtn').onclick = ()=>{
-  const order=['de','en','es'];
-  setLang(order[(order.indexOf(S.lang)+1)%order.length]);
-};
-document.getElementById('themebtn').onclick = ()=>{
-  const cur = S.theme==='auto' ? (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light') : S.theme;
-  setTheme(cur==='dark'?'light':'dark');
-};
+/* ---- Pakete ---- */
+const PN=x=>x.n[S.lang]||x.n.de;
+const schloss=f=>`<div class="card schloss">${RA.ic('schloss',44)}<h2 style="margin:0">${esc(PN(PK.F.find(x=>x.id===f)))}</h2><div class="note" style="max-width:34ch">${esc(t('zu_text'))}</div><button class="btn" onclick="kaufBox('${f}')">${esc(t('zu_btn'))}</button></div>`;
+const preis=p=>(window.PREISE&&window.PREISE[p.id])||p.preis;
+const hatP=p=>((S.pk||{}).kauf||[]).includes(p.id)||(window.KAEUFE||[]).includes(p.id);
+const angebot=p=>`<div class="pk"><span><b>${esc(PN(p))}</b><small>${esc(preis(p))} · ${esc(t(p.typ==='abo'?'pk_abo':'pk_einmal'))}</small></span><button class="btn ${hatP(p)?'':'sec'}" onclick="kaufen('${p.id}')">${esc(t(hatP(p)?'pk_ab':'pk_an'))}</button></div>`;
+function kaufBox(f){ openModal(`<h3>${esc(PN(PK.F.find(x=>x.id===f)))}</h3>${PK.passend(f).map(angebot).join('')}<button class="btn sec" style="width:100%;margin-top:12px" onclick="closeModal()">${esc(t('close'))}</button>`); }
+function pkSetz(fn){ S.pk=Object.assign(PK.leer(),S.pk); fn(S.pk); save(); closeModal(); showTab(activeTab); }
+function kaufen(id){
+  if(RA.nativ && window.PREISE && window.PREISE[id]){ closeModal(); return RA.post({t:'kauf',id}); }
+  pkSetz(k=>{ k.kauf=k.kauf.includes(id)?k.kauf.filter(x=>x!==id):[...k.kauf,id]; });
+}
+window.kaeufeDa=(k,p)=>{ window.KAEUFE=k; window.PREISE=p; showTab(activeTab); };
+function pkBereich(id){ const y=window.scrollY; pkSetz(k=>{ k.aus=k.aus.includes(id)?k.aus.filter(x=>x!==id):[...k.aus,id]; }); window.scrollTo(0,y); }
+function paketeSeite(){
+  const k=Object.assign(PK.leer(),S.pk), v=k.m==='verkauf';
+  let h=`<div class="note" style="margin:0 2px 10px">${esc(t('pk_sub'))}</div><div class="card"><div class="seg">
+    <button class="${v?'':'on'}" onclick="pkSetz(k=>{k.m='frei'})">${esc(t('pk_frei'))}</button><button class="${v?'on':''}" onclick="pkSetz(k=>{k.m='verkauf'})">${esc(t('pk_verkauf'))}</button></div>
+    <div class="note" style="margin-top:10px">${esc(t(v?'pk_verkauf_t':'pk_frei_t'))}</div></div>`;
+  if(v) h+=`<h2>${esc(t('pk_angebot'))}</h2><div class="card">${PK.P.map(angebot).join('')}${RA.nativ?`<button class="btn sec" style="width:100%;margin-top:10px" onclick="RA.post({t:'wiederher'})">${esc(t('pk_restore'))}</button>`:''}</div>`;
+  h+=`<h2>${esc(t('pk_bereiche'))}</h2>`;
+  for(const g in PK.G) h+=`<div class="card"><h3 style="margin-top:0">${esc(RA.N[g][RA.L()])}</h3>${PK.F.filter(f=>f.g===g).map(f=>{const s=PK.stand(f.id,S.pk);
+    return `<label class="pk" for="pk_${f.id}"><span>${esc(PN(f))}${v&&f.gratis?`<small>${esc(t('pk_gratis'))}</small>`:''}</span>${s==='zu'?`<span style="flex:none;color:var(--a)">${RA.ic('schloss',18)}</span>`:''}<input class="sw2" type="checkbox" role="switch" id="pk_${f.id}" ${s==='weg'?'':'checked'} onchange="pkBereich('${f.id}')"></label>`;}).join('')}</div>`;
+  return h;
+}
+/* ---- Köpfe der Bereiche ---- */
+const HEUTE=()=>{ const sp=getSplit(); return sp.days[S.dayIdx].slots.map((x,i)=>slotExercise(sp.id,S.dayIdx,i)); };
+const offenGleich=()=>HEUTE().filter(e=>{const l=lastLog(e);return l&&l.w!=null&&l.d!==todayISO();});
+function trainHeld(){
+  const sp=getSplit(), d=sp.days[S.dayIdx], E=HEUTE(), da=E.filter(e=>(lastLog(e)||{}).d===todayISO()).length, m=[...new Set(E.map(e=>tc(exMeta(e).muskel||'').split(',')[0].trim()).filter(Boolean))].slice(0,4);
+  return `<div class="held"><div class="bild"><canvas id="kp" role="img" aria-label="${esc(m.join(', '))}"></canvas></div><div class="rt"><div class="gross">${esc(t(d.nameKey))}</div><p>${m.map(esc).join('<br>')}</p>
+    <div><div class="bar"><i style="width:${da/E.length*100}%"></i></div><p style="margin-top:6px">${esc(t('heute_von').replace('{a}',da).replace('{b}',E.length))}</p></div>
+    ${offenGleich().length?`<button class="btn" onclick="alleGleich()">${esc(t('alle_gleich'))} (${offenGleich().length})</button>`:''}</div></div>`;
+}
+function alleGleich(){
+  const d=todayISO();
+  for(const id of offenGleich()){ const e=ensureEx(id), l=lastLog(id), v=slotVals(id,true), n={d,w:l.w,r:l.r,s:l.s}; if(l.rir!=null) n.rir=l.rir; e.hist.push(n); if(e.hist.length>60) e.hist=e.hist.slice(-60); v.w=l.w; v.r=l.r; v.s=l.s; }
+  save(); RA.post({t:'gut'}); toast(t('saved')); showTab('train');
+}
+function essenHeld(){
+  const z=ZD(), d=(z&&z.days&&z.days[todayISO()])||{}, R=calcAll(), m=macroCalc(R.intake), g=(z&&z.goals)||{kcal:R.intake,p:m.p,f:m.f,c:m.c}, dg=(S.diary||{})[todayISO()]||{}, k=d.kcal||dg.kcal||0, p=d.p||dg.p||0, rest=Math.round(g.kcal-k), q=Math.max(0,Math.min(1,k/g.kcal));
+  let s=''; for(let i=0;i<60;i++){ const a=(i/60*360-90)*Math.PI/180, on=i/60<q, r=on?50:53; s+=`<path d="M${(70+r*Math.cos(a)).toFixed(1)} ${(70+r*Math.sin(a)).toFixed(1)}L${(70+63*Math.cos(a)).toFixed(1)} ${(70+63*Math.sin(a)).toFixed(1)}" stroke="var(--${on?(i%5?'a':'hot'):'line'})" stroke-width="${on?3.4:2}"/>`; }
+  const b=(n,v,w)=>`<div><span>${esc(n)}<span><b>${fmt(v)}</b> / ${fmt(w)} g</span></span><div class="bar"><i style="width:${Math.min(100,v/(w||1)*100)}%"></i></div></div>`;
+  return `<div class="rest"><svg viewBox="0 0 140 140" role="img" aria-label="${fmt(Math.abs(rest))} ${esc(t(rest>=0?'noch_kcal':'ueber_kcal'))}">${s}<circle cx="70" cy="70" r="44" fill="none" stroke="var(--cy)" stroke-opacity=".4" stroke-dasharray="2 5"/><text x="70" y="74" text-anchor="middle" fill="var(--ink)" font-family="Oxanium" font-weight="300" font-size="29">${fmt(Math.abs(rest))}</text><text x="70" y="91" text-anchor="middle" fill="var(--dim)" font-size="12.5">${esc(t(rest>=0?'noch_kcal':'ueber_kcal'))}</text></svg><div class="mz">${b(t('protein'),p,g.p)}${b(t('fat'),d.f||0,g.f)}${b(t('carbs'),d.c||0,g.c)}</div></div>`;
+}
+function heldAn(){ const c=document.getElementById('kp'); if(c && activeTab==='train' && window.KP) KP.an(c,HEUTE()); else if(window.KP) KP.aus(); }
 /* Select-all on focus: tap a field and type straight over the old value */
 document.addEventListener('focusin', (e)=>{
   const el = e.target;
@@ -3760,15 +3865,10 @@ document.addEventListener('focusin', (e)=>{
     setTimeout(()=>{ try{ el.select(); }catch(_){ } }, 0);
   }
 });
-if(S.theme && S.theme!=='auto') document.documentElement.setAttribute('data-theme', S.theme);
-renderAll();
+{ const h=location.hash; renderAll(); ausAdresse(h); }
 </script>
 <script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
-         GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-         sendPasswordResetEmail, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { start, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, sendPasswordResetEmail, signOut, doc, getDoc, setDoc } from './oeko/fb.js';
 
 const firebaseConfig = {
   apiKey: "AIzaSyDYhquqdbn5fV3kmyZUy9K0xZYmXmbZ8No",
@@ -3780,9 +3880,7 @@ const firebaseConfig = {
 };
 
 try{
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
+  const { auth, db, nativ } = start(firebaseConfig);
   window.FB = {
     saveState: (uid, json, ts) => setDoc(doc(db, 'users', uid, 'app', 'state'), {json, ts, v:1}),
     loadState: async (uid) => {
@@ -3808,7 +3906,7 @@ try{
     resetPw: (e) => sendPasswordResetEmail(auth, e),
     signOut: () => signOut(auth),
   };
-  getRedirectResult(auth).catch(()=>{});
+  if(!nativ) getRedirectResult(auth).catch(()=>{});
   onAuthStateChanged(auth, (u) => { try{ window.onAuth(u); }catch(e){ console.error(e); } });
 }catch(e){
   console.error('Firebase init failed', e);
