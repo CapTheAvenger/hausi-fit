@@ -141,6 +141,7 @@ nav.tabbar button{
 }
 nav.tabbar button.on{color:var(--accent); font-weight:650}
 nav.tabbar .ico{font-size:21px; line-height:1}
+@media(max-width:375px){nav.tabbar button{font-size:8.8px}}
 .modal-bg{position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:40; display:none}
 .modal-bg.open{display:block}
 .modal{
@@ -505,7 +506,7 @@ de:{
   warn_pal_hours:"Die Stunden ergeben nicht 24. Verteile deinen ganzen Tag – auch Arbeit, Weg und Haushalt –, sonst ist der PAL-Wert falsch.",
   train_finish:"Training abgeschlossen",
   train_finished:"Stark. Nächstes Training steht bereit ✓",
-  train_finish_note:"Schaltet weiter auf: {d}", tab_train:"Training", tab_calc:"Rechner", tab_meas:"Messungen", tab_food:"Ernährung", tab_more:"Mehr",
+  train_finish_note:"Schaltet weiter auf: {d}", tab_train:"Training", tab_calc:"Rechner", tab_meas:"Messungen", tab_food:"Ernährung", tab_more:"Mehr", tab_dash:"Dashboard",
   loss_pct_week:"Abnahme/Woche (% KG)",
   warn_def_cap:"Defizit auf 25 % begrenzt. Größere Defizite kosten überproportional Muskelmasse und sind selten durchhaltbar.",
   warn_under_bmr:"Deine Zufuhr liegt unter dem Grundumsatz ({bmr} kcal). Auf Dauer nicht sinnvoll – Defizit verkleinern oder Aktivität erhöhen.",
@@ -833,7 +834,7 @@ en:{
   warn_pal_hours:"The hours do not add up to 24. Spread your whole day across the rows – including work, commute and chores – otherwise the PAL value is wrong.",
   train_finish:"Finish workout",
   train_finished:"Nice. Next session is ready ✓",
-  train_finish_note:"Advances to: {d}", tab_train:"Training", tab_calc:"Calculator", tab_meas:"Measurements", tab_food:"Nutrition", tab_more:"More",
+  train_finish_note:"Advances to: {d}", tab_train:"Training", tab_calc:"Calculator", tab_meas:"Measurements", tab_food:"Nutrition", tab_more:"More", tab_dash:"Dashboard",
   loss_pct_week:"Loss/week (% BW)",
   warn_def_cap:"Deficit capped at 25 %. Larger deficits cost disproportionate muscle mass and are rarely sustainable.",
   warn_under_bmr:"Your intake is below your BMR ({bmr} kcal). Not advisable long term – reduce the deficit or increase activity.",
@@ -1161,7 +1162,7 @@ es:{
   warn_pal_hours:"Las horas no suman 24. Reparte todo tu día – incluidos trabajo, desplazamientos y tareas de casa – o el valor PAL será incorrecto.",
   train_finish:"Entrenamiento terminado",
   train_finished:"Bien. La próxima sesión está lista ✓",
-  train_finish_note:"Avanza a: {d}", tab_train:"Entreno", tab_calc:"Calculadora", tab_meas:"Medidas", tab_food:"Nutrición", tab_more:"Más",
+  train_finish_note:"Avanza a: {d}", tab_train:"Entreno", tab_calc:"Calculadora", tab_meas:"Medidas", tab_food:"Nutrición", tab_more:"Más", tab_dash:"Dashboard",
   loss_pct_week:"Pérdida/semana (% peso)",
   warn_def_cap:"Déficit limitado al 25 %. Déficits mayores cuestan masa muscular de forma desproporcionada y rara vez son sostenibles.",
   warn_under_bmr:"Tu ingesta está por debajo del metabolismo basal ({bmr} kcal). No es aconsejable a largo plazo: reduce el déficit o aumenta la actividad.",
@@ -1380,6 +1381,40 @@ function cloudSave(){
     }catch(e){ setSync('err'); }
   }, 1200);
 }
+/* Einträge aus dem Dashboard (/zentrale/). Das Dashboard schreibt nie in diesen Speicher,
+   sondern legt Übungen mit Zeitstempel in users/{uid}/app/zentrale ab. S.zts = bis wohin übernommen. */
+function applyDash(z){
+  if(!z || !z.lift) return false;
+  const bis = S.zts||0; let neu = bis, n = 0;
+  for(const eid in z.lift) for(const d in z.lift[eid]){
+    const x = z.lift[eid][d];
+    if(!x || !(x.ts > bis)) continue;
+    neu = Math.max(neu, x.ts); n++;
+    const e = ensureEx(eid);
+    e.hist = e.hist.filter(h=>h.d!==d);
+    if(!x.del){ e.hist.push({d, w:x.w, r:String(x.r??''), s:x.s}); e.hist.sort((p,q)=>p.d<q.d?-1:p.d>q.d?1:0); if(e.hist.length>60) e.hist = e.hist.slice(-60); }
+    const l = e.hist[e.hist.length-1];
+    if(l && (x.del || l.d===d)){ e.w = l.w; e.r = l.r; e.s = l.s; if(x.b){ e.by = e.by||{}; e.by[x.b] = Object.assign(e.by[x.b]||{}, {w:l.w, r:l.r, s:l.s}); } }
+  }
+  if(z.ld && z.ld.ts > bis && z.ld.k===S.split){ S.dayIdx = (z.ld.i+1) % getSplit().days.length; neu = Math.max(neu, z.ld.ts); n++; }
+  if(!n) return false;
+  S.zts = neu; save(); return true;
+}
+async function pullDash(uid){
+  const q = [];
+  try{ const l = JSON.parse(localStorage.getItem('zentrale2')||'null'); if(l && l.uid===uid) q.push(l); }catch(e){}
+  try{ const r = await FB.loadDash(uid); if(r && r.json) q.push(JSON.parse(r.json)); }catch(e){}
+  if(!q.length) return false;
+  const z = {lift:{}, ld:null};               /* beide Quellen je Übung und Tag zusammenführen, neuester gewinnt */
+  for(const x of q){
+    for(const id in x.lift||{}) for(const d in x.lift[id]){
+      const o = (z.lift[id] = z.lift[id]||{})[d];
+      if(!o || x.lift[id][d].ts > o.ts) z.lift[id][d] = x.lift[id][d];
+    }
+    if(x.ld && (!z.ld || x.ld.ts > z.ld.ts)) z.ld = x.ld;
+  }
+  return applyDash(z);
+}
 async function onAuth(user){
   if(DEMO){ document.getElementById('login').classList.remove('open'); return; }
   cloudUser = user;
@@ -1410,6 +1445,7 @@ async function onAuth(user){
       await FB.saveState(user.uid, JSON.stringify(S), S.ts||Date.now());
     }
     setSync('ok');
+    await pullDash(user.uid);
   }catch(e){ setSync('err'); }
   renderAll();
 }
@@ -1426,6 +1462,7 @@ document.addEventListener('visibilitychange', async ()=>{
       renderAll();
     }
     setSync('ok');
+    if(await pullDash(cloudUser.uid)) renderAll();
   }catch(e){}
 });
 
@@ -3679,7 +3716,7 @@ function resetAll(){
 
 /* ================= Shell ================= */
 const TABS = [
-  {id:'home', ico:'🏠'}, {id:'train', ico:'🏋️'}, {id:'calc', ico:'🔢'}, {id:'meas', ico:'📈'}, {id:'food', ico:'🥦'}, {id:'more', ico:'☰'},
+  {id:'home', ico:'🏠'}, {id:'train', ico:'🏋️'}, {id:'calc', ico:'🔢'}, {id:'meas', ico:'📈'}, {id:'food', ico:'🥦'}, {id:'more', ico:'☰'}, {id:'dash', ico:'🎯'},
 ];
 let activeTab = 'home';
 function renderTabs(){
@@ -3687,6 +3724,7 @@ function renderTabs(){
     `<button class="${activeTab===tb.id?'on':''}" onclick="showTab('${tb.id}')"><span class="ico">${tb.ico}</span>${esc(t('tab_'+tb.id))}</button>`).join('');
 }
 function showTab(id){
+  if(id==='dash'){ location.href='zentrale/'; return; }
   activeTab = id;
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.getElementById('v-'+id).classList.add('active');
@@ -3749,6 +3787,10 @@ try{
     saveState: (uid, json, ts) => setDoc(doc(db, 'users', uid, 'app', 'state'), {json, ts, v:1}),
     loadState: async (uid) => {
       const snap = await getDoc(doc(db, 'users', uid, 'app', 'state'));
+      return snap.exists() ? snap.data() : null;
+    },
+    loadDash: async (uid) => {
+      const snap = await getDoc(doc(db, 'users', uid, 'app', 'zentrale'));
       return snap.exists() ? snap.data() : null;
     },
     signInEmail: (e,p) => signInWithEmailAndPassword(auth, e, p),
