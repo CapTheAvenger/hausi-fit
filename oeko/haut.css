@@ -1,8 +1,8 @@
 /* Hausi Fit im selben Look wie die Zentrale. Farben kommen aus derselben Farbwelt (data-look). */
-:root,:root[data-theme]{color-scheme:dark;--bg:#04070b;--pan:#0a1219;--line:#ffa54640;--ink:#f2f7fb;--dim:#9db0bf;--a:#ff9a2b;--hot:#ffd891;--cy:#6fe0ff;--low:#ffa5461f}
-:root[data-look=holo]{--bg:#03080d;--pan:#08141d;--line:#58d8ff40;--a:#4fd8ff;--hot:#c9f4ff;--cy:#ffb454;--low:#58d8ff1f}
-:root[data-look=moos]{--bg:#050a07;--pan:#0d1710;--line:#a9e07f3d;--a:#a6e36f;--hot:#e2ffc4;--cy:#cbb8e8;--low:#a9e07f1f}
-:root[data-look=aubergine]{--bg:#08050d;--pan:#130d1f;--line:#c39dff40;--a:#bd92ff;--hot:#ecdcff;--cy:#a8e88a;--low:#c39dff20}
+:root:root:root{color-scheme:dark;--bg:#04070b;--pan:#0a1219;--line:#ffa54640;--ink:#f2f7fb;--dim:#9db0bf;--a:#ff9a2b;--hot:#ffd891;--cy:#6fe0ff;--low:#ffa5461f}
+:root:root:root[data-look=holo]{--bg:#03080d;--pan:#08141d;--line:#58d8ff40;--a:#4fd8ff;--hot:#c9f4ff;--cy:#ffb454;--low:#58d8ff1f}
+:root:root:root[data-look=moos]{--bg:#050a07;--pan:#0d1710;--line:#a9e07f3d;--a:#a6e36f;--hot:#e2ffc4;--cy:#cbb8e8;--low:#a9e07f1f}
+:root:root:root[data-look=aubergine]{--bg:#08050d;--pan:#130d1f;--line:#c39dff40;--a:#bd92ff;--hot:#ecdcff;--cy:#a8e88a;--low:#c39dff20}
 :root:root:root{--surface:color-mix(in srgb,var(--pan) 82%,transparent);--surface2:color-mix(in srgb,var(--a) 7%,var(--bg));--ink2:#c9d6e0;--muted:var(--dim);--grid:color-mix(in srgb,var(--a) 17%,transparent);--axis:color-mix(in srgb,var(--a) 34%,transparent);--border:var(--line);--accent:var(--a);--accent-ink:#0a0703;--good:var(--hot);--bad:#ff5a6e;--s2:var(--a);--s3:var(--cy);--chip:transparent;--shadow:none;--rule:var(--line)}
 body{font-family:Saira,system-ui,sans-serif;background:var(--bg);min-height:100vh;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax 40vmax at 50% 12%,color-mix(in srgb,var(--a) 11%,transparent),transparent 70%),radial-gradient(50vmax 40vmax at 8% 100%,color-mix(in srgb,var(--cy) 8%,transparent),transparent 70%),radial-gradient(circle,color-mix(in srgb,var(--a) 24%,transparent) .7px,transparent 1.1px) 0 0/26px 26px}

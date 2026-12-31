@@ -10,8 +10,10 @@ final class AppTest: XCTestCase {
 
     func test1Health() {
         app.launchArguments = ["-probe", "YES", "-healthGefragt", "NO"]; app.launch()
-        let alle = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Turn On All'")).firstMatch
-        if tippe(alle, "Health-Dialog", 40) { sleep(1); _ = tippe(app.buttons["Allow"].firstMatch, "Erlauben") }
+        sleep(12)
+        let h = XCUIApplication(bundleIdentifier: "com.apple.HealthPrivacyService")
+        let alle = h.descendants(matching: .any).matching(NSPredicate(format: "label == 'Turn On All'")).firstMatch
+        if tippe(alle, "Health-Dialog", 40) { sleep(1); _ = tippe(h.buttons["Allow"].firstMatch, "Erlauben") }
         sleep(14); bild("t1-health")
         for t in app.webViews.staticTexts.allElementsBoundByIndex.prefix(60) where t.label.contains("9.876") || t.label.contains("9876") { notiz("Schritte aus Health sichtbar: \(t.label)") }
         app.swipeUp(velocity: .slow); app.swipeUp(velocity: .slow); app.swipeUp(velocity: .slow); sleep(1); bild("t1-health2")
@@ -20,15 +22,14 @@ final class AppTest: XCTestCase {
         app.launchArguments = ["-healthGefragt", "YES"]; app.launch(); sleep(6)
         _ = tippe(app.buttons["Training"].firstMatch, "Leiste Training", 30); sleep(2)
         app.swipeUp(velocity: .slow); sleep(1)
-        _ = tippe(app.webViews.buttons["Gespeichert"].firstMatch, "Haken an Übung"); sleep(2); bild("t2-pause")
+        _ = tippe(app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS 'espeichert'")).element(boundBy: 0), "Haken an Übung"); sleep(2); bild("t2-pause")
         XCUIDevice.shared.press(.home); sleep(3); bild("t2-insel")
         // Widget auf den Home-Bildschirm legen
         start.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.62)).press(forDuration: 2.5); sleep(1)
         if tippe(start.buttons["Edit"].firstMatch, "Bearbeiten"), tippe(start.buttons["Add Widget"].firstMatch, "Widget hinzufügen") {
             sleep(3); let s = start.searchFields.firstMatch
             if tippe(s, "Suche") { s.typeText("Hausi"); sleep(3); bild("t2-suche")
-                let z = start.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Hausi Fit'")).allElementsBoundByIndex.last
-                z?.tap(); sleep(3); start.swipeLeft(); sleep(2); bild("t2-galerie")
+                start.coordinate(withNormalizedOffset: .init(dx: 0.4, dy: 0.285)).tap(); sleep(3); start.swipeLeft(); sleep(2); bild("t2-galerie")
                 _ = tippe(start.buttons.matching(NSPredicate(format: "label CONTAINS 'Add Widget'")).firstMatch, "Hinzufügen"); sleep(3); bild("t2-widget")
                 start.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.75)).tap(); sleep(2)
                 _ = tippe(start.buttons["Ein Glas Wasser eintragen"].firstMatch, "Wasser im Widget"); sleep(4); bild("t2-wasser")
@@ -36,7 +37,7 @@ final class AppTest: XCTestCase {
             }
         }
     }
-    func test3Konto() {
+    func test5Konto() {
         app.launchArguments = ["-healthGefragt", "YES", "-ansicht", "ich-konto"]; app.launch(); sleep(10); bild("t3-konto")
         app.terminate()
         app.launchArguments = ["-healthGefragt", "YES", "-abgemeldet", "YES"]; app.launch(); sleep(9); bild("t3-login")
@@ -45,7 +46,7 @@ final class AppTest: XCTestCase {
             m.typeText("gibt-es-nicht@example.com")
             let p = app.webViews.secureTextFields.firstMatch
             if tippe(p, "Passwort-Feld") { p.typeText("falsch-1234\n") }
-            _ = tippe(app.webViews.buttons["Anmelden"].firstMatch, "Anmelden"); sleep(7); bild("t3-antwort")
+            _ = tippe(app.webViews.buttons["Anmelden"].firstMatch, "Anmelden"); sleep(8); bild("t3-antwort"); sleep(28); bild("t3-antwort2")
         }
     }
     func test4Optionen() {

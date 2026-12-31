@@ -262,9 +262,9 @@ details.acc .accbody{padding:0 14px 12px}
 .pickchip.must{background:#b8860b;border-color:#e2a400;color:#fff}
 .mdetrow td{background:var(--surface2);font-size:12px;padding:8px 10px}
 </style>
-<link rel="stylesheet" href="oeko/schrift.css"><link rel="stylesheet" href="oeko/rahmen.css?v=98e0765d"><link rel="stylesheet" href="oeko/haut.css?v=98e0765d">
+<link rel="stylesheet" href="oeko/schrift.css"><link rel="stylesheet" href="oeko/rahmen.css?v=dce2c6a5"><link rel="stylesheet" href="oeko/haut.css?v=dce2c6a5">
 <link rel="apple-touch-icon" href="zentrale/icon.png"><link rel="icon" href="zentrale/icon.png">
-<script src="oeko/rahmen.js?v=98e0765d"></script><script src="oeko/pakete.js?v=98e0765d"></script><script src="oeko/koerper.js?v=98e0765d"></script>
+<script src="oeko/rahmen.js?v=dce2c6a5"></script><script src="oeko/pakete.js?v=dce2c6a5"></script><script src="oeko/koerper.js?v=dce2c6a5"></script>
 </head>
 <body>
 <header class="app">
@@ -1522,14 +1522,15 @@ function authErr(e){
   return t('err_auth');
 }
 async function doEmailAuth(){
-  if(!FB) return;
+  if(!FB){ document.getElementById('loginErr').textContent = t('err_network'); return; }
   const em = document.getElementById('liEmail').value.trim();
   const pw = document.getElementById('liPw').value;
   const err = document.getElementById('loginErr');
-  err.textContent = '';
+  err.textContent = '…';
   try{
     if(authMode==='login') await FB.signInEmail(em, pw);
     else await FB.registerEmail(em, pw);
+    err.textContent = '';
   }catch(e){ err.textContent = authErr(e); }
 }
 async function doGoogle(){

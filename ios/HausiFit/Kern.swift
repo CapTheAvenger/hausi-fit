@@ -79,6 +79,11 @@ import ActivityKit
     func nachricht(_ t: String, _ d: [String: Any], von w: WKWebView?) {
         switch t {
         case "leiste": leiste(w, an: d["an"] as? Bool ?? true)
+        #if PROBE
+        case "konsole":
+            let u = URL(fileURLWithPath: "/tmp/aus/konsole.txt"), alt = (try? String(contentsOf: u, encoding: .utf8)) ?? ""
+            try? (alt + (d["m"] as? String ?? "") + "\n").write(to: u, atomically: true, encoding: .utf8)
+        #endif
         case "tipp": tipp.selectionChanged()
         case "gut": gut.notificationOccurred(.success)
         case "geh": geh(d["b"] as? String ?? "heute", d["u"] as? String ?? "")

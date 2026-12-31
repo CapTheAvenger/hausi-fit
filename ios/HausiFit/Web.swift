@@ -34,6 +34,9 @@ extension Kern: WKScriptMessageHandler, WKNavigationDelegate, WKUIDelegate {
         k.setURLSchemeHandler(Lieferant(), forURLScheme: "hausifit")
         k.websiteDataStore = .default()
         k.allowsInlineMediaPlayback = true
+        #if PROBE
+        k.userContentController.addUserScript(WKUserScript(source: "{const p=m=>{try{webkit.messageHandlers.hausi.postMessage({t:'konsole',m:String(m)})}catch{}};const e=console.error;console.error=(...a)=>{p(a.map(x=>x&&x.stack||x).join(' '));e(...a)};addEventListener('error',x=>p('error '+x.message));addEventListener('unhandledrejection',x=>p('reject '+(x.reason&&x.reason.code||x.reason)));setTimeout(()=>p(location.pathname+' FB='+(!!window.FB)+' '+localStorage.length),6000)}", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        #endif
         #if DEBUG
         // Beispieldaten nur für Bildschirmfotos im Simulator
         if UserDefaults.standard.bool(forKey: "abgemeldet") {
