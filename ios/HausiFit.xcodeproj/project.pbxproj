@@ -4,9 +4,9 @@
 	classes = { };
 	objectVersion = 77;
 	objects = {
-		A00000000000000000000001 = { isa = PBXProject; attributes = { BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2600; }; buildConfigurationList = A00000000000000000000040; developmentRegion = de; hasScannedForEncodings = 0; knownRegions = ( de, Base, ); mainGroup = A00000000000000000000002; minimizedProjectReferenceProxies = 1; preferredProjectObjectVersion = 77; productRefGroup = A00000000000000000000003; projectDirPath = ""; projectRoot = ""; targets = ( A00000000000000000000020, A00000000000000000000021, ); };
-		A00000000000000000000002 = { isa = PBXGroup; children = ( A00000000000000000000004, A00000000000000000000005, A00000000000000000000006, A00000000000000000000007, A00000000000000000000003, ); sourceTree = "<group>"; };
-		A00000000000000000000003 = { isa = PBXGroup; children = ( A00000000000000000000010, A00000000000000000000011, ); name = Products; sourceTree = "<group>"; };
+		A00000000000000000000001 = { isa = PBXProject; attributes = { BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2600; }; buildConfigurationList = A00000000000000000000040; developmentRegion = de; hasScannedForEncodings = 0; knownRegions = ( de, Base, ); mainGroup = A00000000000000000000002; minimizedProjectReferenceProxies = 1; preferredProjectObjectVersion = 77; productRefGroup = A00000000000000000000003; projectDirPath = ""; projectRoot = ""; targets = ( A00000000000000000000020, A00000000000000000000021, A00000000000000000000050, ); };
+		A00000000000000000000002 = { isa = PBXGroup; children = ( A00000000000000000000004, A00000000000000000000005, A00000000000000000000006, A00000000000000000000008, A00000000000000000000007, A00000000000000000000003, ); sourceTree = "<group>"; };
+		A00000000000000000000003 = { isa = PBXGroup; children = ( A00000000000000000000010, A00000000000000000000011, A00000000000000000000009, ); name = Products; sourceTree = "<group>"; };
 		A00000000000000000000004 = { isa = PBXFileSystemSynchronizedRootGroup; path = HausiFit; sourceTree = "<group>"; };
 		A00000000000000000000005 = { isa = PBXFileSystemSynchronizedRootGroup; path = Gemeinsam; sourceTree = "<group>"; };
 		A00000000000000000000006 = { isa = PBXFileSystemSynchronizedRootGroup; path = Widget; sourceTree = "<group>"; };
@@ -40,6 +40,16 @@
 		A00000000000000000000042 = { isa = XCConfigurationList; buildConfigurations = ( A00000000000000000000420, A00000000000000000000421, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 		A00000000000000000000420 = { isa = XCBuildConfiguration; buildSettings = { PRODUCT_BUNDLE_IDENTIFIER = io.github.captheavenger.hausifit.widget; INFOPLIST_FILE = "Konfig/Widget-Info.plist"; CODE_SIGN_ENTITLEMENTS = Konfig/Widget.entitlements; INFOPLIST_KEY_CFBundleDisplayName = "Hausi Fit"; SKIP_INSTALL = YES; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"; APPLICATION_EXTENSION_API_ONLY = YES; }; name = Debug; };
 		A00000000000000000000421 = { isa = XCBuildConfiguration; buildSettings = { PRODUCT_BUNDLE_IDENTIFIER = io.github.captheavenger.hausifit.widget; INFOPLIST_FILE = "Konfig/Widget-Info.plist"; CODE_SIGN_ENTITLEMENTS = Konfig/Widget.entitlements; INFOPLIST_KEY_CFBundleDisplayName = "Hausi Fit"; SKIP_INSTALL = YES; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"; APPLICATION_EXTENSION_API_ONLY = YES; }; name = Release; };
+		A00000000000000000000008 = { isa = PBXFileSystemSynchronizedRootGroup; path = Test; sourceTree = "<group>"; };
+		A00000000000000000000009 = { isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HausiTest.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A00000000000000000000050 = { isa = PBXNativeTarget; buildConfigurationList = A00000000000000000000051; buildPhases = ( A00000000000000000000052, A00000000000000000000053, ); buildRules = ( ); dependencies = ( A00000000000000000000054, ); fileSystemSynchronizedGroups = ( A00000000000000000000008, ); name = HausiTest; packageProductDependencies = ( ); productName = HausiTest; productReference = A00000000000000000000009; productType = "com.apple.product-type.bundle.ui-testing"; };
+		A00000000000000000000052 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+		A00000000000000000000053 = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+		A00000000000000000000054 = { isa = PBXTargetDependency; target = A00000000000000000000020; targetProxy = A00000000000000000000055; };
+		A00000000000000000000055 = { isa = PBXContainerItemProxy; containerPortal = A00000000000000000000001; proxyType = 1; remoteGlobalIDString = A00000000000000000000020; remoteInfo = HausiFit; };
+		A00000000000000000000051 = { isa = XCConfigurationList; buildConfigurations = ( A00000000000000000000510, A00000000000000000000511, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A00000000000000000000510 = { isa = XCBuildConfiguration; buildSettings = { PRODUCT_BUNDLE_IDENTIFIER = io.github.captheavenger.hausifit.test; TEST_TARGET_NAME = HausiFit; }; name = Debug; };
+		A00000000000000000000511 = { isa = XCBuildConfiguration; buildSettings = { PRODUCT_BUNDLE_IDENTIFIER = io.github.captheavenger.hausifit.test; TEST_TARGET_NAME = HausiFit; }; name = Release; };
 	};
 	rootObject = A00000000000000000000001;
 }

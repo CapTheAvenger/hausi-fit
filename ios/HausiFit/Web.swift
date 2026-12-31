@@ -36,7 +36,9 @@ extension Kern: WKScriptMessageHandler, WKNavigationDelegate, WKUIDelegate {
         k.allowsInlineMediaPlayback = true
         #if DEBUG
         // Beispieldaten nur für Bildschirmfotos im Simulator
-        if let d = ProcessInfo.processInfo.environment["DEMO"] {
+        if UserDefaults.standard.bool(forKey: "abgemeldet") {
+            k.userContentController.addUserScript(WKUserScript(source: "if(!sessionStorage.neu){sessionStorage.neu=1;localStorage.clear();localStorage.demo=1}", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        } else if let d = ProcessInfo.processInfo.environment["DEMO"], !d.isEmpty {
             k.userContentController.addUserScript(WKUserScript(source: "if(!localStorage.demo){const d=JSON.parse(atob('\(d)'));localStorage.demo=1;for(const k in d)localStorage[k]=JSON.stringify(d[k])}", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         }
         #endif

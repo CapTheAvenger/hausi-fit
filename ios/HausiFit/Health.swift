@@ -15,7 +15,22 @@ final class Health {
         Set(summen.map { HKQuantityType($0.1) as HKObjectType } + staende.map { HKQuantityType($0.1) } + [HKCategoryType(.sleepAnalysis), HKObjectType.workoutType(), HKQuantityType(.distanceWalkingRunning)])
     }
 
-    func fragen() async { try? await s.requestAuthorization(toShare: [], read: typen) }
+    func fragen() async {
+        #if PROBE
+        // Nur im Prüfbau: Beispielwerte schreiben, um das Lesen zu testen
+        if UserDefaults.standard.bool(forKey: "probe") {
+            let a = HKQuantityType(.stepCount), b = HKQuantityType(.dietaryProtein), c = HKCategoryType(.sleepAnalysis), t = Calendar.current.startOfDay(for: .now)
+            try? await s.requestAuthorization(toShare: [a, b, c], read: typen)
+            let bis = Date.now.addingTimeInterval(-60)
+            try? await s.save([HKQuantitySample(type: a, quantity: .init(unit: .count(), doubleValue: 9876), start: bis.addingTimeInterval(-600), end: bis),
+                               HKQuantitySample(type: b, quantity: .init(unit: .gram(), doubleValue: 151), start: bis, end: bis),
+                               HKCategorySample(type: c, value: HKCategoryValueSleepAnalysis.asleepCore.rawValue, start: t.addingTimeInterval(-3600), end: t.addingTimeInterval(5 * 3600)),
+                               HKCategorySample(type: c, value: HKCategoryValueSleepAnalysis.asleepUnspecified.rawValue, start: t, end: t.addingTimeInterval(5.5 * 3600))])
+            return
+        }
+        #endif
+        try? await s.requestAuthorization(toShare: [], read: typen)
+    }
 
     func beobachten(_ neu: @escaping () -> Void) {
         guard !laeuft else { return }
