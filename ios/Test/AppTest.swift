@@ -9,12 +9,11 @@ final class AppTest: XCTestCase {
     override func setUp() { continueAfterFailure = true; app.launchEnvironment["DEMO"] = ProcessInfo.processInfo.environment["DEMO"] ?? "" }
 
     func test1Health() {
-        app.launchArguments = ["-probe", "YES", "-healthGefragt", "NO"]; app.launch()
-        sleep(12)
-        let h = XCUIApplication(bundleIdentifier: "com.apple.HealthPrivacyService")
-        let alle = h.descendants(matching: .any).matching(NSPredicate(format: "label == 'Turn On All'")).firstMatch
-        if tippe(alle, "Health-Dialog", 40) { sleep(1); _ = tippe(h.buttons["Allow"].firstMatch, "Erlauben") }
-        sleep(14); bild("t1-health")
+        app.launchArguments = ["-probe", "YES"]; app.launch()
+        sleep(30); bild("t1-dialog")
+        app.coordinate(withNormalizedOffset: .init(dx: 0.2, dy: 0.517)).tap(); sleep(2); bild("t1-dialog2")
+        app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.856)).tap()
+        sleep(16); bild("t1-health")
         for t in app.webViews.staticTexts.allElementsBoundByIndex.prefix(60) where t.label.contains("9.876") || t.label.contains("9876") { notiz("Schritte aus Health sichtbar: \(t.label)") }
         app.swipeUp(velocity: .slow); app.swipeUp(velocity: .slow); app.swipeUp(velocity: .slow); sleep(1); bild("t1-health2")
     }
@@ -55,7 +54,7 @@ final class AppTest: XCTestCase {
         _ = tippe(app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS 'Erinnerungen'")).firstMatch, "iPhone-Einstellungen"); sleep(2); bild("t4-optionen")
         let w = app.switches["Wasser"].firstMatch
         if w.waitForExistence(timeout: 5) {
-            if w.switches.firstMatch.exists { w.switches.firstMatch.tap() } else { w.tap() }
+            w.coordinate(withNormalizedOffset: .init(dx: 0.93, dy: 0.5)).tap()
             sleep(2)
             let e = start.buttons["Allow"].firstMatch
             if e.waitForExistence(timeout: 5) { e.tap() }
