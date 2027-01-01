@@ -262,9 +262,9 @@ details.acc .accbody{padding:0 14px 12px}
 .pickchip.must{background:#b8860b;border-color:#e2a400;color:#fff}
 .mdetrow td{background:var(--surface2);font-size:12px;padding:8px 10px}
 </style>
-<link rel="stylesheet" href="oeko/schrift.css"><link rel="stylesheet" href="oeko/rahmen.css?v=e6b9565a"><link rel="stylesheet" href="oeko/haut.css?v=e6b9565a">
+<link rel="stylesheet" href="oeko/schrift.css"><link rel="stylesheet" href="oeko/rahmen.css?v=31bd64d0"><link rel="stylesheet" href="oeko/haut.css?v=31bd64d0"><link rel="stylesheet" href="oeko/cami.css?v=31bd64d0">
 <link rel="apple-touch-icon" href="zentrale/icon.png"><link rel="icon" href="zentrale/icon.png">
-<script src="oeko/rahmen.js?v=e6b9565a"></script><script src="oeko/koppel.js?v=e6b9565a"></script><script src="oeko/pakete.js?v=e6b9565a"></script><script src="oeko/koerper.js?v=e6b9565a"></script>
+<script src="oeko/rahmen.js?v=31bd64d0"></script><script src="oeko/koppel.js?v=31bd64d0"></script><script src="oeko/pakete.js?v=31bd64d0"></script><script src="oeko/koerper.js?v=31bd64d0"></script>
 </head>
 <body>
 <header class="app">
@@ -287,7 +287,7 @@ details.acc .accbody{padding:0 14px 12px}
 
 <div id="login">
   <div class="loginbox">
-    <h1>Hausi Fit</h1>
+    <h1 id="loginH">CamiFit4U</h1>
     <div class="sub" id="loginSub"></div>
     <button class="gbtn" id="googleBtn" onclick="doGoogle()">
       <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.2 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.2 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.6 39.6 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C41 35.4 44 30.2 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>
@@ -3791,11 +3791,11 @@ function renderTabs(){
   const b=BER[activeTab], nav=document.getElementById('tabbar'), z=document.getElementById('unter');
   window.SPRACHE=S.lang;
   nav.innerHTML=RA.leiste(b); nav.hidden=z.hidden=!!einrichten();
-  document.getElementById('titel').textContent=einrichten()?'Hausi Fit':RA.N[b][RA.L()];
+  document.getElementById('titel').textContent=einrichten()?APPNAME():RA.N[b][RA.L()];
   const i=document.getElementById('ichbtn'); i.innerHTML=RA.ic('ich'); i.setAttribute('aria-label',RA.N.ich[RA.L()]); i.setAttribute('aria-pressed',b==='ich'); i.hidden=!!einrichten();
   z.innerHTML=UNTER[b]().filter(u=>!u[2]||PK.stand(u[2],S.pk)!=='weg').map(u=>{
     const on=u[0]===activeTab&&(!u[3]||u[3]===S.foodTab), zu=u[2]&&!PK.an(u[2],S.pk);
-    return `<button type="button" aria-pressed="${on}" onclick="${u[3]?`S.foodTab='${u[3]}';save();`:''}showTab('${u[0]}')">${zu?RA.ic('schloss',15):''}${esc(u[1])}</button>`;}).join('');
+    return `<button type="button" aria-pressed="${on}" onclick="${u[3]?`S.foodTab='${u[3]}';save();`:''}showTab('${u[0]}')">${zu?RA.ic('schloss',15):''}${esc(u[1])}</button>`;}).join('')+(RA.cami()?MEHR[b].map(m=>`<button type="button" aria-pressed="false" data-geh="${m[0]}">${esc(m[1+RA.L()])}</button>`).join(''):'');
   const e=z.querySelector('[aria-pressed=true]'); if(e) z.scrollLeft=e.offsetLeft-z.clientWidth/2+e.offsetWidth/2;
 }
 function showTab(id){
@@ -3824,6 +3824,7 @@ function showTab(id){
 }
 /* Aufruf aus der Leiste, aus der Adresse und aus der iPhone-App */
 window.zeige=(b,u)=>{
+  if(u && u.startsWith('cf_')) return RA.geh(u.slice(3));   /* aus der iPhone-App: neue Bereiche liegen auf einer eigenen Seite */
   const z=ZD(); if(z && (cloudUser ? bereit && z.uid===cloudUser.uid : S.guest && !z.uid)){ applyDash(z); applyTage(z); }
   farbwelt(); closeModal();
   if(b==='anmelden'){ nachLogin=true; b='ich'; u='konto'; if(RA.nativ) koppelEnde(); }
@@ -3831,15 +3832,18 @@ window.zeige=(b,u)=>{
   const treffer=UNTER[b]().find(x=>u && (x[3]===u || x[0]===u)); if(treffer && treffer[3]) S.foodTab=treffer[3];
   showTab(treffer?treffer[0]:LETZT[b]);
 };
+const APPNAME=()=>RA.cami()?'CamiFit4U':'Hausi Fit';
+/* Neue Bereiche der gemeinsamen App, [Ziel, de, en, es] */
+const MEHR={training:[['kurse','Kurse','Courses','Cursos'],['core','CORE-Plan','CORE plan','Plan CORE'],['pdf','PDF-Pläne','PDF plans','Planes en PDF']],essen:[['nutri','Camilas Kurs','Camila’s course','Curso de Camila']],ich:[['planen','Ziele und Kalender','Goals and calendar','Metas y calendario'],['verwaltung','Verwaltung','Admin','Administración'],['kundin','Als Kundin ansehen','View as client','Ver como clienta']]};
 let nachLogin=false;
 function ausAdresse(h){ const m=(typeof h==='string'?h:location.hash).match(/^#(training|essen|ich|anmelden)(?:-(\w+))?$/); if(m) window.zeige(m[1],m[2]); return !!m; }
 window.addEventListener('hashchange',ausAdresse);
-function farbwelt(){ const z=ZD(); document.documentElement.dataset.look=(z&&z.look)||'glut'; }
+function farbwelt(){ const z=ZD(); RA.setzLook(z); }
 function renderAll(){
   farbwelt();
   const dateStr = new Date().toLocaleDateString(S.lang==='de'?'de-DE':(S.lang==='es'?'es-ES':'en-US'),{weekday:'long', day:'numeric', month:'long'});
   document.getElementById('hsub').innerHTML = `<span class="syncdot ${syncState==='ok'?'ok':(syncState==='err'?'err':'')}" id="syncdot"></span>` + esc(dateStr);
-  document.documentElement.lang=S.lang; renderLogin(); showTab(activeTab);
+  document.documentElement.lang=S.lang; document.title=document.getElementById('loginH').textContent=APPNAME(); renderLogin(); showTab(activeTab);
 }
 /* ---- Pakete ---- */
 const PN=x=>x.n[S.lang]||x.n.de;

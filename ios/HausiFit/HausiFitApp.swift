@@ -6,7 +6,7 @@ import SwiftUI
     @Environment(\.scenePhase) private var phase
     var body: some Scene {
         WindowGroup {
-            Huelle().environmentObject(kern).preferredColorScheme(.dark)
+            Huelle().environmentObject(kern)
                 .onChange(of: phase) { _, p in if p == .active { kern.wachWerden() } else if p == .background { kern.schlafen() } }
                 .onOpenURL { u in kern.oeffnen(u) }
         }
@@ -30,18 +30,19 @@ struct Huelle: View {
     var body: some View {
         let f = Farbwelt(kern.stand.look)
         ZStack(alignment: .bottom) {
-            f.grund.ignoresSafeArea()
+            f.seite.ignoresSafeArea()
             WebAnsicht(web: kern.zentrale, sichtbar: kern.inZentrale).ignoresSafeArea().opacity(kern.inZentrale ? 1 : 0).allowsHitTesting(kern.inZentrale).accessibilityHidden(!kern.inZentrale)
             WebAnsicht(web: kern.app, sichtbar: !kern.inZentrale).ignoresSafeArea().opacity(kern.inZentrale ? 0 : 1).allowsHitTesting(!kern.inZentrale).accessibilityHidden(kern.inZentrale)
             GeometryReader { g in
-                LinearGradient(stops: [.init(color: f.grund, location: 0.55), .init(color: f.grund.opacity(0), location: 1)], startPoint: .top, endPoint: .bottom)
+                LinearGradient(stops: [.init(color: f.seite, location: 0.55), .init(color: f.seite.opacity(0), location: 1)], startPoint: .top, endPoint: .bottom)
                     .frame(height: g.safeAreaInsets.top + 14).ignoresSafeArea(edges: .top)
             }.allowsHitTesting(false)
             if kern.leisteAn { Leiste(f: f).transition(.move(edge: .bottom).combined(with: .opacity)) }
             if !kern.geladen {
-                ZStack { f.grund; ProgressView().tint(f.a).scaleEffect(1.5) }.ignoresSafeArea().transition(.opacity)
+                ZStack { f.seite; ProgressView().tint(f.a).scaleEffect(1.5) }.ignoresSafeArea().transition(.opacity)
             }
         }
+        .preferredColorScheme(f.licht ? .light : .dark)
         .ignoresSafeArea(.keyboard)
         .animation(.easeOut(duration: 0.2), value: kern.leisteAn)
         .animation(.easeOut(duration: 0.35), value: kern.geladen)

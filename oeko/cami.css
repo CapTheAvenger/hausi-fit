@@ -1,0 +1,56 @@
+/* Camilas Look für die ganze App (Farben und Schriften von momlifecamila.com). Gilt, solange in „Anpassen“ keine andere Farbwelt gewählt ist. */
+:root:root:root:root[data-look=cami]{color-scheme:light;--bg:#EFE8DD;--pan:#FBF9F5;--line:#2b252229;--ink:#2B2522;--dim:#5E5249;--a:#9A5630;--hot:#D4936A;--cy:#4C6A57;--low:#EFD3BE80;--bad:#A3392A;--ton:#D4936A;--dark:#2F3A33;
+--surface:#FBF9F5;--surface2:#F3ECE2;--ink2:#4b413a;--muted:#5E5249;--grid:#2b25221f;--axis:#2b252240;--border:#2b252229;--accent:#9A5630;--accent-ink:#fff;--good:#2F6B4F;--chip:#F8F4EE;--shadow:none;--s2:#9A5630;--s3:#4C6A57}
+[data-look=cami] body{font-family:Poppins,system-ui,sans-serif;background:var(--bg)}[data-look=cami] body::before{display:none}
+[data-look=cami]:root :is(button,.btn,.chip,.subtab,.hbtn){font-family:Poppins,sans-serif;text-shadow:none}
+[data-look=cami]:root :is(h1,h2,.num,.tv,.sv,.plannum,.gross){font-family:'Abril Fatface',Georgia,serif;font-weight:400;text-shadow:none}
+[data-look=cami]:root h1{font-size:30px;line-height:1.12}[data-look=cami]:root h2{color:var(--ink);font-size:21px}
+[data-look=cami]:root .num{font-size:36px}
+/* Flächen */
+[data-look=cami]:root :is(.t,.card,details.acc,.tile,.planpanel){background:var(--pan);border:1px solid var(--line);border-radius:22px;clip-path:none;box-shadow:none}
+[data-look=cami]:root :is(.t,.card,.tile)::before,[data-look=cami]:root :is(.t,.card,.tile)::after{display:none}
+[data-look=cami]:root .card details.acc,[data-look=cami]:root details.acc details.acc{border-width:1px 0 0;border-radius:0;background:none}
+[data-look=cami]:root :is(.fcard,.pickitem,.ex){border-radius:16px;background:var(--surface2);border-color:transparent}
+[data-look=cami]:root .tile.hl{background:#2F3A33;color:#EFE8DD;border:0}[data-look=cami]:root .tile.hl :is(.tl,.tv,.tv *){color:inherit}
+/* Knöpfe */
+[data-look=cami]:root button{border-radius:14px}
+[data-look=cami]:root button:hover{box-shadow:none}
+[data-look=cami]:root :is(button.main,.btn,.gbtn){background:var(--ton);color:#2B2522;border:1px solid transparent;border-radius:14px;box-shadow:none}
+[data-look=cami]:root :is(.btn.sec,.gbtn){background:none;border-color:var(--line)}
+[data-look=cami]:root :is(.chip,.pickchip,.foodchip,.histchip,.hbtn,.unter button){border-radius:14px;background:none;color:var(--ink);border-color:var(--line);box-shadow:none}
+[data-look=cami]:root .foodchip.on,[data-look=cami]:root .foodchip.must{background:#EFD3BE;border-color:var(--ton)}
+[data-look=cami]:root :is(.chip.on,.pickchip.on,.seg button.on,.subtab.on,button[aria-pressed=true],.unter button[aria-pressed=true]){background:#2F3A33;color:#EFE8DD;border-color:#2F3A33;box-shadow:none}
+[data-look=cami]:root .unter button{font:500 14.5px Poppins,sans-serif}
+[data-look=cami]:root :is(.subtabs,.seg){border-radius:14px}[data-look=cami]:root .seg button{border-radius:12px}
+[data-look=cami]:root :is(.edit,.mac button,.stp,.gg,.ro,.exlast button,button.exname){background:none;color:var(--ink);box-shadow:none}
+[data-look=cami]:root :is(.numwrap,input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){border-radius:14px;background:var(--pan);border-color:var(--line);color:var(--ink)}
+[data-look=cami]:root .numwrap input[type]{border:0;background:none;border-radius:0}[data-look=cami]:root .numwrap{overflow:hidden}[data-look=cami]:root .stepbtn{background:#EFD3BE80;color:var(--ink);border-radius:0}
+[data-look=cami]:root :is(.excard .numwrap input,.stw input){font:400 21px Poppins,sans-serif}
+[data-look=cami]:root .excard.fertig{border-color:var(--ton);background:#FBF1E8}[data-look=cami]:root .excard .savebtn{background:none;color:var(--a);border:1px solid var(--line)}[data-look=cami]:root .excard.fertig .savebtn{background:var(--ton);color:#2B2522;border-color:var(--ton)}
+[data-look=cami]:root .haken{border-color:var(--ton);color:var(--ton)}[data-look=cami]:root .haken.an{background:var(--ton);color:#2B2522;border-color:var(--ton)}
+[data-look=cami]:root .exname{color:var(--ink);font-family:Poppins,sans-serif}[data-look=cami]:root .exlast b{color:var(--a)}
+/* Balken und Kästchen */
+[data-look=cami]:root :is(.bar,.covrow .cb){-webkit-mask:none;mask:none;border-radius:8px;height:8px;background:#E3D8C8}[data-look=cami]:root .bar i{background:var(--ton);border-radius:8px}[data-look=cami]:root .bar i.bx{background:var(--bad)}
+[data-look=cami]:root .cl{border-radius:14px;background:var(--surface2);border-color:transparent;color:var(--dim)}
+[data-look=cami]:root .cl.s-y{background:var(--ton);color:#2B2522;border-color:var(--ton)}[data-look=cami]:root .cl.s-x{background:#A3392A14;color:var(--bad);border:1.5px solid #A3392A66}[data-look=cami]:root .cl.s-o{background:none;border:2px solid var(--cy);color:var(--cy)}[data-look=cami]:root .cl.s-m{background:none;border:2px dashed var(--a);color:var(--a)}
+[data-look=cami]:root .md.full :is(b,span){color:#2B2522}[data-look=cami]:root .md i{background:var(--ton)}
+[data-look=cami]:root .lg em{border-radius:9px}[data-look=cami]:root .lg em.s-y{background:var(--ton);color:#2B2522;box-shadow:none}
+[data-look=cami]:root .stp.on em{background:var(--ton);border-color:var(--ton);color:#2B2522}[data-look=cami]:root .wk i{border-radius:6px;background:linear-gradient(var(--ton),var(--ton)) bottom/100% var(--h) no-repeat #E3D8C8}
+[data-look=cami]:root :is(.ex .kg,.stw input,.gg span,.facts b,.ro b,.scan .d b,.av,.held .gross,.sv){font-family:'Abril Fatface',Georgia,serif;font-weight:400}[data-look=cami]:root :is(.ro span,.ex,.su button,.wb span){font-family:Poppins,sans-serif}[data-look=cami]:root .ex .wd{font-family:Poppins,sans-serif}[data-look=cami]:root .ex em.up{color:var(--good,#2F6B4F)}
+[data-look=cami]:root :is(.fic,.emo){filter:none}[data-look=cami]:root .bfimg{border-radius:16px}[data-look=cami]:root .schloss .ic{filter:none}
+[data-look=cami]:root .expat,[data-look=cami]:root .rc-cat{color:var(--a)}
+/* Fenster und Meldungen */
+[data-look=cami]:root dialog,[data-look=cami]:root .modal{background:var(--pan);border:0;box-shadow:0 0 60px #0003}[data-look=cami]:root dialog{border-radius:24px}[data-look=cami]:root .modal{border-radius:24px 24px 0 0}[data-look=cami] dialog::backdrop,[data-look=cami]:root .modal-bg{background:#2b252299}
+[data-look=cami]:root .toast,[data-look=cami]:root #toast{background:#2F3A33;color:#EFE8DD;border:0;border-radius:14px}[data-look=cami]:root #toast button{color:inherit}
+[data-look=cami]:root #restbar{background:#2F3A33!important;color:#EFE8DD!important;border-color:transparent!important}[data-look=cami]:root #restbar *{color:inherit}
+/* Leiste: in Camilas Look auch in der iPhone-App aus der Seite */
+[data-look=cami].nativ :is(#nav,#tabbar){display:flex!important}
+[data-look=cami]:root :is(#nav,nav.tabbar){background:var(--pan);border-color:var(--line);box-shadow:none}
+[data-look=cami]:root :is(#nav,nav.tabbar) button{font:400 13px/1.2 Poppins,sans-serif;color:var(--dim);background:none;border-color:transparent;box-shadow:none}[data-look=cami]:root :is(#nav,nav.tabbar) button[aria-current=page]{color:var(--a);font-weight:600;background:none;box-shadow:none}
+@media(max-width:600px){[data-look=cami]:root :is(#nav,nav.tabbar){position:fixed;z-index:20;left:0;right:0;bottom:0;margin:0;gap:0;padding:6px 4px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}[data-look=cami]:root :is(#nav,nav.tabbar) button{flex:1 1 0;min-width:0;padding:4px 0;height:54px;flex-direction:column;gap:3px}}
+@media(min-width:601px){[data-look=cami]:root :is(#nav,nav.tabbar) button{border:1px solid var(--line);background:var(--pan)}[data-look=cami]:root :is(#nav,nav.tabbar){background:none;border:0}[data-look=cami]:root :is(#nav,nav.tabbar) button[aria-current=page]{background:#EFD3BE;border-color:transparent}}
+[data-look=cami]:root #ichbtn,[data-look=cami]:root #tools #ich{display:none}
+[data-look=cami]:root :is(.num,.tv,.sv,.gross,.kg,.ro b) small,[data-look=cami]:root .top .num+*{font-family:Poppins,sans-serif}
+[data-look=cami]:root svg text{font-family:Poppins,sans-serif!important}
+@media(max-width:600px){[data-look=cami]:root .wrap>header{flex-direction:column-reverse;align-items:stretch;gap:8px}[data-look=cami]:root #tools{justify-content:flex-end}}
+[data-look=cami]:root table.mini{font-size:13px}[data-look=cami]:root table .num,[data-look=cami]:root .tab-num{font-family:Poppins,sans-serif;font-size:inherit}[data-look=cami]:root table.mini :is(td,th){padding-inline:4px}

@@ -81,6 +81,15 @@ final class AppTest: XCTestCase {
         app.terminate(); app.launchArguments = ["-ansicht", "optionen"]; app.launch(); sleep(14); bild("t7-optionen")
         notiz("Hinweis ohne Health: \(app.buttons["Anleitung für den Kurzbefehl"].exists)")
     }
+    /// Gemeinsame App: Camilas Look, neue Bereiche, Weg zurück zu Heute, eigene Ansicht je Kundin.
+    func test5Cami() {
+        app.launchArguments = ["-healthGefragt", "YES"]; app.launch(); sleep(12); bild("t5-heute")
+        _ = tippe(app.webViews.buttons["Community"].firstMatch, "Community", 20); sleep(5); bild("t5-community")
+        _ = tippe(app.webViews.buttons["Training"].firstMatch, "Training"); sleep(5); bild("t5-training")
+        _ = tippe(app.webViews.buttons["Kurse"].firstMatch, "Kurse"); sleep(4); bild("t5-kurse")
+        _ = tippe(app.webViews.buttons["Heute"].firstMatch, "Heute"); sleep(3); bild("t5-zurueck")
+        _ = tippe(app.webViews.buttons["Ich"].firstMatch, "Ich"); sleep(4); bild("t5-ich")
+    }
     /// Google-Anmeldung läuft über den Browser: Knopf in der App, Seite in Safari, Fenster von Google.
     func test9Google() {
         app.launchArguments = ["-healthGefragt", "YES", "-abgemeldet", "YES"]; app.launch(); sleep(10)

@@ -41,11 +41,11 @@ struct Optionen: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(RadialGradient(colors: [f.a.opacity(0.16), f.grund], center: .top, startRadius: 0, endRadius: 500).background(f.grund).ignoresSafeArea())
+            .background(RadialGradient(colors: [f.a.opacity(0.16), f.seite], center: .top, startRadius: 0, endRadius: 500).background(f.seite).ignoresSafeArea())
             .navigationTitle("iPhone").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Fertig") { zu() } } }
         }
-        .tint(f.a).preferredColorScheme(.dark)
+        .tint(f.a).preferredColorScheme(f.licht ? .light : .dark)
         .onDisappear { Erinnerungen.planen(kern.stand) }
     }
     func schalter(_ n: String, _ b: Binding<Bool>) -> some View {
