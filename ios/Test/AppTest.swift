@@ -10,7 +10,7 @@ final class AppTest: XCTestCase {
 
     func test1Health() {
         app.launchArguments = ["-probe", "YES"]; app.launch()
-        sleep(30); bild("t1-dialog")
+        sleep(50); bild("t1-dialog")
         app.coordinate(withNormalizedOffset: .init(dx: 0.2, dy: 0.517)).tap(); sleep(2); bild("t1-dialog2")
         app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.856)).tap()
         sleep(16); bild("t1-health")
@@ -36,7 +36,7 @@ final class AppTest: XCTestCase {
             }
         }
     }
-    func test5Konto() {
+    func test8Konto() {
         app.launchArguments = ["-healthGefragt", "YES", "-ansicht", "ich-konto"]; app.launch(); sleep(10); bild("t3-konto")
         app.terminate()
         app.launchArguments = ["-healthGefragt", "YES", "-abgemeldet", "YES"]; app.launch(); sleep(9); bild("t3-login")

@@ -24,15 +24,16 @@ jobs:
           xcodebuild -project HausiFit.xcodeproj -scheme HausiFit -destination "id=$G" -derivedDataPath bau CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build > ../aus/bau.log 2>&1 || { grep -E 'error|warning: ' ../aus/bau.log | sort -u > ../aus/fehler.txt; tail -40 ../aus/bau.log >> ../aus/fehler.txt; echo "schlecht=1" >> $GITHUB_ENV; }
           grep -E 'warning:|error:' ../aus/bau.log | sort -u | head -60 > ../aus/hinweise.txt || true
       - name: Ansehen
-        if: env.schlecht != '1'
+        # auf main nur bauen, geprüft wird vorher im Zweig app
+        if: env.schlecht != '1' && github.ref != 'refs/heads/main'
         run: |
           xcrun simctl boot $G || true; xcrun simctl bootstatus $G -b
           xcrun simctl status_bar $G override --time 09:41 --batteryState charged --batteryLevel 100
           rm -rf /tmp/aus; mkdir -p /tmp/aus; cp aus/* /tmp/aus/
           export DEMO="$(python3 ios/Konfig/demo.py)"
           python3 ios/Konfig/neuerstand.py
-          cd ios; TEST_RUNNER_DEMO="$DEMO" xcodebuild -project HausiFit.xcodeproj -scheme HausiFit -destination "id=$G" -derivedDataPath bau CODE_SIGN_IDENTITY=- SWIFT_ACTIVE_COMPILATION_CONDITIONS="DEBUG PROBE" INFOPLIST_KEY_NSHealthUpdateUsageDescription="Nur zur Pruefung" -skip-testing:HausiTest/AppTest/test7Ohne test > /tmp/aus/test.log 2>&1 || true
-          TEST_RUNNER_DEMO="$DEMO" xcodebuild -project HausiFit.xcodeproj -scheme HausiFit -destination "id=$G" -derivedDataPath bau2 CODE_SIGN_IDENTITY=- CODE_SIGN_ENTITLEMENTS= -only-testing:HausiTest/AppTest/test7Ohne test >> /tmp/aus/test.log 2>&1 || true
+          cd ios; TEST_RUNNER_DEMO="$DEMO" xcodebuild -project HausiFit.xcodeproj -scheme HausiFit -destination "id=$G" -derivedDataPath bau CODE_SIGN_IDENTITY=- SWIFT_ACTIVE_COMPILATION_CONDITIONS="DEBUG PROBE" INFOPLIST_KEY_NSHealthUpdateUsageDescription="Nur zur Pruefung" -skip-testing:HausiTest/AppTest/test7Ohne -skip-testing:HausiTest/AppTest/test8Konto test > /tmp/aus/test.log 2>&1 || true
+          TEST_RUNNER_DEMO="$DEMO" xcodebuild -project HausiFit.xcodeproj -scheme HausiFit -destination "id=$G" -derivedDataPath bau2 CODE_SIGN_IDENTITY=- CODE_SIGN_ENTITLEMENTS= -only-testing:HausiTest/AppTest/test7Ohne -only-testing:HausiTest/AppTest/test8Konto test >> /tmp/aus/test.log 2>&1 || true
           grep -E 'error:|Test Case|Executed' /tmp/aus/test.log | cut -c1-300 | sort -u > /tmp/aus/testlauf.txt; tail -c 60000 /tmp/aus/test.log > /tmp/aus/testende.log; rm /tmp/aus/test.log
           cp /tmp/aus/* ../aus/
       - name: IPA bauen
@@ -55,7 +56,7 @@ jobs:
           gh release view app >/dev/null 2>&1 || gh release create app --latest=false --title "Hausi Fit für das iPhone" --notes "Nicht unterschrieben. Mit Sideloadly und der eigenen Apple-ID installieren, Anleitung in ios/LIESMICH.md."
           gh release upload app fertig/Hausi-Fit-iPhone.ipa --clobber
       - name: Ablegen
-        if: always()
+        if: always() && github.ref != 'refs/heads/main'
         run: |
           rm -f aus/bau.log.gz; tail -400 aus/bau.log > aus/ende.log; rm aus/bau.log
           cd aus; git init -q -b app-bilder; git config user.name bau; git config user.email bau@users.noreply.github.com; git add -A; git commit -qm "Bilder"

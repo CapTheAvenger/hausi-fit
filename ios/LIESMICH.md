@@ -1,5 +1,18 @@
 # Hausi Fit als iPhone-App
 
+## Mit Sideloadly (Windows, derselbe Weg wie The Dipidis)
+
+1. Datei laden: https://github.com/CapTheAvenger/hausi-fit/releases/download/app/Hausi-Fit-iPhone.ipa
+2. iPhone per Kabel anschließen, Sideloadly öffnen, Datei hineinziehen, **dieselbe Apple-ID** wie bei The Dipidis, „Start“.
+3. Beim ersten Mal Apple-ID unter „Einstellungen“, „Allgemein“, „VPN & Geräteverwaltung“ vertrauen, Entwicklermodus einschalten.
+
+Gilt 7 Tage, dann erneuern (Sideloadly kann das selbst, solange der Laptop das iPhone sieht). Kostenlos sind höchstens 3 solcher Apps gleichzeitig.
+Neue Stände der Seiten holt sich die App selbst, eine neue IPA braucht es nur, wenn sich unter `ios/` etwas ändert.
+
+Das Recht für Apple Health geht bei Sideloadly wahrscheinlich verloren. Die App merkt das und nutzt den Kurzbefehl: letzte Zeile dort `hausifit://health/#health=`. Direkter Zugriff auf Health geht über Xcode, siehe unten.
+
+# Mit Xcode (Mac)
+
 ## Einmal einrichten (Mac)
 
 1. Xcode aus dem Mac App Store laden. Die Xcode-Version muss zum iPhone passen: iOS 27 braucht Xcode 27.
