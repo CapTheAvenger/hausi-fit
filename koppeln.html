@@ -12,7 +12,12 @@ button,a.k{width:100%;min-height:54px;display:grid;place-items:center;border:1px
 <script type="module">
 import{start,fluechtig,GoogleAuthProvider,signInWithPopup}from'./oeko/fb.js';
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.hash.slice(1)),k=q.get('k')||'',s=q.get('s')||'';
-if(!/^[\w-]{43}$/.test(k)||!/^[\w-]{16}$/.test(s)){$('p').textContent='Diese Seite öffnest du über den Google-Knopf in der App.';$('s').hidden=true}
+const frei=(q.get('frei')||'').toUpperCase().replace(/[^0-9A-Z]/g,'');
+if(frei.length==20){ // Freischalt-Link für Camilas Videos: merkt den Code in diesem Browser und reicht ihn an die App weiter
+ try{localStorage.setItem('cfcode',frei)}catch{}
+ history.replaceState(null,'',location.pathname);document.title='CamiFit4U: Videos freischalten';$('h').textContent='Videos freischalten';$('p').textContent='In diesem Browser ist alles offen. Für die App auf dem iPhone tippe auf den Knopf.';$('s').hidden=true;
+ $('z').textContent='In der App freischalten';$('z').href='hausifit://health/#health=VIDEO.'+frei;$('z').hidden=false;$('sf').className='k s2';$('sf').textContent='Hier im Browser ansehen';$('sf').href='camifit/index.html#kurse';$('sf').hidden=false}
+else if(!/^[\w-]{43}$/.test(k)||!/^[\w-]{16}$/.test(s)){$('p').textContent='Diese Seite öffnest du über den Google-Knopf in der App.';$('s').hidden=true}
 else{const CFG={
   apiKey: "AIzaSyDYhquqdbn5fV3kmyZUy9K0xZYmXmbZ8No",
   authDomain: "hausi-fit.firebaseapp.com",

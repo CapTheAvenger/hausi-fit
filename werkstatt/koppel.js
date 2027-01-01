@@ -11,6 +11,8 @@ window.KOPPEL={
  packen(k,s,x){const e=nacl.box.keyPair(),n=nacl.randomBytes(24);return['KOPPEL',s,zu(e.publicKey),zu(n),zu(nacl.box(new TextEncoder().encode(JSON.stringify(x)),n,auf(k),e.secretKey))].join('.')},
  // App: Antwort öffnen. Gilt einmal, zehn Minuten lang und nur zur eigenen Frage.
  lesen(t){const f=lies(M);if(!f||Date.now()-f.ts>6e5)return null;const[w,s,p,n,c]=String(t).split('.');if(w!='KOPPEL'||s!=f.s)return null;try{const o=nacl.box.open(auf(c),auf(n),auf(p),auf(f.sk));if(!o)return null;localStorage.removeItem(M);return JSON.parse(new TextDecoder().decode(o))}catch{return null}},
+ // Bezahlte Inhalte öffnen: Code -> Schlüssel
+ inhalt(code,b){try{const r=auf(b),o=nacl.secretbox.open(r.subarray(24),r.subarray(0,24),nacl.hash(new TextEncoder().encode('camifit:'+code)).subarray(0,32));return o&&JSON.parse(new TextDecoder().decode(o))}catch{return null}},
  ablegen(t){localStorage.setItem(A,JSON.stringify(t))},
  async holen(){for(let i=0;i<25;i++){const t=lies(A);if(t){localStorage.removeItem(A);return t}await new Promise(r=>setTimeout(r,200))}return null}
 };

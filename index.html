@@ -262,9 +262,9 @@ details.acc .accbody{padding:0 14px 12px}
 .pickchip.must{background:#b8860b;border-color:#e2a400;color:#fff}
 .mdetrow td{background:var(--surface2);font-size:12px;padding:8px 10px}
 </style>
-<link rel="stylesheet" href="oeko/schrift.css"><link rel="stylesheet" href="oeko/rahmen.css?v=732a8e56"><link rel="stylesheet" href="oeko/haut.css?v=732a8e56"><link rel="stylesheet" href="oeko/cami.css?v=732a8e56">
+<link rel="stylesheet" href="oeko/schrift.css"><link rel="stylesheet" href="oeko/rahmen.css?v=f019f6f4"><link rel="stylesheet" href="oeko/haut.css?v=f019f6f4"><link rel="stylesheet" href="oeko/cami.css?v=f019f6f4">
 <link rel="apple-touch-icon" href="zentrale/icon.png"><link rel="icon" href="zentrale/icon.png">
-<script src="oeko/rahmen.js?v=732a8e56"></script><script src="oeko/koppel.js?v=732a8e56"></script><script src="oeko/pakete.js?v=732a8e56"></script><script src="oeko/koerper.js?v=732a8e56"></script>
+<script src="oeko/rahmen.js?v=f019f6f4"></script><script src="oeko/koppel.js?v=f019f6f4"></script><script src="oeko/pakete.js?v=f019f6f4"></script><script src="oeko/koerper.js?v=f019f6f4"></script>
 </head>
 <body>
 <header class="app">
@@ -272,7 +272,7 @@ details.acc .accbody{padding:0 14px 12px}
   <div class="hbtns"><button class="hbtn" id="ichbtn" data-geh="ich"></button></div>
 </header>
 <nav class="tabbar" id="tabbar" aria-label="Bereiche"></nav>
-<div class="unter" id="unter" role="group" aria-label="Unterbereiche"></div>
+<div class="unter" id="unter" role="group" aria-label="Unterbereiche"></div><div class="unter" id="unter2" role="group" aria-label="Auswahl"></div>
 <main>
   <section class="view" id="v-home"></section>
   <section class="view" id="v-train"></section>
@@ -301,6 +301,7 @@ details.acc .accbody{padding:0 14px 12px}
     <div class="logincenter"><button class="loginlink" id="modeToggle" onclick="toggleAuthMode()"></button></div>
     <div class="logincenter"><button class="loginlink" id="pwReset" onclick="doReset()"></button></div>
     <div class="orsep" id="orsep2"></div>
+    <button class="btn sec lbtn" id="schauBtn" type="button" data-geh="pakete" style="margin-bottom:10px"></button>
     <button class="btn sec lbtn" id="guestBtn" onclick="startGuest()"></button>
     <div class="note" id="guestNote" style="text-align:center;margin-top:8px"></div>
   </div>
@@ -3799,9 +3800,19 @@ function renderTabs(){
   nav.innerHTML=RA.leiste(b); nav.hidden=z.hidden=!!einrichten();
   document.getElementById('titel').textContent=einrichten()?APPNAME():RA.N[b][RA.L()];
   const i=document.getElementById('ichbtn'); i.innerHTML=RA.ic('ich'); i.setAttribute('aria-label',RA.N.ich[RA.L()]); i.setAttribute('aria-pressed',b==='ich'); i.hidden=!!einrichten();
+  const z2=document.getElementById('unter2'); z2.innerHTML='';
+  if(RA.cami()){   /* oben fünf feste Ziele, darunter nur bei Bedarf eine kleine Auswahl */
+    const f=S.foodTab, ziel=activeTab==='food'?({myday:['essen','myday'],log:['essen','myday'],recipes:['rezepte',''],shop:['einkauf','']}[f]||['essen','calc']):({train:['training','train'],hw:['training','hw'],calc:['essen','calc'],home:['ich','home'],meas:['ich','meas'],wissen:['ich','wissen']}[activeTab]||['ich','konto']);
+    z.className='oben'; z.innerHTML=RA.oben(b,...ziel);
+    const g=ziel[1]==='myday'?[['essen','myday',t('food_myday')],['essen','log',t('food_log')]]:ziel[1]==='calc'?[['essen','calc',t('tab_calc')],['essen','top',t('food_top')],['essen','db',t('food_db')]]:ziel[1]==='konto'?[['ich','konto',t('u_konto')],['ich','pakete',t('u_pakete')],['anpassen','health','Apple Health'],['kundin','',MEHR.ich[2][1+RA.L()]]]:[];
+    const an=activeTab==='food'?f:activeTab;
+    z2.innerHTML=g.map(x=>`<button type="button" aria-pressed="${x[1]===an}" data-geh="${x[0]}" data-u="${x[1]}">${esc(x[2])}</button>`).join('');
+    return;
+  }
+  z.className='unter';
   z.innerHTML=UNTER[b]().filter(u=>!u[2]||PK.stand(u[2],S.pk)!=='weg').map(u=>{
     const on=u[0]===activeTab&&(!u[3]||u[3]===S.foodTab), zu=u[2]&&!PK.an(u[2],S.pk);
-    return `<button type="button" aria-pressed="${on}" onclick="${u[3]?`S.foodTab='${u[3]}';save();`:''}showTab('${u[0]}')">${zu?RA.ic('schloss',15):''}${esc(u[1])}</button>`;}).join('')+(RA.cami()?MEHR[b].map(m=>`<button type="button" aria-pressed="false" data-geh="${m[0]}">${esc(m[1+RA.L()])}</button>`).join(''):'');
+    return `<button type="button" aria-pressed="${on}" onclick="${u[3]?`S.foodTab='${u[3]}';save();`:''}showTab('${u[0]}')">${zu?RA.ic('schloss',15):''}${esc(u[1])}</button>`;}).join('');
   const e=z.querySelector('[aria-pressed=true]'); if(e) z.scrollLeft=e.offsetLeft-z.clientWidth/2+e.offsetWidth/2;
 }
 function showTab(id){
@@ -3830,7 +3841,7 @@ function showTab(id){
 }
 /* Aufruf aus der Leiste, aus der Adresse und aus der iPhone-App */
 window.zeige=(b,u)=>{
-  if(u && u.startsWith('cf_')) return RA.geh(u.slice(3));   /* aus der iPhone-App: neue Bereiche liegen auf einer eigenen Seite */
+  if(u && u.startsWith('cf_')) { const [a,c]=u.slice(3).split('.'); return RA.geh(a,c||''); }   /* aus der iPhone-App: neue Bereiche liegen auf einer eigenen Seite */
   const z=ZD(); if(z && (cloudUser ? bereit && z.uid===cloudUser.uid : S.guest && !z.uid)){ applyDash(z); applyTage(z); }
   farbwelt(); closeModal();
   if(b==='anmelden'){ nachLogin=true; b='ich'; u='konto'; if(RA.nativ) koppelEnde(); }
@@ -3849,7 +3860,7 @@ function renderAll(){
   farbwelt();
   const dateStr = new Date().toLocaleDateString(S.lang==='de'?'de-DE':(S.lang==='es'?'es-ES':'en-US'),{weekday:'long', day:'numeric', month:'long'});
   document.getElementById('hsub').innerHTML = `<span class="syncdot ${syncState==='ok'?'ok':(syncState==='err'?'err':'')}" id="syncdot"></span>` + esc(dateStr);
-  document.documentElement.lang=S.lang; document.title=document.getElementById('loginH').textContent=APPNAME(); renderLogin(); showTab(activeTab);
+  document.documentElement.lang=S.lang; document.title=document.getElementById('loginH').textContent=APPNAME(); { const k=document.getElementById('schauBtn'); k.textContent=['Erst umsehen und Pakete ansehen','Look around and see plans','Mirar primero y ver los planes'][RA.L()]; k.hidden=!RA.cami(); } renderLogin(); showTab(activeTab);
 }
 /* ---- Pakete ---- */
 const PN=x=>x.n[S.lang]||x.n.de;

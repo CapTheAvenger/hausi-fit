@@ -91,6 +91,14 @@ final class AppTest: XCTestCase {
         _ = tippe(app.webViews.buttons["Heute"].firstMatch, "Heute"); sleep(3); bild("t5-zurueck")
         _ = tippe(app.webViews.buttons["Ich"].firstMatch, "Ich"); sleep(4); bild("t5-ich")
     }
+    /// Videos: Probe-Code öffnet ein verschlüsseltes Testbild, der Player muss es wirklich abspielen.
+    func test3Video() {
+        app.launchArguments = ["-healthGefragt", "YES"]; app.launch(); sleep(12)
+        app.open(URL(string: "hausifit://health/#health=VIDEO.TESTB11DTESTB11DTEST")!); sleep(8); bild("t3-kurse")
+        _ = tippe(app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS 'Reconectar'")).firstMatch, "Kurs Reconectar"); sleep(2)
+        _ = tippe(app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS 'Woche 1'")).firstMatch, "Woche 1"); sleep(8); bild("t3-film")
+        app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.32)).tap(); sleep(7); bild("t3-spielt")
+    }
     /// Google-Anmeldung läuft über den Browser: Knopf in der App, Seite in Safari, Fenster von Google.
     func test9Google() {
         app.launchArguments = ["-healthGefragt", "YES", "-abgemeldet", "YES"]; app.launch(); sleep(10)
