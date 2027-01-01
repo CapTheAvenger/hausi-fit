@@ -53,7 +53,7 @@ extension Font {
 /// Wasser ohne App-Öffnen: Widget-Knopf und Siri. Die App übernimmt die Menge beim nächsten Öffnen.
 struct WasserIntent: AppIntent {
     static var title: LocalizedStringResource = "Wasser eintragen"
-    static var description = IntentDescription("Trägt ein Glas Wasser (0,25 l) in Hausi Fit ein.")
+    static var description = IntentDescription("Trägt ein Glas Wasser (0,25 l) in CamiFit4U ein.")
     static var openAppWhenRun = false
     init() {}
     func perform() async throws -> some IntentResult & ProvidesDialog {

@@ -44,11 +44,11 @@ body{
   background:var(--bg); color:var(--ink);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   font-size:16px; line-height:1.45;
-  padding-bottom:calc(64px + env(safe-area-inset-bottom));
+  padding-bottom:calc(64px + var(--sb,env(safe-area-inset-bottom,0px)));
 }
 header.app{
   position:sticky; top:0; z-index:20; background:var(--bg);
-  padding:calc(10px + env(safe-area-inset-top)) 16px 8px;
+  padding:calc(10px + var(--st,env(safe-area-inset-top,0px))) 16px 8px;
   display:flex; align-items:center; justify-content:space-between;
   border-bottom:1px solid var(--border);
 }
@@ -131,7 +131,7 @@ table.mini td.num, table.mini th.num{text-align:right; font-variant-numeric:tabu
 nav.tabbar{
   position:fixed; bottom:0; left:0; right:0; z-index:30;
   background:var(--surface); border-top:1px solid var(--border);
-  display:flex; padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  display:flex; padding:6px 4px calc(6px + var(--sb,env(safe-area-inset-bottom,0px)));
 }
 nav.tabbar button{
   flex:1; min-width:0; border:none; background:none; color:var(--muted); font-size:9.5px;
@@ -145,7 +145,7 @@ nav.tabbar .ico{font-size:21px; line-height:1}
 .modal-bg.open{display:block}
 .modal{
   position:fixed; left:0; right:0; bottom:0; z-index:41; max-height:82vh; overflow:auto;
-  background:var(--surface); border-radius:20px 20px 0 0; padding:16px 16px calc(20px + env(safe-area-inset-bottom));
+  background:var(--surface); border-radius:20px 20px 0 0; padding:16px 16px calc(20px + var(--sb,env(safe-area-inset-bottom,0px)));
   display:none; max-width:640px; margin:0 auto;
 }
 .modal.open{display:block}
@@ -188,7 +188,7 @@ details.acc summary span:first-child{display:flex; align-items:center; gap:8px}
 .tooltip{position:absolute; pointer-events:none; background:var(--surface); border:1px solid var(--border);
   border-radius:10px; padding:6px 9px; font-size:12px; box-shadow:0 2px 10px rgba(0,0,0,.18); z-index:5; white-space:nowrap}
 .toast{
-  position:fixed; bottom:calc(76px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
+  position:fixed; bottom:calc(76px + var(--sb,env(safe-area-inset-bottom,0px))); left:50%; transform:translateX(-50%);
   background:var(--ink); color:var(--bg); border-radius:999px; padding:9px 18px; font-size:14px; font-weight:600;
   z-index:60; opacity:0; transition:opacity .25s; pointer-events:none;
 }
@@ -262,9 +262,9 @@ details.acc .accbody{padding:0 14px 12px}
 .pickchip.must{background:#b8860b;border-color:#e2a400;color:#fff}
 .mdetrow td{background:var(--surface2);font-size:12px;padding:8px 10px}
 </style>
-<link rel="stylesheet" href="oeko/schrift.css"><link rel="stylesheet" href="oeko/rahmen.css?v=f019f6f4"><link rel="stylesheet" href="oeko/haut.css?v=f019f6f4"><link rel="stylesheet" href="oeko/cami.css?v=f019f6f4">
+<link rel="stylesheet" href="oeko/schrift.css"><link rel="stylesheet" href="oeko/rahmen.css?v=d97e31e6"><link rel="stylesheet" href="oeko/haut.css?v=d97e31e6"><link rel="stylesheet" href="oeko/cami.css?v=d97e31e6">
 <link rel="apple-touch-icon" href="zentrale/icon.png"><link rel="icon" href="zentrale/icon.png">
-<script src="oeko/rahmen.js?v=f019f6f4"></script><script src="oeko/koppel.js?v=f019f6f4"></script><script src="oeko/pakete.js?v=f019f6f4"></script><script src="oeko/koerper.js?v=f019f6f4"></script>
+<script src="oeko/rahmen.js?v=d97e31e6"></script><script src="oeko/koppel.js?v=d97e31e6"></script><script src="oeko/pakete.js?v=d97e31e6"></script><script src="oeko/koerper.js?v=d97e31e6"></script>
 </head>
 <body>
 <header class="app">

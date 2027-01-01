@@ -21,7 +21,7 @@ struct Optionen: View {
                     else { Button("Jetzt abgleichen") { Task { await kern.healthStarten() } } }
                     if !kern.healthText.isEmpty { Text(kern.healthText).font(.callout).foregroundStyle(.secondary) }
                 } header: { Text("Apple Health") } footer: {
-                    Text(kern.ohneHealth ? "Diese Installation hat von Apple kein Recht für Apple Health bekommen. Das ist bei Sideloadly meist so. Deine Werte bringt der Kurzbefehl direkt in die App." : "Essen und Wasser schreibt Yazio in Apple Health, den Rest liefern iPhone und Apple Watch. Rechte änderst du in der Health-App: Profilbild, „Apps“, „Hausi Fit“. Den Kurzbefehl brauchst du hier nicht mehr.")
+                    Text(kern.ohneHealth ? "Diese Installation hat von Apple kein Recht für Apple Health bekommen. Das ist bei Sideloadly meist so. Deine Werte bringt der Kurzbefehl direkt in die App." : "Essen und Wasser schreibt Yazio in Apple Health, den Rest liefern iPhone und Apple Watch. Rechte änderst du in der Health-App: Profilbild, „Apps“, „CamiFit4U“. Den Kurzbefehl brauchst du hier nicht mehr.")
                 }
                 Section {
                     schalter("Training", $training); if training { uhr("Uhrzeit", $zTraining) }
@@ -29,11 +29,11 @@ struct Optionen: View {
                     schalter("Supplements", $supp); if supp { uhr("Uhrzeit", $zSupp) }
                     schalter("Montags wiegen", $waage); if waage { uhr("Uhrzeit", $zWaage) }
                 } header: { Text("Erinnerungen") } footer: {
-                    Text(verboten ? "Mitteilungen sind für Hausi Fit ausgeschaltet. Schalte sie in den iPhone-Einstellungen ein." : "Training kommt nur an deinen Trainingstagen, Wasser um 10, 13, 16 und 19 Uhr. Was geschafft ist, meldet sich nicht mehr.")
+                    Text(verboten ? "Mitteilungen sind für CamiFit4U ausgeschaltet. Schalte sie in den iPhone-Einstellungen ein." : "Training kommt nur an deinen Trainingstagen, Wasser um 10, 13, 16 und 19 Uhr. Was geschafft ist, meldet sich nicht mehr.")
                 }
                 Section("Widget und Siri") {
-                    Text("Widget: Home-Bildschirm gedrückt halten, „Bearbeiten“, „Widget hinzufügen“, „Hausi Fit“.").font(.callout)
-                    Text("Siri: „Wasser eintragen in Hausi Fit“.").font(.callout)
+                    Text("Widget: Home-Bildschirm gedrückt halten, „Bearbeiten“, „Widget hinzufügen“, „CamiFit4U“.").font(.callout)
+                    Text("Siri: „Wasser eintragen in CamiFit4U“.").font(.callout)
                     if Profil.gruppe == nil { Text("Diese Installation hat keinen gemeinsamen Speicher mit dem Widget. Es kann deshalb nur leere Werte zeigen.").font(.callout).foregroundStyle(.secondary) }
                 }
                 if let d = Profil.ablauf {

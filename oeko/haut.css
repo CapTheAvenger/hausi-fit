@@ -4,10 +4,10 @@
 :root:root:root[data-look=moos]{--bg:#050a07;--pan:#0d1710;--line:#a9e07f3d;--a:#a6e36f;--hot:#e2ffc4;--cy:#cbb8e8;--low:#a9e07f1f}
 :root:root:root[data-look=aubergine]{--bg:#08050d;--pan:#130d1f;--line:#c39dff40;--a:#bd92ff;--hot:#ecdcff;--cy:#a8e88a;--low:#c39dff20}
 :root:root:root{--surface:color-mix(in srgb,var(--pan) 82%,transparent);--surface2:color-mix(in srgb,var(--a) 7%,var(--bg));--ink2:#c9d6e0;--muted:var(--dim);--grid:color-mix(in srgb,var(--a) 17%,transparent);--axis:color-mix(in srgb,var(--a) 34%,transparent);--border:var(--line);--accent:var(--a);--accent-ink:#0a0703;--good:var(--hot);--bad:#ff5a6e;--s2:var(--a);--s3:var(--cy);--chip:transparent;--shadow:none;--rule:var(--line)}
-body{font-family:Saira,system-ui,sans-serif;background:var(--bg);min-height:100vh;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+body{font-family:Saira,system-ui,sans-serif;background:var(--bg);min-height:100vh;overflow-x:clip;padding-bottom:calc(96px + var(--sb,env(safe-area-inset-bottom,0px)))}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax 40vmax at 50% 12%,color-mix(in srgb,var(--a) 11%,transparent),transparent 70%),radial-gradient(50vmax 40vmax at 8% 100%,color-mix(in srgb,var(--cy) 8%,transparent),transparent 70%),radial-gradient(circle,color-mix(in srgb,var(--a) 24%,transparent) .7px,transparent 1.1px) 0 0/26px 26px}
 h1,h2,button,.btn,.chip,.tile .tv,.sv,.plannum,.num{font-family:Oxanium,Saira,sans-serif}
-header.app{position:static;background:none;border:0;max-width:760px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px 10px;align-items:flex-start}
+header.app{position:static;background:none;border:0;max-width:760px;margin:auto;padding:calc(18px + var(--st,env(safe-area-inset-top,0px))) 16px 10px;align-items:flex-start}
 header.app h1{font-size:clamp(26px,4vw,36px);font-weight:300;line-height:1.05;letter-spacing:0}header.app .hsub{font-size:14px;margin-top:8px;color:var(--dim)}
 .hbtn{min-width:44px;min-height:44px;padding:0 10px;display:grid;place-items:center;border-radius:3px;border-color:var(--line);background:linear-gradient(180deg,var(--low),transparent);font-weight:600}
 .hbtn[aria-pressed=true]{color:var(--a);border-color:var(--a)}
@@ -43,11 +43,11 @@ input[type=email],input[type=password]{width:100%;border:1px solid var(--line);c
 .modal{border:1px solid var(--a);border-bottom:0;border-radius:4px 4px 0 0;background:linear-gradient(165deg,color-mix(in srgb,var(--a) 12%,var(--pan)),var(--pan) 45%);box-shadow:0 0 60px color-mix(in srgb,var(--a) 24%,transparent)}.modal-bg{background:#000c}
 #login{background:var(--bg);overflow:auto}.loginbox h1{font-weight:300;font-size:34px}
 .toast{border-radius:3px;background:var(--pan);color:var(--ink);border:1px solid var(--a)}
-#restbar{bottom:calc(72px + env(safe-area-inset-bottom))!important;background:color-mix(in srgb,var(--pan) 96%,transparent)!important}
-.nativ #restbar{bottom:calc(88px + env(safe-area-inset-bottom))!important}
+#restbar{bottom:calc(72px + var(--sb,env(safe-area-inset-bottom,0px)))!important;background:color-mix(in srgb,var(--pan) 96%,transparent)!important}
+.nativ #restbar{bottom:calc(88px + var(--sb,env(safe-area-inset-bottom,0px)))!important}
 .tab-num,.num{font-variant-numeric:tabular-nums}
 /* Leiste */
-nav.tabbar{left:0;right:0;background:color-mix(in srgb,var(--bg) 94%,var(--a));border-color:var(--line);box-shadow:0 -10px 40px var(--bg);gap:2px;padding:6px max(8px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));align-items:center}
+nav.tabbar{left:0;right:0;background:color-mix(in srgb,var(--bg) 94%,var(--a));border-color:var(--line);box-shadow:0 -10px 40px var(--bg);gap:2px;padding:6px max(8px,env(safe-area-inset-right)) calc(6px + var(--sb,env(safe-area-inset-bottom,0px))) max(8px,env(safe-area-inset-left));align-items:center}
 nav.tabbar button{font:600 13px/1.2 Oxanium,sans-serif;color:var(--dim);height:54px;gap:4px;justify-content:center;overflow:visible}nav.tabbar button[aria-current=page]{color:var(--a)}
 nav.tabbar .plus{flex:0 0 58px;width:58px;height:58px;min-height:58px;margin:-14px 5px 0;border-radius:50%;background:radial-gradient(circle at 50% 35%,var(--hot),var(--a) 60%);color:#0a0703;box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--a),0 0 26px color-mix(in srgb,var(--a) 60%,transparent)}
 @media(max-width:375px){nav.tabbar button{font-size:12px}}

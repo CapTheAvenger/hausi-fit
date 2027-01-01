@@ -6,6 +6,12 @@ final class AppTest: XCTestCase {
     func bild(_ n: String) { try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "/tmp/aus/\(n).png")) }
     func notiz(_ s: String) { let u = URL(fileURLWithPath: "/tmp/aus/test.txt"); let a = (try? String(contentsOf: u, encoding: .utf8)) ?? ""; try? (a + s + "\n").write(to: u, atomically: true, encoding: .utf8) }
     func tippe(_ e: XCUIElement, _ n: String, _ t: Double = 12) -> Bool { let da = e.waitForExistence(timeout: t); notiz("\(n): \(da ? "ok" : "FEHLT")"); if da { e.tap() }; return da }
+    /// Tippt das Element der Ansicht an, die gerade zu sehen ist (zwei Webansichten liegen übereinander).
+    func tippeWeb(_ p: String, _ n: String, _ t: Double = 15) {
+        let q = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label \(p)")); let ende = Date().addingTimeInterval(t)
+        while Date() < ende { for e in q.allElementsBoundByIndex.prefix(8) where e.isHittable && e.frame.height > 30 { e.tap(); notiz("\(n): ok"); return }; sleep(1) }
+        notiz("\(n): FEHLT")
+    }
     override func setUp() { continueAfterFailure = true; app.launchEnvironment["DEMO"] = ProcessInfo.processInfo.environment["DEMO"] ?? "" }
 
     func test1Health() {
@@ -84,19 +90,19 @@ final class AppTest: XCTestCase {
     /// Gemeinsame App: Camilas Look, neue Bereiche, Weg zurück zu Heute, eigene Ansicht je Kundin.
     func test5Cami() {
         app.launchArguments = ["-healthGefragt", "YES"]; app.launch(); sleep(12); bild("t5-heute")
-        _ = tippe(app.webViews.buttons["Community"].firstMatch, "Community", 20); sleep(5); bild("t5-community")
+        tippeWeb("== 'Community'", "Community"); sleep(5); bild("t5-community")
         notiz("Chats da: \(app.webViews.staticTexts["Motivation"].firstMatch.waitForExistence(timeout: 8))")
-        _ = tippe(app.webViews.buttons["Training"].firstMatch, "Training"); sleep(5); bild("t5-training")
-        _ = tippe(app.webViews.buttons["Kurse"].firstMatch, "Kurse"); sleep(4); bild("t5-kurse")
-        _ = tippe(app.webViews.buttons["Heute"].firstMatch, "Heute"); sleep(3); bild("t5-zurueck")
-        _ = tippe(app.webViews.buttons["Ich"].firstMatch, "Ich"); sleep(4); bild("t5-ich")
+        tippeWeb("== 'Training'", "Training"); sleep(5); bild("t5-training")
+        tippeWeb("== 'Kurse'", "Kurse"); sleep(4); bild("t5-kurse")
+        tippeWeb("== 'Heute'", "Heute"); sleep(3); bild("t5-zurueck")
+        tippeWeb("== 'Ich'", "Ich"); sleep(4); bild("t5-ich")
     }
     /// Videos: Probe-Code öffnet ein verschlüsseltes Testbild, der Player muss es wirklich abspielen.
     func test3Video() {
         app.launchArguments = ["-healthGefragt", "YES"]; app.launch(); sleep(12)
         app.open(URL(string: "hausifit://health/#health=VIDEO.TESTB11DTESTB11DTEST")!); sleep(8); bild("t3-kurse")
-        _ = tippe(app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS 'Reconectar'")).firstMatch, "Kurs Reconectar"); sleep(2)
-        _ = tippe(app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS 'Woche 1'")).firstMatch, "Woche 1"); sleep(8); bild("t3-film")
+        tippeWeb("CONTAINS 'Reconectar'", "Kurs Reconectar"); sleep(2)
+        tippeWeb("BEGINSWITH 'Woche 1'", "Woche 1"); sleep(8); bild("t3-film")
         app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.32)).tap(); sleep(7); bild("t3-spielt")
     }
     /// Google-Anmeldung läuft über den Browser: Knopf in der App, Seite in Safari, Fenster von Google.

@@ -28,6 +28,12 @@ const OB={heute:[['heute','','Überblick','Overview','Resumen','heute'],['planen
  ich:[['ich','home','Check','Check','Chequeo','ja'],['ich','meas','Messen','Measure','Medidas','linie'],['ich','wissen','Wissen','Guide','Guía','buch'],['verwaltung','','Verwalten','Manage','Admin','zahnrad'],['ich','konto','Konto','Account','Cuenta','ich']]};
 const oben=(a,b,u='')=>OB[a].map(([z,y,de,en,es,i])=>`<button type="button" data-geh="${z}" data-u="${y}" aria-pressed="${z==b&&y==u}">${ic(i,22)}<span>${[de,en,es][L()]}</span></button>`).join('');
 document.addEventListener('click',e=>{const g=e.target.closest('[data-geh]');if(g){e.preventDefault();geh(g.dataset.geh,g.dataset.u||'')}if(nativ&&e.target.closest('button,summary,input[type=checkbox]'))post({t:'tipp'})},true);
+// Nach dem Öffnen kennt die Webansicht die Ränder des iPhones (Statuszeile, Strich unten) manchmal noch nicht. Dann gelten die zuletzt gemessenen.
+if(nativ){const R=document.documentElement,P=document.createElement('i');P.style.cssText='position:fixed;visibility:hidden;pointer-events:none;width:0;height:0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)';
+ const rand=()=>{if(innerWidth>innerHeight){R.style.removeProperty('--st');R.style.removeProperty('--sb');return}let m=null;if(P.isConnected){const c=getComputedStyle(P);m=[parseFloat(c.paddingTop)||0,parseFloat(c.paddingBottom)||0]}
+  try{if(m&&m[0])localStorage.setItem('cfrand',JSON.stringify(m));else m=JSON.parse(localStorage.getItem('cfrand')||'null')}catch{}
+  if(!m||!m[0])m=screen.height>=812?[59,34]:[20,0];R.style.setProperty('--st',m[0]+'px');R.style.setProperty('--sb',m[1]+'px')};
+ rand();document.addEventListener('DOMContentLoaded',()=>{document.body.append(P);rand();for(const t of[300,1000,3000])setTimeout(rand,t)});addEventListener('resize',rand);document.addEventListener('visibilitychange',rand)}
 if(nativ){document.documentElement.classList.add('nativ');const pruef=()=>{const auf=cami()||!!document.querySelector('dialog[open],.modal.open,#login.open');if(auf!=pruef.v){pruef.v=auf;post({t:'leiste',an:!auf})}};document.addEventListener('DOMContentLoaded',()=>{new MutationObserver(pruef).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open','class']});new MutationObserver(pruef).observe(document.documentElement,{attributes:true,attributeFilter:['data-look']});pruef()})}
 window.RA={look,setzLook,cami,nativ,ic,geh,leiste,oben,post,N,L};
 })();
