@@ -11,7 +11,7 @@ struct WebAnsicht: UIViewRepresentable {
 
 /// Liefert die mitgelieferten Seiten unter hausifit://app/… aus. Funktioniert ohne Internet.
 final class Lieferant: NSObject, WKURLSchemeHandler {
-    private let wurzel = Bundle.main.resourceURL!.appendingPathComponent("www", isDirectory: true).standardizedFileURL
+    private var wurzel: URL { Nachschub.wurzel }
     func webView(_ w: WKWebView, start task: WKURLSchemeTask) {
         guard let url = task.request.url else { return }
         var pfad = url.path.isEmpty ? "/" : url.path

@@ -29,8 +29,8 @@ enum Erinnerungen {
             if an("supp"), !s.supp.isEmpty { dazu("su", t, zeit("supp", 8 * 60), "Supplements", s.supp.joined(separator: ", "), "planen") }
             if an("waage"), wt == 0 { dazu("wi", t, zeit("waage", 7 * 60), "Kurz auf die Waage", "Einmal pro Woche reicht für den Trend.", "ich") }
         }
-        if let ab = Ablauf.datum, let w = k.date(byAdding: .day, value: -1, to: ab), w > .now {
-            let c = UNMutableNotificationContent(); c.title = "Test-App läuft morgen ab"; c.body = "iPhone an den Mac, in Xcode auf Play. Deine Daten bleiben."; c.sound = .default
+        if let ab = Profil.ablauf, let w = k.date(byAdding: .day, value: -1, to: ab), w > .now {
+            let c = UNMutableNotificationContent(); c.title = "Test-App läuft morgen ab"; c.body = "Am Laptop mit Sideloadly (oder in Xcode) erneuern. Die App vorher nicht löschen."; c.sound = .default
             neu.append(.init(identifier: "plan_ablauf", content: c, trigger: UNTimeIntervalNotificationTrigger(timeInterval: w.timeIntervalSinceNow, repeats: false)))
         }
         let fertig = neu
@@ -45,14 +45,4 @@ enum Erinnerungen {
         z.add(.init(identifier: "pause", content: c, trigger: UNTimeIntervalNotificationTrigger(timeInterval: max(1, ende.timeIntervalSinceNow), repeats: false)))
     }
     static func pauseWeg() { z.removePendingNotificationRequests(withIdentifiers: ["pause"]) }
-}
-
-/// Mit kostenlosem Apple-Konto gilt eine Installation 7 Tage. Das Datum steht im Profil der App.
-enum Ablauf {
-    static let datum: Date? = {
-        guard let u = Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision"), let d = try? Data(contentsOf: u),
-              let a = d.range(of: Data("<?xml".utf8)), let b = d.range(of: Data("</plist>".utf8)),
-              let p = try? PropertyListSerialization.propertyList(from: d[a.lowerBound..<b.upperBound], format: nil) as? [String: Any] else { return nil }
-        return p["ExpirationDate"] as? Date
-    }()
 }

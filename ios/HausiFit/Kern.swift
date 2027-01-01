@@ -14,6 +14,7 @@ import ActivityKit
     @Published var teilen: Datei?
     @Published var stand = Stand.lesen()
     @Published var healthText = ""
+    @Published var ohneHealth = false
 
     lazy var zentrale: WKWebView = { let w = Kern.seite("zentrale/index.html"); verbinden(w); return w }()
     lazy var app: WKWebView = { let w = Kern.seite("index.html"); verbinden(w); return w }()
@@ -43,6 +44,22 @@ import ActivityKit
         leisteAn = leisteJe[ObjectIdentifier(w)] ?? true
     }
 
+    /// Der Kurzbefehl öffnet hausifit://health/#health=… und bringt seine Werte so direkt in die App.
+    func oeffnen(_ u: URL) {
+        guard let r = u.absoluteString.range(of: "#health=") else { return geh("heute") }
+        geh("heute")
+        js(zentrale, "location.hash=\(text("#health=" + u.absoluteString[r.upperBound...]))")
+    }
+    /// Neuer Stand der Seiten ist geladen: nach längerer Pause gleich verwenden, sonst beim nächsten Start.
+    private var weg = Date.now
+    func schlafen() { weg = .now }
+    private func neuerStand() {
+        guard Date.now.timeIntervalSince(weg) > 600, Nachschub.wechseln() else { return }
+        fertig.removeAll(); bereich = "heute"; leisteJe = [:]; leisteAn = true
+        zentrale.load(URLRequest(url: URL(string: "hausifit://app/zentrale/index.html")!))
+        app.load(URLRequest(url: URL(string: "hausifit://app/index.html")!))
+    }
+
     func js(_ w: WKWebView, _ code: String) {
         let i = ObjectIdentifier(w)
         if fertig.contains(i) { w.evaluateJavaScript(code + ";0") } else { warten[i, default: []].append(code) }
@@ -67,6 +84,8 @@ import ActivityKit
     }
 
     func wachWerden() {
+        neuerStand(); weg = .now
+        Nachschub.pruefen()
         stand = .lesen()
         // Wasser aus Widget und Siri: jede Buchung hat eine Nummer, die Zentrale zählt sie genau einmal
         if let w = ablage.array(forKey: "wasser"), !w.isEmpty, fertig.contains(ObjectIdentifier(zentrale)),
@@ -122,6 +141,10 @@ import ActivityKit
     // MARK: Apple Health
     func healthStarten() async {
         guard Health.moeglich else { return }
+        await Health.shared.pruefen()
+        ohneHealth = Health.shared.fehlt
+        js(zentrale, "window.OHNE_HEALTH=\(ohneHealth ? 1 : 0)")
+        if ohneHealth { return }
         if !UserDefaults.standard.bool(forKey: "healthGefragt") {
             UserDefaults.standard.set(true, forKey: "healthGefragt")
             await Health.shared.fragen()
@@ -130,7 +153,7 @@ import ActivityKit
         await healthHolen()
     }
     func healthHolen() async {
-        guard angemeldet, Health.moeglich, UserDefaults.standard.bool(forKey: "healthGefragt"), UIApplication.shared.applicationState != .background else { return }
+        guard angemeldet, !ohneHealth, Health.moeglich, UserDefaults.standard.bool(forKey: "healthGefragt"), UIApplication.shared.applicationState != .background else { return }
         let tage = await Health.shared.lesen(tage: 7)
         guard !tage.isEmpty, let j = try? JSONSerialization.data(withJSONObject: tage), let s = String(data: j, encoding: .utf8) else {
             healthText = "Noch keine Werte gefunden. Prüf die Rechte in der Health-App."; return

@@ -287,7 +287,7 @@ function settings(){const G=S.goals;let ms=S.mods.map(m=>({...m}));const zs=S.z.
  open('Anpassen',`<div class="g2">${F('s-name','Name',S.name,'maxlength="20"')}<label for="s-look">Farbwelt<select id="s-look">${[['glut','Glut (Orange)'],['holo','Hologramm (Blau)'],['moos','Moos'],['aubergine','Aubergine']].map(([a,b])=>`<option value="${a}" ${S.look==a?'selected':''}>${b}</option>`).join('')}</select></label></div>
  <h2>Ziele und Tage im Kalender</h2>${zs.map(g=>`<div class="gr"><label style="display:flex;gap:10px;align-items:center;font-size:16px" for="zo-${g.id}"><input type="checkbox" id="zo-${g.id}" ${g.on?'checked':''}>${E(g.n)}${g.src=='habit'?`<button type="button" style="margin-left:auto" data-do="hdel" data-k="${g.id}">Löschen</button>`:''}</label>${dp('zd-'+g.id,g.days)}</div>`).join('')}
  <h2>Kacheln im Reiter Fitness</h2><div id="ml">${list()}</div><button type="button" data-do="own">Eigene Kachel anlegen</button><h2>Zielwerte</h2><div class="g2">${F('g-kcal','Kalorien (kcal)',G.kcal)}${F('g-p','Protein (g)',G.p)}${F('g-f','Fett (g)',G.f)}${F('g-c','Kohlenhydrate (g)',G.c)}${ms.filter(m=>m.goal).map(m=>F('g-'+m.id,E(m.n)+(m.wk?' pro Woche':'')+(m.u?' ('+E(m.u)+')':''),de(m.goal))).join('')}<label for="g-wa" style="display:flex;align-items:center;gap:10px"><input type="checkbox" id="g-wa" ${S.wauto?'checked':''}>Trinkziel aus Gewicht und Training berechnen</label>${F('g-bmr','Grundumsatz (kcal)',S.bmr)}${F('g-sk','Körperfett Start (%)',de(S.startKfa))}${F('g-gk','Körperfett Ziel (%)',de(S.goalKfa))}${F('g-vy','Jahr im Vision Board',S.vy)}</div>
- <h2>Apple Health und Yazio</h2><p class="dim">${RA.nativ?'Essen, Wasser, Schritte, Schlaf, Laufen und Gewicht kommen direkt aus Apple Health.':'Holt Essen, Wasser, Schritte und Gewicht per Kurzbefehl vom iPhone.'}</p><div class="row">${RA.nativ?'<button type="button" data-do="optionen">iPhone-Einstellungen</button>':'<button type="button" data-do="hinfo">Anleitung öffnen</button>'}<button type="button" data-do="hleer">Health-Werte löschen</button></div>
+ <h2>Apple Health und Yazio</h2><p class="dim">${HN()?'Essen, Wasser, Schritte, Schlaf, Laufen und Gewicht kommen direkt aus Apple Health.':'Holt Essen, Wasser, Schritte und Gewicht per Kurzbefehl vom iPhone.'}</p><div class="row">${RA.nativ?'<button type="button" data-do="optionen">iPhone-Einstellungen</button>':''}${HN()?'':'<button type="button" data-do="hinfo">Anleitung öffnen</button>'}<button type="button" data-do="hleer">Health-Werte löschen</button></div>
  <h2>Konto und Sicherung</h2><p class="dim">${sy}</p><textarea id="s-bak" rows="2" aria-label="Sicherungstext">${E(JSON.stringify(S))}</textarea><div class="row"><button type="button" data-do="copy">Sicherung kopieren</button><button type="button" data-do="load">Eingefügten Text laden</button></div>`,()=>{
   const q={};for(const k of['kcal','p','f','c','bmr','sk','gk','vy']){q[k]=num($('g-'+k).value);if(!(q[k]>0))return 'Zielwerte müssen größer als 0 sein.'}if(q.sk<=q.gk)return 'Das Körperfett-Ziel muss unter dem Startwert liegen.';if(q.vy<2020||q.vy>2100)return 'Bitte das Jahr prüfen.';
   for(const m of ms)if(m.goal){const v=num($('g-'+m.id).value);if(!(v>0))return 'Zielwerte müssen größer als 0 sein.';m.goal=v}
@@ -365,10 +365,16 @@ const hdatum=t=>{let m=t.match(/(\d{4})-(\d\d)-(\d\d)/);if(m)return m[0];const f
  if(/heute|today/i.test(t))return today();if(/vorgestern/i.test(t))return plus(today(),-2);if(/gestern|yesterday/i.test(t))return plus(today(),-1);return''};
 const hwert=(z,k)=>{const w=z.map(x=>hzahl(x,k)).filter(x=>x>0);if(!w.length)return 0;let v=['kg','kfa'].includes(k)?w.at(-1):w.reduce((a,b)=>a+b,0);if(k=='water'&&v>20)v/=1000;if(k=='kfa'&&v<=1)v*=100;if(k=='sleep'&&v>24)v/=v>1440?3600:60;const h=HK[k];if(v>h[3]||(k=='kg'&&v<25))return 0;const f=10**h[2];return Math.round(v*f)/f};
 // Liefert je Tag die Werte. Mit „KalorienTage=“ (Liste der Startdaten) werden mehrere Tage zugeordnet, sonst gilt heute.
-function hlesen(roh){const L={},D={},tage={},fehl=[],schief=[];let ziel=null;const nam=x=>{x=x.toLowerCase();return HA[x]||(HK[x]?x:'')};
- for(const z of roh.split(/[\n\r;|]+/)){const m=z.match(/^\s*([a-zäöüß]+)\s*[=:]\s*(.*)$/i);let n='',o=L;if(m){n=nam(m[1]);if(!n){n=nam(m[1].replace(/(tage?|datum|daten)$/i,''));if(n)o=D}}if(n){ziel=o[n]=[];if(m[2].trim())ziel.push(m[2])}else if(ziel&&z.trim())ziel.push(z)}
+// Schlafphasen kommen als drei gleich lange Listen: SchlafVon=, SchlafBis=, SchlafArt=. Wachzeiten zählen nicht, Überlappungen einmal,
+// die Nacht gehört zum Tag des Aufwachens (18 Uhr bis 18 Uhr).
+const hzeit=t=>{if(/\d{4}-\d\d-\d\dT\d\d:\d\d/.test(t))return Date.parse(t.trim())||0;const d=hdatum(t),m=t.match(/(\d{1,2}):(\d\d)(?::\d\d)?\s*(am|pm)?\s*(?:uhr)?\s*$/i);if(!d||!m)return 0;let h=+m[1];if(m[3])h=h%12+(/pm/i.test(m[3])?12:0);const[y,mo,t2]=d.split('-').map(Number);return new Date(y,mo-1,t2,h,+m[2]).getTime()};
+const hschlaf=({v=[],b=[],a=[]})=>{if(v.length!=b.length||(a.length&&a.length!=v.length))return null;const R=[];for(let i=0;i<v.length;i++){if(/wach|awake|bett|in bed/i.test(a[i]||''))continue;const x=hzeit(v[i]),y=hzeit(b[i]);if(!x||!y)return null;if(y>x&&y-x<864e5)R.push([x,y])}R.sort((p,q)=>p[0]-q[0]);const o={};
+ for(let i=0;i<7;i++){const d=plus(today(),-i),[y,mo,t]=d.split('-').map(Number),von=new Date(y,mo-1,t,-6).getTime(),bis=new Date(y,mo-1,t,18).getTime();let s=0,c=von;for(const[p,q]of R){const e=Math.min(q,bis),g=Math.max(p,c);if(e>g){s+=e-g;c=e}}if(s>6e5)o[d]=Math.round(s/36e3)/100}return o};
+function hlesen(roh){const L={},D={},X={},tage={},fehl=[],schief=[];let ziel=null;const nam=x=>{x=x.toLowerCase();return HA[x]||(HK[x]?x:'')};
+ for(const z of roh.split(/[\n\r;|]+/)){const m=z.match(/^\s*([a-zäöüß]+)\s*[=:]\s*(.*)$/i);let n='',o=L;const sk=m&&{schlafvon:'v',schlafbis:'b',schlafart:'a'}[m[1].toLowerCase()];if(sk){ziel=X[sk]=[];if(m[2].trim())ziel.push(m[2]);continue}if(m){n=nam(m[1]);if(!n){n=nam(m[1].replace(/(tage?|datum|daten)$/i,''));if(n)o=D}}if(n){ziel=o[n]=[];if(m[2].trim())ziel.push(m[2])}else if(ziel&&z.trim())ziel.push(z)}
  const set=(d,k,v)=>{if(v>0)(tage[d]??={})[k]=v;return v>0};
  for(const k in L){const dd=(D[k]||[]).map(hdatum);if(D[k]?.length||L[k].length>1&&k in D){if(dd.length!=L[k].length||dd.some(x=>!x)){schief.push(k);continue}const J={};dd.forEach((d,i)=>(J[d]??=[]).push(L[k][i]));let t=0;for(const d in J)if(d<=today()&&d>=plus(today(),-6))t+=set(d,k,hwert(J[d],k));if(!t)fehl.push(k)}else if(!set(today(),k,hwert(L[k],k)))fehl.push(k)}
+ if(X.v){const o=hschlaf(X);if(!o)schief.push('sleep');else{let t=0;for(const d in o)t+=set(d,'sleep',o[d]);if(!t)fehl.push('sleep')}}
  return{tage,fehl,schief}}
 let post='';
 const holPost=()=>{if(location.hash=='#health-leeren'){post='__leeren';return}const m=location.hash.match(/^#health=?(.*)$/s);if(!m)return;let t=m[1];try{t=decodeURIComponent(t.replace(/\+/g,' '))}catch{}post=t||' '};
@@ -384,9 +390,18 @@ const HP=()=>{const N=['Kalorien','Protein','Fett','Kohlenhydrate','Wasser','Ver
 Erstelle danach einen Text mit genau diesen Zeilen. Setze hinter jede Zeile mit „Tage=“ das Startdatum der Health-Messungen aus der passenden Suche und hinter die Zeile darunter den Wert der Health-Messungen aus derselben Suche:
 ${N.map(n=>`${n}Tage=\n${n}=`).join('\n')}
 
-Verbrannt ist die Aktivitätsenergie, Kalorien ist die Nahrungsenergie. Codiere den Text mit „URL codieren“. Öffne dann diese URL und hänge den codierten Text direkt hinten an:
+Verbrannt ist die Aktivitätsenergie, Kalorien ist die Nahrungsenergie.
+
+Suche zusätzlich alle Health-Messungen „Schlaf“ mit Startdatum in den letzten 2 Tagen, nicht gruppiert und ohne Limit. Hänge an den Text drei Zeilen an, mit Startdatum, Enddatum und Wert aller Schlaf-Messungen:
+SchlafVon=
+SchlafBis=
+SchlafArt=
+
+Codiere den Text mit „URL codieren“. Öffne dann diese URL und hänge den codierten Text direkt hinten an:
 ${HL()}`};
-const HL=()=>location.origin+location.pathname+'#health=';
+const HL=()=>RA.nativ?'hausifit://health/#health=':location.origin+location.pathname+'#health=';
+// Ohne Health-Recht (Installation mit Sideloadly) kommen die Werte auch in der App über den Kurzbefehl.
+const HN=()=>RA.nativ&&!window.OHNE_HEALTH;
 // Abgleich mit dem Konto der Hausi-Fit-App
 async function pull(){if(!user)return;try{const r=await FB.load(user.uid,'zentrale'),x=r&&JSON.parse(r.json);if(S.uid&&S.uid!=user.uid)S=mig({});
   if(ok(x)&&(!S.base||r.ts>(S.ts||0))){S=mig(x);S.base=S.ts=r.ts;S.uid=user.uid;keep()}else if(S.ts&&(!r||S.ts>r.ts)){ready=true;push()}ready=true;stimmt=true;sync='ok'}catch(e){sync='fehler'}
@@ -420,7 +435,7 @@ const vonApp=()=>{if(!APP)return 0;let n=0;const z=APP.zielOut;if(z&&z.ts>(S.zin
  if(!S.name&&APP.name){S.name=APP.name;n++}if(n){S.ts=Date.now();keep();push()}return n};
 // Kurzstand für Widget, Erinnerungen und Sperrbildschirm der iPhone-App
 let stAlt='';const stand=()=>{if(!RA.nativ||view!='fitness'||cur!=today())return;const p=plan(),i=p?nextTab(p):0,w=S.mods.find(m=>m.id=='water'),g=Gz('train'),x={t:'stand',tag:today(),score:Math.round(score()),kcal:val('kcal'),zkcal:S.goals.kcal,p:val('p'),zp:S.goals.p,water:val('water'),zwater:w?zielVon(w):2,steps:val('steps'),zsteps:S.mods.find(m=>m.id=='steps')?.goal||10000,training:p?p[i].n:'',trainDone:status(g,today())=='y',trainPlan:planned(g,today()),tage:g.on?g.days:[],supp:S.supp.map(s=>s.n),look:S.look,name:S.name},j=JSON.stringify(x);if(j!=stAlt){stAlt=j;RA.post(x)}};
-window.zeige=(b,u)=>{readApp();if(frei())vonApp();if($('dlg').open)$('dlg').close();if(b=='planen')view=u||planen;else if(b=='heute'){view='fitness';cur=today()}if(!RA.nativ)try{history.replaceState(null,'','#'+view)}catch{}draw();if(b!='eintragen'&&b!='anpassen'){auf();scrollTo(0,0)}if(b=='eintragen')A.quick();if(b=='anpassen')settings()};
+window.zeige=(b,u)=>{readApp();if(frei())vonApp();if($('dlg').open)$('dlg').close();if(b=='planen')view=u||planen;else if(b=='heute'){view='fitness';cur=today()}if(!RA.nativ)try{history.replaceState(null,'','#'+view)}catch{}draw();if(b!='eintragen'&&b!='anpassen'){auf();scrollTo(0,0)}if(b=='eintragen')A.quick();if(b=='anpassen'){settings();if(u=='health')A.hinfo()}};
 const ausAdr=()=>{const m=location.hash.match(/^#(heute|planen|eintragen|anpassen)(?:-(\w+))?$/);if(m)window.zeige(m[1],m[2]);return!!m};
 window.onUser=u=>{bekannt=true;stimmt=false;if(!u)ready=false;user=u;if(u)pull();else{vonApp();draw();einspielen();healthRein()}};
 holPost();if(post){view='fitness';setTimeout(einspielen,9000)}

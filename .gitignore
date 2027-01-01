@@ -1,3 +1,7 @@
 ios/bau/
 ios/**/xcuserdata/
 .DS_Store
+ios/bau2/
+ios/ipa/
+ios/Payload/
+fertig/

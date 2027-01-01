@@ -6,6 +6,9 @@ final class Health {
     static var moeglich: Bool { HKHealthStore.isHealthDataAvailable() }
     private let s = HKHealthStore()
     private var laeuft = false
+    /// Mit Sideloadly fehlt der App meist das Recht für Apple Health. Dann übernimmt der Kurzbefehl.
+    private(set) var fehlt = false
+    func pruefen() async { do { _ = try await s.statusForAuthorizationRequest(toShare: [], read: typen); fehlt = false } catch { fehlt = true } }
 
     private let summen: [(String, HKQuantityTypeIdentifier, HKUnit)] = [
         ("kcal", .dietaryEnergyConsumed, .kilocalorie()), ("p", .dietaryProtein, .gram()), ("f", .dietaryFatTotal, .gram()), ("c", .dietaryCarbohydrates, .gram()),

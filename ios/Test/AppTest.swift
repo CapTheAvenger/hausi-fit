@@ -61,4 +61,24 @@ final class AppTest: XCTestCase {
             sleep(2); bild("t4-wasser"); notiz("Wasser-Schalter: \(w.value ?? "?")")
         }
     }
+    /// Neuer Stand von außen: erster Start lädt, zweiter Start zeigt ihn.
+    func test6Nachschub() {
+        app.launchEnvironment["STANDQUELLE"] = "file:///tmp/neu/"
+        app.launchArguments = ["-healthGefragt", "YES"]; app.launch(); sleep(14); app.terminate()
+        app.launchArguments = ["-healthGefragt", "YES", "-ansicht", "ich-pakete"]; app.launch(); sleep(12)
+        let t = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'NEUERSTAND'")).firstMatch
+        notiz("Nachschub übernommen: \(t.waitForExistence(timeout: 10))"); bild("t6-nachschub")
+    }
+    /// Wie mit Sideloadly: ohne Rechte für Health und gemeinsamen Speicher, Werte kommen vom Kurzbefehl.
+    func test7Ohne() {
+        app.launchArguments = []; app.launch(); sleep(14)
+        let f = DateFormatter(); f.locale = Locale(identifier: "de_DE"); f.dateFormat = "dd.MM.yyyy"
+        let h = f.string(from: .now), text = "SchritteTage=\(h), 00:00\nSchritte=4.321\nSchlafVon=\(h), 01:00\n\(h), 02:00\nSchlafBis=\(h), 02:00\n\(h), 07:36\nSchlafArt=Kern\nTief"
+        app.open(URL(string: "hausifit://health/#health=" + text.addingPercentEncoding(withAllowedCharacters: .alphanumerics)!)!)
+        sleep(6); bild("t7-kurzbefehl")
+        let t = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '2 von 2 Werten'")).firstMatch
+        notiz("Kurzbefehl in der App: \(t.exists)")
+        app.terminate(); app.launchArguments = ["-ansicht", "optionen"]; app.launch(); sleep(14); bild("t7-optionen")
+        notiz("Hinweis ohne Health: \(app.buttons["Anleitung für den Kurzbefehl"].exists)")
+    }
 }

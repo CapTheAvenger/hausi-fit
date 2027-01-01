@@ -7,8 +7,8 @@ import SwiftUI
     var body: some Scene {
         WindowGroup {
             Huelle().environmentObject(kern).preferredColorScheme(.dark)
-                .onChange(of: phase) { _, p in if p == .active { kern.wachWerden() } }
-                .onOpenURL { u in if u.host == "heute" { kern.geh("heute") } }
+                .onChange(of: phase) { _, p in if p == .active { kern.wachWerden() } else if p == .background { kern.schlafen() } }
+                .onOpenURL { u in kern.oeffnen(u) }
         }
     }
 }

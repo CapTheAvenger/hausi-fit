@@ -17,10 +17,11 @@ struct Optionen: View {
         NavigationStack {
             Form {
                 Section {
-                    Button("Jetzt abgleichen") { Task { await kern.healthStarten() } }
+                    if kern.ohneHealth { Button("Anleitung für den Kurzbefehl") { zu(); kern.geh("anpassen", "health") } }
+                    else { Button("Jetzt abgleichen") { Task { await kern.healthStarten() } } }
                     if !kern.healthText.isEmpty { Text(kern.healthText).font(.callout).foregroundStyle(.secondary) }
                 } header: { Text("Apple Health") } footer: {
-                    Text("Essen und Wasser schreibt Yazio in Apple Health, den Rest liefern iPhone und Apple Watch. Rechte änderst du in der Health-App: Profilbild, „Apps“, „Hausi Fit“. Den Kurzbefehl brauchst du hier nicht mehr.")
+                    Text(kern.ohneHealth ? "Diese Installation hat von Apple kein Recht für Apple Health bekommen. Das ist bei Sideloadly meist so. Deine Werte bringt der Kurzbefehl direkt in die App." : "Essen und Wasser schreibt Yazio in Apple Health, den Rest liefern iPhone und Apple Watch. Rechte änderst du in der Health-App: Profilbild, „Apps“, „Hausi Fit“. Den Kurzbefehl brauchst du hier nicht mehr.")
                 }
                 Section {
                     schalter("Training", $training); if training { uhr("Uhrzeit", $zTraining) }
@@ -33,9 +34,10 @@ struct Optionen: View {
                 Section("Widget und Siri") {
                     Text("Widget: Home-Bildschirm gedrückt halten, „Bearbeiten“, „Widget hinzufügen“, „Hausi Fit“.").font(.callout)
                     Text("Siri: „Wasser eintragen in Hausi Fit“.").font(.callout)
+                    if Profil.gruppe == nil { Text("Diese Installation hat keinen gemeinsamen Speicher mit dem Widget. Es kann deshalb nur leere Werte zeigen.").font(.callout).foregroundStyle(.secondary) }
                 }
-                if let d = Ablauf.datum {
-                    Section("Test-App") { Text("Läuft bis \(d.formatted(.dateTime.weekday(.wide).day().month().hour().minute().locale(Locale(identifier: "de_DE")))). Danach in Xcode wieder auf Play, deine Daten bleiben.").font(.callout) }
+                if let d = Profil.ablauf {
+                    Section("Test-App") { Text("Läuft bis \(d.formatted(.dateTime.weekday(.wide).day().month().hour().minute().locale(Locale(identifier: "de_DE")))). Vorher am Laptop mit Sideloadly (oder in Xcode) erneuern und die App nicht löschen, dann bleiben deine Daten.").font(.callout) }
                 }
             }
             .scrollContentBackground(.hidden)

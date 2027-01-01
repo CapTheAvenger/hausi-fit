@@ -2,8 +2,7 @@ import SwiftUI
 import AppIntents
 import WidgetKit
 
-let gruppe = "group.io.github.captheavenger.hausifit"
-let ablage = UserDefaults(suiteName: gruppe) ?? .standard
+let ablage = Profil.gruppe.flatMap { UserDefaults(suiteName: $0) } ?? .standard
 
 /// Kurzstand des Tages. Die Zentrale schickt ihn, Widget und Erinnerungen lesen ihn.
 struct Stand: Codable, Equatable {

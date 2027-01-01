@@ -1,3 +1,4 @@
+import os
 import re,json
 s=open('/home/claude/hausi-fit/index.html',encoding='utf8').read()
 l=[x for x in s.split('\n') if re.match(r'\s*const DATA\s*=',x)][0]; d=json.loads(l[l.index('=')+1:].strip().rstrip(';'))
@@ -33,3 +34,12 @@ o=o.replace('__V__',hashlib.sha1((m.group(1)+O).encode()).hexdigest()[:8]).repla
 h=open(W+'index.html',encoding='utf8').read();h=re.sub(r'(oeko/[a-z]+\.(?:css|js)\?v=)(?:__O__|[0-9a-f]{8})',lambda k:k.group(1)+O,h);open(W+'index.html','w',encoding='utf8').write(h)
 open('/home/claude/hausi-fit/zentrale/index.html','w',encoding='utf8').write(o); print(len(o.encode()),len(m.group(1).encode()),[(k,[q[0] for q in v]) for k,v in spl.items()])
 # Symbol: ios/HausiFit/Assets.xcassets/AppIcon.appiconset/icon.png, verkleinert als zentrale/icon.png
+
+# Verzeichnis für die iPhone-App: neue Stände lädt sie sich von der Live-Seite, geprüft über die Prüfsumme.
+# "bruecke" erhöhen, wenn die Seiten etwas brauchen, das nur eine neue App-Fassung kann.
+import json,time
+F=['index.html']+sorted(f[len(W):] for d in('oeko','zentrale') for f in glob.glob(W+d+'/**/*',recursive=True) if os.path.isfile(f))
+D={x:hashlib.sha256(open(W+x,'rb').read()).hexdigest() for x in F}
+try:alt=json.load(open(W+'stand.json'))
+except Exception:alt={}
+if alt.get('dateien')!=D:json.dump({'nr':int(time.time()),'bruecke':1,'dateien':D},open(W+'stand.json','w'),indent=1)

@@ -1,0 +1,26 @@
+{
+ "nr": 1798799779,
+ "bruecke": 1,
+ "dateien": {
+  "index.html": "ec232e1b63a9f1953f78921c5996bb52748bb3854dd225f523063a33c79f9eda",
+  "oeko/fb.js": "c22af2a7406c70115bfbd2dd76e54040b8b58c403caec867b83192b760a8b3c4",
+  "oeko/haut.css": "560e0cdcf025280f46ff1f27947dc4db60126bd4347c1a88596125022d344baa",
+  "oeko/koerper.js": "f1de24630f921db69389ea76c25a3d04706a6085c1b2fd2f7386c3b349ece931",
+  "oeko/pakete.js": "3e05872eda1484871220f9a9a1f2ea41bb414d6522c26a7a965787651f33f1c1",
+  "oeko/rahmen.css": "40ab4da074536923c8a517339c5d1e12a95c36e7474349c38638d8633d40eac0",
+  "oeko/rahmen.js": "e3edba31a20150f3de34f96d7d2e7d9af340be7055acc3438d4be80652721677",
+  "oeko/schrift.css": "871622f7459be43358e31de2e6b4fd178bf93327272945310107ae443cf72f76",
+  "oeko/schrift/OFL-Oxanium.txt": "fe17c0f2581d71b4e1ea7e636e7f4877c29223e11bb1dd1a871e8c3f2a86336b",
+  "oeko/schrift/OFL-Saira.txt": "f2665d4718b452b3818a877191355ac884a6b9b419d35408fe7ee487e9e8f30f",
+  "oeko/schrift/ox300.woff2": "f7dfca1999ab7e50c7e58e39a5138d26b4b1ba0a54d332735b4dd863f411a778",
+  "oeko/schrift/ox400.woff2": "2432ccf2e329ffb81a489ead79c3a1c9d234e51c0cc36e4112ade50084e43c26",
+  "oeko/schrift/ox600.woff2": "cb7954d8e75accd6463e1f2d6e95e8c9368e9800645ccb00fbc405214dc04870",
+  "oeko/schrift/ox700.woff2": "7e4a2dd9c11bae9db248a7456a3d85dcfe1c6a2dba9a5dce3f6407c58224e2fa",
+  "oeko/schrift/sa400.woff2": "363e8e8f648d20c9cfac8b3f156f12bab51395218f653aadb1df50f08b6860c7",
+  "oeko/schrift/sa500.woff2": "b0ecc22044dde3a0e8b0979487f4d8dbd7367cdd1dc172277401b1a9ad7b8532",
+  "oeko/schrift/sa600.woff2": "46d5e23665df2d749b780bb62b6082feb6c9595f822c61fcc6d473478972b9e8",
+  "zentrale/app.js": "ba06f53ac3ded11d872c699793dcca0925748838202fcea8941771d807e4a4b5",
+  "zentrale/icon.png": "05e939f71d40d98a21c6c8e72031d2f84a221cfffb908fcbcef2c23b656d7760",
+  "zentrale/index.html": "7e46d2b4a1b78946817d3f586fd9847f00902bd4b2c7c4c2f51bfa5b81b5e319"
+ }
+}

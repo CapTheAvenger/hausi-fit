@@ -1,8 +1,11 @@
-# Baut die iPhone-App auf einem Mac und legt Bildschirmfotos aus dem Simulator in den Branch app-bilder.
+# Baut die iPhone-App auf einem Mac, tippt sich im Simulator durch (Bilder im Zweig app-bilder) und baut die
+# NICHT unterschriebene Datei Hausi-Fit-iPhone.ipa. Sideloadly unterschreibt sie am Laptop mit der eigenen Apple-ID.
+# Von main wird sie im Release "app" veröffentlicht. Reine Seitenänderungen holt sich die App selbst.
 name: iPhone-App
 on:
   push:
-    branches: [app]
+    branches: [app, main]
+    paths: ['ios/**', '.github/workflows/iphone.yml']
   workflow_dispatch:
 permissions: { contents: write }
 jobs:
@@ -27,9 +30,30 @@ jobs:
           xcrun simctl status_bar $G override --time 09:41 --batteryState charged --batteryLevel 100
           rm -rf /tmp/aus; mkdir -p /tmp/aus; cp aus/* /tmp/aus/
           export DEMO="$(python3 ios/Konfig/demo.py)"
-          cd ios; TEST_RUNNER_DEMO="$DEMO" xcodebuild -project HausiFit.xcodeproj -scheme HausiFit -destination "id=$G" -derivedDataPath bau CODE_SIGN_IDENTITY=- SWIFT_ACTIVE_COMPILATION_CONDITIONS="DEBUG PROBE" INFOPLIST_KEY_NSHealthUpdateUsageDescription="Nur zur Pruefung" test > /tmp/aus/test.log 2>&1 || true
+          python3 ios/Konfig/neuerstand.py
+          cd ios; TEST_RUNNER_DEMO="$DEMO" xcodebuild -project HausiFit.xcodeproj -scheme HausiFit -destination "id=$G" -derivedDataPath bau CODE_SIGN_IDENTITY=- SWIFT_ACTIVE_COMPILATION_CONDITIONS="DEBUG PROBE" INFOPLIST_KEY_NSHealthUpdateUsageDescription="Nur zur Pruefung" -skip-testing:HausiTest/AppTest/test7Ohne test > /tmp/aus/test.log 2>&1 || true
+          TEST_RUNNER_DEMO="$DEMO" xcodebuild -project HausiFit.xcodeproj -scheme HausiFit -destination "id=$G" -derivedDataPath bau2 CODE_SIGN_IDENTITY=- CODE_SIGN_ENTITLEMENTS= -only-testing:HausiTest/AppTest/test7Ohne test >> /tmp/aus/test.log 2>&1 || true
           grep -E 'error:|Test Case|Executed' /tmp/aus/test.log | cut -c1-300 | sort -u > /tmp/aus/testlauf.txt; tail -c 60000 /tmp/aus/test.log > /tmp/aus/testende.log; rm /tmp/aus/test.log
           cp /tmp/aus/* ../aus/
+      - name: IPA bauen
+        if: env.schlecht != '1'
+        run: |
+          cd ios; set -o pipefail
+          xcodebuild -project HausiFit.xcodeproj -scheme HausiFit -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath ipa CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" CURRENT_PROJECT_VERSION=${{ github.run_number }} MARKETING_VERSION=1.0.${{ github.run_number }} build > ../aus/ipa.log 2>&1 || { grep -E 'error' ../aus/ipa.log | head -30; exit 1; }
+          A=ipa/Build/Products/Release-iphoneos/HausiFit.app
+          # Nur die Wünsche an Rechten eintragen, die echte Unterschrift macht Sideloadly
+          codesign -f -s - --entitlements Konfig/Widget.entitlements "$A/PlugIns/HausiWidget.appex"
+          codesign -f -s - --entitlements Konfig/App.entitlements "$A"
+          mkdir -p Payload ../fertig; cp -R "$A" Payload/; zip -qry ../fertig/Hausi-Fit-iPhone.ipa Payload
+          unzip -l ../fertig/Hausi-Fit-iPhone.ipa > ../aus/ipa.txt; ls -la ../fertig >> ../aus/ipa.txt
+          for x in PlugIns/HausiWidget.appex/HausiWidget www/index.html www/stand.json www/zentrale/app.js; do grep -q "HausiFit.app/$x" ../aus/ipa.txt || { echo "::error::$x fehlt"; exit 1; }; done
+          codesign -d --entitlements - "$A" >> ../aus/ipa.txt 2>&1; rm ../aus/ipa.log
+      - name: Veröffentlichen
+        if: github.ref == 'refs/heads/main' && env.schlecht != '1'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view app >/dev/null 2>&1 || gh release create app --latest=false --title "Hausi Fit für das iPhone" --notes "Nicht unterschrieben. Mit Sideloadly und der eigenen Apple-ID installieren, Anleitung in ios/LIESMICH.md."
+          gh release upload app fertig/Hausi-Fit-iPhone.ipa --clobber
       - name: Ablegen
         if: always()
         run: |
