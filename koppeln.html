@@ -1,29 +1,40 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
-<title>Hausi Fit: Anmelden für die App</title><link rel="stylesheet" href="oeko/schrift.css"><link rel="icon" href="zentrale/icon.png">
-<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(60vmax 40vmax at 50% 12%,#ff9a2b22,transparent 70%),#04070b;color:#f2f7fb;font:17px/1.5 Saira,system-ui,sans-serif;text-align:center}
-main{max-width:380px;display:grid;gap:18px;justify-items:center}img{width:96px;border-radius:22px}h1{font:300 32px/1.1 Oxanium,sans-serif;margin:0}p{margin:0;color:#c9d6e0}
-button,a.k{width:100%;min-height:54px;display:grid;place-items:center;border:1px solid #ff9a2b;border-radius:3px;background:linear-gradient(180deg,#ffd891,#ff9a2b 60%);color:#0a0703;font:600 18px Oxanium,sans-serif;text-decoration:none;cursor:pointer}button:disabled{opacity:.5}
-#f{color:#ff7c8b;min-height:1.5em}[hidden]{display:none!important}:focus-visible{outline:2px solid #ffd891;outline-offset:3px}.s{font-size:15px;color:#9db0bf}</style></head>
-<body><main><img src="zentrale/icon.png" alt=""><h1 id="h">In der App anmelden</h1><p id="p">Melde dich mit dem Google-Konto an, das du auch im Browser für Hausi Fit nutzt.</p>
-<button id="g" type="button" disabled>Mit Google anmelden</button><a class="k" id="z" hidden>Zurück zur App</a><p id="f" role="alert"></p>
-<p class="s" id="s">Nur weitermachen, wenn du gerade in der Hausi-Fit-App auf den Google-Knopf getippt hast.</p></main>
+<title>CamiFit4U: In der App anmelden</title><link rel="stylesheet" href="oeko/schrift.css"><link rel="icon" href="zentrale/icon.png">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:#EFE8DD;color:#2B2522;font:17px/1.5 Poppins,system-ui,sans-serif;text-align:center}
+main{max-width:380px;display:grid;gap:16px;justify-items:center}h1{font:400 32px/1.12 'Abril Fatface',Georgia,serif;margin:0}p{margin:0;color:#5E5249;overflow-wrap:anywhere}.wm{font:400 22px 'Abril Fatface',Georgia,serif;color:#9A5630}
+button,a.k{width:100%;min-height:54px;display:grid;place-items:center;border:1px solid transparent;border-radius:14px;background:#D4936A;color:#2B2522;font:600 17px Poppins,sans-serif;text-decoration:none;cursor:pointer;padding:8px 14px}button.s2,a.s2{background:none;border-color:#2b252240;font-weight:500}button:disabled{opacity:.5}
+#f{color:#A3392A;min-height:1.5em}[hidden]{display:none!important}:focus-visible{outline:3px solid #9A5630;outline-offset:3px}.s{font-size:15px}</style></head>
+<body><main><div class="wm">CamiFit4U</div><h1 id="h">In der App anmelden</h1><p id="p">Einen Moment …</p>
+<button id="d" type="button" hidden>Mit diesem Konto in die App</button><a class="k" id="sf" hidden>In Safari weitermachen</a><button id="g" type="button" hidden>Mit Google anmelden</button><a class="k" id="z" hidden>Zurück zur App</a><p id="f" role="alert"></p>
+<p class="s" id="s">Nur weitermachen, wenn du gerade in der App auf den Google-Knopf getippt hast.</p></main>
 <script src="oeko/koppel.js"></script>
 <script type="module">
-import{fluechtig,GoogleAuthProvider,signInWithPopup}from'./oeko/fb.js';
+import{start,fluechtig,GoogleAuthProvider,signInWithPopup}from'./oeko/fb.js';
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.hash.slice(1)),k=q.get('k')||'',s=q.get('s')||'';
-if(!/^[\w-]{43}$/.test(k)||!/^[\w-]{16}$/.test(s)){$('p').textContent='Diese Seite öffnest du über den Google-Knopf in der Hausi-Fit-App.';$('g').hidden=$('s').hidden=true}
-else{const auth=fluechtig({
+if(!/^[\w-]{43}$/.test(k)||!/^[\w-]{16}$/.test(s)){$('p').textContent='Diese Seite öffnest du über den Google-Knopf in der App.';$('s').hidden=true}
+else{const CFG={
   apiKey: "AIzaSyDYhquqdbn5fV3kmyZUy9K0xZYmXmbZ8No",
   authDomain: "hausi-fit.firebaseapp.com",
   projectId: "hausi-fit",
   storageBucket: "hausi-fit.firebasestorage.app",
   messagingSenderId: "1035964548183",
   appId: "1:1035964548183:web:0f006faf79a759484e0f12"
-}),prov=new GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
-// Erst freigeben, wenn Firebase bereit ist: Safari erlaubt das Fenster nur direkt nach dem Tippen
-$('g').textContent='Einen Moment …';await Promise.race([auth.authStateReady(),new Promise(r=>setTimeout(r,12000))]);$('g').textContent='Mit Google anmelden';$('g').disabled=false;
+},auth=fluechtig(CFG),hier=start(CFG).auth,prov=new GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
+const zurueck=x=>{const u='hausifit://health/#health='+KOPPEL.packen(k,s,x);history.replaceState(null,'',location.pathname);$('h').textContent='Fast geschafft';$('p').textContent='Tippe auf den Knopf. Fragt der Browser nach, erlaube das Öffnen der App.';for(const i of['g','s','d','sf'])$(i).hidden=true;$('f').textContent='';$('z').href=u;$('z').hidden=false;$('z').focus();location.href=u};
+// 1. Wer hier schon angemeldet ist, braucht kein Google-Fenster: Die Anmeldung geht verschlüsselt an die App, die gefragt hat.
+// 2. Chrome auf dem iPhone verliert im Google-Fenster oft den Zustand, deshalb dort zuerst der Weg über Safari.
+// Der Google-Knopf erscheint erst, wenn Firebase bereit ist: Safari erlaubt das Fenster nur direkt nach dem Tippen.
+const warte=a=>Promise.race([a.authStateReady(),new Promise(r=>setTimeout(r,12000))]);await Promise.all([warte(auth),warte(hier)]);
+if(q.get('v')!='2'){$('p').textContent='Deine App ist noch auf dem alten Stand. Schließ sie ganz, öffne sie neu, lass sie eine Minute offen und starte sie noch einmal. Tippe dann wieder auf den Google-Knopf.';$('s').hidden=true}
+else{
+const ich=hier.currentUser,chrome=/CriOS/.test(navigator.userAgent);$('g').hidden=false;
+if(ich){$('p').textContent='Du bist in diesem Browser schon angemeldet als '+(ich.email||'dein Konto')+'.';$('d').hidden=false;$('g').className='s2';$('g').textContent='Anderes Google-Konto nehmen'}
+else $('p').textContent=chrome?'Chrome bricht die Google-Anmeldung auf dem iPhone oft ab. In Safari klappt sie.':'Melde dich mit deinem Google-Konto an.';
+if(chrome&&!ich){$('sf').href='x-safari-'+location.href;$('sf').hidden=false;$('g').className='s2';$('g').textContent='Trotzdem hier versuchen'}
+$('d').onclick=async()=>{$('d').disabled=true;$('f').textContent='';try{await ich.getIdToken(true);zurueck({u:ich.toJSON()})}catch(e){$('d').disabled=false;$('d').hidden=true;$('g').className='';$('g').textContent='Mit Google anmelden';$('f').textContent='Die Anmeldung hier ist abgelaufen. Melde dich noch einmal mit Google an.'}};
 $('g').onclick=async()=>{$('f').textContent='';$('p').textContent='Das Google-Fenster ist offen. Siehst du es nicht, schau in den offenen Tabs nach.';try{const r=await signInWithPopup(auth,prov),c=GoogleAuthProvider.credentialFromResult(r);if(!c?.idToken)throw{code:'kein-token'};
- const u='hausifit://health/#health='+KOPPEL.packen(k,s,{i:c.idToken});history.replaceState(null,'',location.pathname);$('h').textContent='Fast geschafft';$('p').textContent='Tippe auf den Knopf. Fragt der Browser nach, erlaube das Öffnen von Hausi Fit.';$('g').hidden=$('s').hidden=true;$('z').href=u;$('z').hidden=false;$('z').focus();location.href=u}
+ zurueck({i:c.idToken})}
  catch(e){const c=''+(e&&e.code);$('f').textContent=c.includes('popup-closed')||c.includes('cancelled')?'Das Google-Fenster wurde geschlossen. Versuch es noch einmal.':c.includes('blocked')?'Dein Browser hat das Google-Fenster blockiert. Erlaube Pop-ups für diese Seite und tippe noch einmal.':c.includes('network')?'Keine Verbindung. Prüf dein Internet und versuch es noch einmal.':'Das hat nicht geklappt ('+c+'). Versuch es noch einmal.'}}}
+}
 </script></body></html>

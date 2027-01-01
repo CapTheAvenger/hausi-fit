@@ -6,7 +6,7 @@ const zu=b=>btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_'
 const M='koppel',A='koppelAntwort',lies=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};
 window.KOPPEL={
  // App: Frage stellen, liefert die Adresse für den Browser
- frage(){const k=nacl.box.keyPair(),s=zu(nacl.randomBytes(12));localStorage.setItem(M,JSON.stringify({sk:zu(k.secretKey),s,ts:Date.now()}));localStorage.removeItem(A);return'https://captheavenger.github.io/hausi-fit/koppeln.html#k='+zu(k.publicKey)+'&s='+s},
+ frage(){const k=nacl.box.keyPair(),s=zu(nacl.randomBytes(12));localStorage.setItem(M,JSON.stringify({sk:zu(k.secretKey),s,ts:Date.now()}));localStorage.removeItem(A);return'https://captheavenger.github.io/hausi-fit/koppeln.html#k='+zu(k.publicKey)+'&s='+s+'&v=2'},
  // Browser: Antwort verschlüsseln
  packen(k,s,x){const e=nacl.box.keyPair(),n=nacl.randomBytes(24);return['KOPPEL',s,zu(e.publicKey),zu(n),zu(nacl.box(new TextEncoder().encode(JSON.stringify(x)),n,auf(k),e.secretKey))].join('.')},
  // App: Antwort öffnen. Gilt einmal, zehn Minuten lang und nur zur eigenen Frage.

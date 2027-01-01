@@ -53,7 +53,7 @@ jobs:
           codesign -f -s - --entitlements Konfig/App.entitlements "$A"
           mkdir -p Payload ../fertig; cp -R "$A" Payload/; zip -qry ../fertig/Hausi-Fit-iPhone.ipa Payload
           unzip -l ../fertig/Hausi-Fit-iPhone.ipa > ../aus/ipa.txt; ls -la ../fertig >> ../aus/ipa.txt
-          for x in PlugIns/HausiWidget.appex/HausiWidget www/index.html www/stand.json www/zentrale/app.js; do grep -q "HausiFit.app/$x" ../aus/ipa.txt || { echo "::error::$x fehlt"; exit 1; }; done
+          for x in PlugIns/HausiWidget.appex/HausiWidget www/index.html www/stand.json www/zentrale/app.js www/camifit/index.html; do grep -q "HausiFit.app/$x" ../aus/ipa.txt || { echo "::error::$x fehlt"; exit 1; }; done
           codesign -d --entitlements - "$A" >> ../aus/ipa.txt 2>&1; rm ../aus/ipa.log
       - name: Veröffentlichen
         if: github.ref == 'refs/heads/main' && env.schlecht != '1'

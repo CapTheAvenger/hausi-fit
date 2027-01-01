@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Zentrale">
 <title>CamiFit4U</title>
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
-<link rel="stylesheet" href="../oeko/schrift.css"><link rel="stylesheet" href="../oeko/rahmen.css?v=31bd64d0"><script src="../oeko/rahmen.js?v=31bd64d0"></script><script src="../oeko/koppel.js?v=31bd64d0"></script><script src="../oeko/pakete.js?v=31bd64d0"></script>
+<link rel="stylesheet" href="../oeko/schrift.css"><link rel="stylesheet" href="../oeko/rahmen.css?v=732a8e56"><script src="../oeko/rahmen.js?v=732a8e56"></script><script src="../oeko/koppel.js?v=732a8e56"></script><script src="../oeko/pakete.js?v=732a8e56"></script>
 <style>
 :root{color-scheme:dark;--bg:#04070b;--pan:#0a1219;--line:#ffa54640;--ink:#f2f7fb;--dim:#9db0bf;--a:#ff9a2b;--hot:#ffd891;--cy:#6fe0ff;--low:#ffa5461f;--bad:#ff5a6e}
 :root[data-look=holo]{--bg:#03080d;--pan:#08141d;--line:#58d8ff40;--a:#4fd8ff;--hot:#c9f4ff;--cy:#ffb454;--low:#58d8ff1f}
@@ -81,11 +81,11 @@ nav{position:fixed;z-index:5;left:0;right:0;bottom:0;margin:0;gap:2px;background
 .wh{grid-template-columns:minmax(0,1fr)}.wh svg{max-width:300px;margin:auto}}
 @media(prefers-reduced-motion:reduce){.boot .t,.wf.neu{animation:none}}
 .nativ .wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}.nativ #toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}#nav .ic{display:block}.unter{margin:0 0 14px}
-</style><link rel="stylesheet" href="../oeko/cami.css?v=31bd64d0"></head><body>
+</style><link rel="stylesheet" href="../oeko/cami.css?v=732a8e56"></head><body>
 <div class="wrap"><header><div><h1 id="hi">Fitness-Zentrale</h1><p id="status" class="dim" aria-live="polite"></p></div><div class="row" style="flex:none;flex-wrap:nowrap" id="tools"></div></header>
 <nav id="nav" aria-label="Bereiche"></nav><div class="unter" id="unter" role="group" aria-label="Planen" hidden></div><main id="m"></main></div>
 <button id="toast" data-do="undo" hidden>Rückgängig machen</button><dialog id="dlg"></dialog>
-<script src="app.js?v=ed692670"></script>
+<script src="app.js?v=0e01e36d"></script>
 <script type="module">
 import{start,onAuthStateChanged,doc,getDoc,setDoc}from'../oeko/fb.js';
 const{auth,db}=start({apiKey: "AIzaSyDYhquqdbn5fV3kmyZUy9K0xZYmXmbZ8No",authDomain: "hausi-fit.firebaseapp.com",projectId: "hausi-fit",storageBucket: "hausi-fit.firebasestorage.app",messagingSenderId: "1035964548183",appId: "1:1035964548183:web:0f006faf79a759484e0f12"}),ref=(u,k)=>doc(db,'users',u,'app',k);

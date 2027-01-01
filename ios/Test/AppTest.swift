@@ -85,6 +85,7 @@ final class AppTest: XCTestCase {
     func test5Cami() {
         app.launchArguments = ["-healthGefragt", "YES"]; app.launch(); sleep(12); bild("t5-heute")
         _ = tippe(app.webViews.buttons["Community"].firstMatch, "Community", 20); sleep(5); bild("t5-community")
+        notiz("Chats da: \(app.webViews.staticTexts["Motivation"].firstMatch.waitForExistence(timeout: 8))")
         _ = tippe(app.webViews.buttons["Training"].firstMatch, "Training"); sleep(5); bild("t5-training")
         _ = tippe(app.webViews.buttons["Kurse"].firstMatch, "Kurse"); sleep(4); bild("t5-kurse")
         _ = tippe(app.webViews.buttons["Heute"].firstMatch, "Heute"); sleep(3); bild("t5-zurueck")
