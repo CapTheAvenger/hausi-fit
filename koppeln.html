@@ -20,8 +20,10 @@ else{const auth=fluechtig({
   storageBucket: "hausi-fit.firebasestorage.app",
   messagingSenderId: "1035964548183",
   appId: "1:1035964548183:web:0f006faf79a759484e0f12"
-}),prov=new GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});$('g').disabled=false;
-$('g').onclick=async()=>{$('f').textContent='';try{const r=await signInWithPopup(auth,prov),c=GoogleAuthProvider.credentialFromResult(r);if(!c?.idToken)throw{code:'kein-token'};
+}),prov=new GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
+// Erst freigeben, wenn Firebase bereit ist: Safari erlaubt das Fenster nur direkt nach dem Tippen
+$('g').textContent='Einen Moment …';await Promise.race([auth.authStateReady(),new Promise(r=>setTimeout(r,12000))]);$('g').textContent='Mit Google anmelden';$('g').disabled=false;
+$('g').onclick=async()=>{$('f').textContent='';$('p').textContent='Das Google-Fenster ist offen. Siehst du es nicht, schau in den offenen Tabs nach.';try{const r=await signInWithPopup(auth,prov),c=GoogleAuthProvider.credentialFromResult(r);if(!c?.idToken)throw{code:'kein-token'};
  const u='hausifit://health/#health='+KOPPEL.packen(k,s,{i:c.idToken});history.replaceState(null,'',location.pathname);$('h').textContent='Fast geschafft';$('p').textContent='Tippe auf den Knopf. Fragt der Browser nach, erlaube das Öffnen von Hausi Fit.';$('g').hidden=$('s').hidden=true;$('z').href=u;$('z').hidden=false;$('z').focus();location.href=u}
  catch(e){const c=''+(e&&e.code);$('f').textContent=c.includes('popup-closed')||c.includes('cancelled')?'Das Google-Fenster wurde geschlossen. Versuch es noch einmal.':c.includes('blocked')?'Dein Browser hat das Google-Fenster blockiert. Erlaube Pop-ups für diese Seite und tippe noch einmal.':c.includes('network')?'Keine Verbindung. Prüf dein Internet und versuch es noch einmal.':'Das hat nicht geklappt ('+c+'). Versuch es noch einmal.'}}}
 </script></body></html>

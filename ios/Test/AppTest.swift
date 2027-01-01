@@ -86,6 +86,7 @@ final class AppTest: XCTestCase {
         app.launchArguments = ["-healthGefragt", "YES", "-abgemeldet", "YES"]; app.launch(); sleep(10)
         _ = tippe(app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS 'Google'")).firstMatch, "Google-Knopf", 20); sleep(9); bild("t9-safari")
         let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
-        if tippe(safari.webViews.buttons["Mit Google anmelden"].firstMatch, "Knopf im Browser", 25) { sleep(12); bild("t9-google") }
+        if tippe(safari.webViews.buttons["Mit Google anmelden"].firstMatch, "Knopf im Browser", 40) { sleep(6); bild("t9-google"); sleep(14); bild("t9-google2")
+            notiz("Safari: " + safari.webViews.staticTexts.allElementsBoundByIndex.prefix(12).map(\.label).joined(separator: " | ")) }
     }
 }
