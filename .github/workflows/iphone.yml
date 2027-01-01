@@ -32,8 +32,8 @@ jobs:
           rm -rf /tmp/aus; mkdir -p /tmp/aus; cp aus/* /tmp/aus/
           export DEMO="$(python3 ios/Konfig/demo.py)"
           python3 ios/Konfig/neuerstand.py
-          cd ios; TEST_RUNNER_DEMO="$DEMO" xcodebuild -project HausiFit.xcodeproj -scheme HausiFit -destination "id=$G" -derivedDataPath bau CODE_SIGN_IDENTITY=- SWIFT_ACTIVE_COMPILATION_CONDITIONS="DEBUG PROBE" INFOPLIST_KEY_NSHealthUpdateUsageDescription="Nur zur Pruefung" -skip-testing:HausiTest/AppTest/test7Ohne -skip-testing:HausiTest/AppTest/test8Konto test > /tmp/aus/test.log 2>&1 || true
-          TEST_RUNNER_DEMO="$DEMO" xcodebuild -project HausiFit.xcodeproj -scheme HausiFit -destination "id=$G" -derivedDataPath bau2 CODE_SIGN_IDENTITY=- CODE_SIGN_ENTITLEMENTS= -only-testing:HausiTest/AppTest/test7Ohne -only-testing:HausiTest/AppTest/test8Konto test >> /tmp/aus/test.log 2>&1 || true
+          cd ios; TEST_RUNNER_DEMO="$DEMO" xcodebuild -project HausiFit.xcodeproj -scheme HausiFit -destination "id=$G" -derivedDataPath bau CODE_SIGN_IDENTITY=- SWIFT_ACTIVE_COMPILATION_CONDITIONS="DEBUG PROBE" INFOPLIST_KEY_NSHealthUpdateUsageDescription="Nur zur Pruefung" -skip-testing:HausiTest/AppTest/test7Ohne -skip-testing:HausiTest/AppTest/test8Konto -skip-testing:HausiTest/AppTest/test9Google test > /tmp/aus/test.log 2>&1 || true
+          TEST_RUNNER_DEMO="$DEMO" xcodebuild -project HausiFit.xcodeproj -scheme HausiFit -destination "id=$G" -derivedDataPath bau2 CODE_SIGN_IDENTITY=- CODE_SIGN_ENTITLEMENTS= -only-testing:HausiTest/AppTest/test7Ohne -only-testing:HausiTest/AppTest/test8Konto -only-testing:HausiTest/AppTest/test9Google test >> /tmp/aus/test.log 2>&1 || true
           grep -E 'error:|Test Case|Executed' /tmp/aus/test.log | cut -c1-300 | sort -u > /tmp/aus/testlauf.txt; tail -c 60000 /tmp/aus/test.log > /tmp/aus/testende.log; rm /tmp/aus/test.log
           cp /tmp/aus/* ../aus/
       - name: IPA bauen

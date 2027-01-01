@@ -262,9 +262,9 @@ details.acc .accbody{padding:0 14px 12px}
 .pickchip.must{background:#b8860b;border-color:#e2a400;color:#fff}
 .mdetrow td{background:var(--surface2);font-size:12px;padding:8px 10px}
 </style>
-<link rel="stylesheet" href="oeko/schrift.css"><link rel="stylesheet" href="oeko/rahmen.css?v=f4ce3a8f"><link rel="stylesheet" href="oeko/haut.css?v=f4ce3a8f">
+<link rel="stylesheet" href="oeko/schrift.css"><link rel="stylesheet" href="oeko/rahmen.css?v=e6b9565a"><link rel="stylesheet" href="oeko/haut.css?v=e6b9565a">
 <link rel="apple-touch-icon" href="zentrale/icon.png"><link rel="icon" href="zentrale/icon.png">
-<script src="oeko/rahmen.js?v=f4ce3a8f"></script><script src="oeko/pakete.js?v=f4ce3a8f"></script><script src="oeko/koerper.js?v=f4ce3a8f"></script>
+<script src="oeko/rahmen.js?v=e6b9565a"></script><script src="oeko/koppel.js?v=e6b9565a"></script><script src="oeko/pakete.js?v=e6b9565a"></script><script src="oeko/koerper.js?v=e6b9565a"></script>
 </head>
 <body>
 <header class="app">
@@ -530,6 +530,7 @@ ziel_btn:"Als Tagesziele in „Heute“ übernehmen", ziel_ok:"Tagesziele übern
   split4:"4er Split", split2:"2er Split", split3:"3er Split (PPL)", split5:"2er+3er (5 Tage)", gk3:"Ganzkörper (2–3 Tage)", gk_a:"Tag A", gk_b:"Tag B", gk_c:"Tag C",
   day_1:"Tag 1 · Oberkörper", day_2:"Tag 2 · Beine & Bauch", day_3:"Tag 3 · Push (Brust/Schulter)", day_4:"Tag 4 · Pull (Rücken/Arme)",
   fav_hint:"Stern = dein aktueller Split (steht vorne und ist beim Start ausgewählt)",
+  koppel_warten:"Dein Browser öffnet sich. Melde dich dort bei Google an und tippe danach auf „Zurück zur App“.", koppel_laeuft:"Anmeldung läuft …", koppel_alt:"Die Anmeldung ist abgelaufen. Bitte noch einmal auf den Google-Knopf tippen.",
   login_sub:"Melde dich an – deine Daten werden sicher in der Cloud gespeichert.",
   login:"Anmelden", register:"Konto erstellen", email:"E-Mail", password:"Passwort (min. 6 Zeichen)",
   google_login:"Mit Google anmelden", or:"oder",
@@ -859,6 +860,7 @@ ziel_btn:"Use as daily targets in Today", ziel_ok:"Daily targets saved", u_plan:
   split4:"4-day split", split2:"2-day split", split3:"3-day split (PPL)", split5:"2+3 split (5 days)", gk3:"Full body (2–3 days)", gk_a:"Day A", gk_b:"Day B", gk_c:"Day C",
   day_1:"Day 1 · Upper body", day_2:"Day 2 · Legs & abs", day_3:"Day 3 · Push (chest/shoulders)", day_4:"Day 4 · Pull (back/arms)",
   fav_hint:"Star = your current split (shown first and preselected at start)",
+  koppel_warten:"Your browser opens. Sign in with Google there, then tap “Back to the app”.", koppel_laeuft:"Signing in …", koppel_alt:"This sign-in has expired. Please tap the Google button again.",
   login_sub:"Sign in – your data is stored safely in the cloud.",
   login:"Sign in", register:"Create account", email:"Email", password:"Password (min. 6 characters)",
   google_login:"Sign in with Google", or:"or",
@@ -1188,6 +1190,7 @@ ziel_btn:"Usar como objetivos diarios en Hoy", ziel_ok:"Objetivos guardados", u_
   split4:"Split de 4 días", split2:"Split de 2 días", split3:"Split de 3 días (PPL)", split5:"Split 2+3 (5 días)", gk3:"Cuerpo completo (2–3 días)", gk_a:"Día A", gk_b:"Día B", gk_c:"Día C",
   day_1:"Día 1 · Tren superior", day_2:"Día 2 · Piernas y abdomen", day_3:"Día 3 · Push (pecho/hombros)", day_4:"Día 4 · Pull (espalda/brazos)",
   fav_hint:"Estrella = tu split actual (aparece primero y se preselecciona al abrir)",
+  koppel_warten:"Se abre tu navegador. Inicia sesión con Google y toca «Volver a la app».", koppel_laeuft:"Iniciando sesión …", koppel_alt:"El inicio de sesión ha caducado. Toca de nuevo el botón de Google.",
   login_sub:"Inicia sesión – tus datos se guardan de forma segura en la nube.",
   login:"Iniciar sesión", register:"Crear cuenta", email:"Correo", password:"Contraseña (mín. 6 caracteres)",
   google_login:"Iniciar sesión con Google", or:"o",
@@ -1549,9 +1552,19 @@ async function doEmailAuth(){
     err.textContent = '';
   }catch(e){ err.textContent = authErr(e); }
 }
+/* iPhone-App: Google-Anmeldung läuft im Browser (koppeln.html), die Antwort kommt verschlüsselt zurück */
+async function koppelEnde(){
+  const err = document.getElementById('loginErr'), t0 = await KOPPEL.holen();
+  if(!t0 || cloudUser) return;
+  const x = KOPPEL.lesen(t0);
+  if(!x || !x.i){ err.textContent = t('koppel_alt'); return; }
+  err.textContent = t('koppel_laeuft');
+  try{ await FB.signInToken(x.i); err.textContent = ''; }catch(e){ err.textContent = authErr(e); }
+}
 async function doGoogle(){
-  if(!FB) return;
   const err = document.getElementById('loginErr');
+  if(!FB){ err.textContent = t('err_network'); return; }
+  if(RA.nativ){ err.textContent = t('koppel_warten'); location.href = KOPPEL.frage(); return; }
   err.textContent = '';
   try{ await FB.signInGoogle(); }
   catch(e){ if(!(e && (''+e.code).includes('cancelled')) ) err.textContent = authErr(e); }
@@ -3813,7 +3826,7 @@ function showTab(id){
 window.zeige=(b,u)=>{
   const z=ZD(); if(z && (cloudUser ? bereit && z.uid===cloudUser.uid : S.guest && !z.uid)){ applyDash(z); applyTage(z); }
   farbwelt(); closeModal();
-  if(b==='anmelden'){ nachLogin=true; b='ich'; u='konto'; }
+  if(b==='anmelden'){ nachLogin=true; b='ich'; u='konto'; if(RA.nativ) koppelEnde(); }
   if(!UNTER[b]) b='training';
   const treffer=UNTER[b]().find(x=>u && (x[3]===u || x[0]===u)); if(treffer && treffer[3]) S.foodTab=treffer[3];
   showTab(treffer?treffer[0]:LETZT[b]);
@@ -3885,7 +3898,7 @@ document.addEventListener('focusin', (e)=>{
 { const h=location.hash; renderAll(); ausAdresse(h); }
 </script>
 <script type="module">
-import { start, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, sendPasswordResetEmail, signOut, doc, getDoc, setDoc } from './oeko/fb.js';
+import { start, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, sendPasswordResetEmail, signOut, signInWithCredential, doc, getDoc, setDoc } from './oeko/fb.js';
 
 const firebaseConfig = {
   apiKey: "AIzaSyDYhquqdbn5fV3kmyZUy9K0xZYmXmbZ8No",
@@ -3920,6 +3933,7 @@ try{
         } else if(!c.includes('popup-closed')) { throw e; }
       }
     },
+    signInToken: (i) => signInWithCredential(auth, GoogleAuthProvider.credential(i)),
     resetPw: (e) => sendPasswordResetEmail(auth, e),
     signOut: () => signOut(auth),
   };

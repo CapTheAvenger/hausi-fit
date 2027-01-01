@@ -81,4 +81,11 @@ final class AppTest: XCTestCase {
         app.terminate(); app.launchArguments = ["-ansicht", "optionen"]; app.launch(); sleep(14); bild("t7-optionen")
         notiz("Hinweis ohne Health: \(app.buttons["Anleitung für den Kurzbefehl"].exists)")
     }
+    /// Google-Anmeldung läuft über den Browser: Knopf in der App, Seite in Safari, Fenster von Google.
+    func test9Google() {
+        app.launchArguments = ["-healthGefragt", "YES", "-abgemeldet", "YES"]; app.launch(); sleep(10)
+        _ = tippe(app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS 'Google'")).firstMatch, "Google-Knopf", 20); sleep(9); bild("t9-safari")
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        if tippe(safari.webViews.buttons["Mit Google anmelden"].firstMatch, "Knopf im Browser", 25) { sleep(12); bild("t9-google") }
+    }
 }

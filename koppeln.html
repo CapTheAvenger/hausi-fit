@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Hausi Fit: Anmelden für die App</title><link rel="stylesheet" href="oeko/schrift.css"><link rel="icon" href="zentrale/icon.png">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(60vmax 40vmax at 50% 12%,#ff9a2b22,transparent 70%),#04070b;color:#f2f7fb;font:17px/1.5 Saira,system-ui,sans-serif;text-align:center}
+main{max-width:380px;display:grid;gap:18px;justify-items:center}img{width:96px;border-radius:22px}h1{font:300 32px/1.1 Oxanium,sans-serif;margin:0}p{margin:0;color:#c9d6e0}
+button,a.k{width:100%;min-height:54px;display:grid;place-items:center;border:1px solid #ff9a2b;border-radius:3px;background:linear-gradient(180deg,#ffd891,#ff9a2b 60%);color:#0a0703;font:600 18px Oxanium,sans-serif;text-decoration:none;cursor:pointer}button:disabled{opacity:.5}
+#f{color:#ff7c8b;min-height:1.5em}[hidden]{display:none!important}:focus-visible{outline:2px solid #ffd891;outline-offset:3px}.s{font-size:15px;color:#9db0bf}</style></head>
+<body><main><img src="zentrale/icon.png" alt=""><h1 id="h">In der App anmelden</h1><p id="p">Melde dich mit dem Google-Konto an, das du auch im Browser für Hausi Fit nutzt.</p>
+<button id="g" type="button" disabled>Mit Google anmelden</button><a class="k" id="z" hidden>Zurück zur App</a><p id="f" role="alert"></p>
+<p class="s" id="s">Nur weitermachen, wenn du gerade in der Hausi-Fit-App auf den Google-Knopf getippt hast.</p></main>
+<script src="oeko/koppel.js"></script>
+<script type="module">
+import{fluechtig,GoogleAuthProvider,signInWithPopup}from'./oeko/fb.js';
+const $=i=>document.getElementById(i),q=new URLSearchParams(location.hash.slice(1)),k=q.get('k')||'',s=q.get('s')||'';
+if(!/^[\w-]{43}$/.test(k)||!/^[\w-]{16}$/.test(s)){$('p').textContent='Diese Seite öffnest du über den Google-Knopf in der Hausi-Fit-App.';$('g').hidden=$('s').hidden=true}
+else{const auth=fluechtig({
+  apiKey: "AIzaSyDYhquqdbn5fV3kmyZUy9K0xZYmXmbZ8No",
+  authDomain: "hausi-fit.firebaseapp.com",
+  projectId: "hausi-fit",
+  storageBucket: "hausi-fit.firebasestorage.app",
+  messagingSenderId: "1035964548183",
+  appId: "1:1035964548183:web:0f006faf79a759484e0f12"
+}),prov=new GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});$('g').disabled=false;
+$('g').onclick=async()=>{$('f').textContent='';try{const r=await signInWithPopup(auth,prov),c=GoogleAuthProvider.credentialFromResult(r);if(!c?.idToken)throw{code:'kein-token'};
+ const u='hausifit://health/#health='+KOPPEL.packen(k,s,{i:c.idToken});history.replaceState(null,'',location.pathname);$('h').textContent='Fast geschafft';$('p').textContent='Tippe auf den Knopf. Fragt der Browser nach, erlaube das Öffnen von Hausi Fit.';$('g').hidden=$('s').hidden=true;$('z').href=u;$('z').hidden=false;$('z').focus();location.href=u}
+ catch(e){const c=''+(e&&e.code);$('f').textContent=c.includes('popup-closed')||c.includes('cancelled')?'Das Google-Fenster wurde geschlossen. Versuch es noch einmal.':c.includes('blocked')?'Dein Browser hat das Google-Fenster blockiert. Erlaube Pop-ups für diese Seite und tippe noch einmal.':c.includes('network')?'Keine Verbindung. Prüf dein Internet und versuch es noch einmal.':'Das hat nicht geklappt ('+c+'). Versuch es noch einmal.'}}}
+</script></body></html>

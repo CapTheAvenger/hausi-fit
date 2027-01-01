@@ -1,0 +1,19 @@
+{
+  "name": "fb",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/oxanium": "^6.0.1",
+    "@fontsource/saira": "^6.0.2",
+    "esbuild": "^0.28.2",
+    "firebase": "^10.14.1",
+    "tweetnacl": "^1.0.3"
+  }
+}

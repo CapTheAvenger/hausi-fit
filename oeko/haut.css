@@ -41,7 +41,7 @@ input[type=email],input[type=password]{width:100%;border:1px solid var(--line);c
 .covrow .cb,.bar{border-radius:0;height:10px;background:var(--low);-webkit-mask:repeating-linear-gradient(90deg,#000 0 4px,transparent 4px 6px);mask:repeating-linear-gradient(90deg,#000 0 4px,transparent 4px 6px);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,color-mix(in srgb,var(--a) 55%,transparent),var(--a) 70%,var(--hot))}
 .bfimg{border-radius:0;border-color:var(--line)}input[type=range]{accent-color:var(--a)}
 .modal{border:1px solid var(--a);border-bottom:0;border-radius:4px 4px 0 0;background:linear-gradient(165deg,color-mix(in srgb,var(--a) 12%,var(--pan)),var(--pan) 45%);box-shadow:0 0 60px color-mix(in srgb,var(--a) 24%,transparent)}.modal-bg{background:#000c}
-#login{background:var(--bg);overflow:auto}.loginbox h1{font-weight:300;font-size:34px}.nativ #googleBtn,.nativ #orsep{display:none}
+#login{background:var(--bg);overflow:auto}.loginbox h1{font-weight:300;font-size:34px}
 .toast{border-radius:3px;background:var(--pan);color:var(--ink);border:1px solid var(--a)}
 #restbar{bottom:calc(72px + env(safe-area-inset-bottom))!important;background:color-mix(in srgb,var(--pan) 96%,transparent)!important}
 .nativ #restbar{bottom:calc(88px + env(safe-area-inset-bottom))!important}
