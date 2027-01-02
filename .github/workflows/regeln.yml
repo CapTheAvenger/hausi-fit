@@ -2,7 +2,7 @@
 name: Serverregeln
 on:
   push:
-    branches: [app, main]
+    branches: [app, main, regeln]
     paths: ['server/**', 'oeko/live.js', '.github/workflows/regeln.yml']
   workflow_dispatch:
 permissions: { contents: read }
