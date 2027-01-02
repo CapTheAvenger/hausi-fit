@@ -1,0 +1,116 @@
+Archive:  ../fertig/Hausi-Fit-iPhone.ipa
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+        0  01-02-2027 09:58   Payload/
+        0  01-02-2027 09:58   Payload/HausiFit.app/
+        0  01-02-2027 09:58   Payload/HausiFit.app/_CodeSignature/
+    20589  01-02-2027 09:58   Payload/HausiFit.app/_CodeSignature/CodeResources
+        0  01-02-2027 09:58   Payload/HausiFit.app/Metadata.appintents/
+       52  01-02-2027 09:58   Payload/HausiFit.app/Metadata.appintents/version.json
+        0  01-02-2027 09:58   Payload/HausiFit.app/Metadata.appintents/nlu/
+     2278  01-02-2027 09:58   Payload/HausiFit.app/Metadata.appintents/nlu/nlu.lzfse
+        1  01-02-2027 09:58   Payload/HausiFit.app/Metadata.appintents/nlu/e5f0b7ff28494ac32eb4ec97364860e5.version
+      977  01-02-2027 09:58   Payload/HausiFit.app/Metadata.appintents/root.ssu.yaml
+     1671  01-02-2027 09:58   Payload/HausiFit.app/Metadata.appintents/extract.actionsdata
+        0  01-02-2027 09:58   Payload/HausiFit.app/PlugIns/
+        0  01-02-2027 09:58   Payload/HausiFit.app/PlugIns/HausiWidget.appex/
+        0  01-02-2027 09:58   Payload/HausiFit.app/PlugIns/HausiWidget.appex/_CodeSignature/
+     2766  01-02-2027 09:58   Payload/HausiFit.app/PlugIns/HausiWidget.appex/_CodeSignature/CodeResources
+        0  01-02-2027 09:58   Payload/HausiFit.app/PlugIns/HausiWidget.appex/Metadata.appintents/
+       52  01-02-2027 09:58   Payload/HausiFit.app/PlugIns/HausiWidget.appex/Metadata.appintents/version.json
+     1272  01-02-2027 09:58   Payload/HausiFit.app/PlugIns/HausiWidget.appex/Metadata.appintents/extract.actionsdata
+    19452  01-02-2027 09:58   Payload/HausiFit.app/PlugIns/HausiWidget.appex/Oxanium-Light.ttf
+   447072  01-02-2027 09:58   Payload/HausiFit.app/PlugIns/HausiWidget.appex/HausiWidget
+      964  01-02-2027 09:58   Payload/HausiFit.app/PlugIns/HausiWidget.appex/Info.plist
+    19424  01-02-2027 09:58   Payload/HausiFit.app/PlugIns/HausiWidget.appex/Oxanium-SemiBold.ttf
+     9689  01-02-2027 09:58   Payload/HausiFit.app/AppIcon60x60@2x.png
+    19452  01-02-2027 09:58   Payload/HausiFit.app/Oxanium-Light.ttf
+   991952  01-02-2027 09:58   Payload/HausiFit.app/HausiFit
+        0  01-02-2027 09:58   Payload/HausiFit.app/www/
+  1143766  01-02-2027 09:58   Payload/HausiFit.app/www/index.html
+     5688  01-02-2027 09:58   Payload/HausiFit.app/www/stand.json
+        0  01-02-2027 09:58   Payload/HausiFit.app/www/zentrale/
+    18868  01-02-2027 09:58   Payload/HausiFit.app/www/zentrale/icon.png
+    18646  01-02-2027 09:58   Payload/HausiFit.app/www/zentrale/index.html
+   130857  01-02-2027 09:58   Payload/HausiFit.app/www/zentrale/app.js
+        0  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/
+   156773  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/index.html
+     5838  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/camila-avatar.jpg
+    22863  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/inhalt.js
+    70915  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/camila-hero.jpg
+        0  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/
+    13804  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/fo3.jpg
+    13956  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/fo2.jpg
+    14626  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/fo1.jpg
+    17274  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/fo4.jpg
+    12903  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/on4.jpg
+    13243  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/on2.jpg
+    15091  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/on3.jpg
+    15935  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/hi1.jpg
+    13660  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/hi3.jpg
+    13578  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/hi2.jpg
+    13118  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/fu4.jpg
+    15295  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/rh1.jpg
+    12860  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/fu5.jpg
+    16663  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/re5.jpg
+    15359  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/rh2.jpg
+    16303  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/rh3.jpg
+    13908  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/re4.jpg
+    14251  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/fu2.jpg
+    13610  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/re1.jpg
+    16367  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/fu3.jpg
+    13515  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/re3.jpg
+    16572  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/rh4.jpg
+    14711  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/rh5.jpg
+    13802  01-02-2027 09:58   Payload/HausiFit.app/www/camifit/p/re2.jpg
+        0  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/
+     1223  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/schrift.css
+    35037  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/koppel.js
+     8847  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/kurs.js
+     1376  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/rahmen.css
+   381241  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/fb.js
+   296721  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/hls.js
+        0  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/schrift/
+     7748  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/schrift/po500.woff2
+    14588  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/schrift/sa500.woff2
+     7884  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/schrift/po400.woff2
+    14600  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/schrift/sa400.woff2
+     6175  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/schrift/OFL-Poppins.txt
+     8000  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/schrift/po600.woff2
+     4384  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/schrift/OFL-Oxanium.txt
+    14460  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/schrift/sa600.woff2
+     8504  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/schrift/ox300.woff2
+     4386  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/schrift/OFL-Saira.txt
+     8320  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/schrift/ox700.woff2
+     8452  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/schrift/ox600.woff2
+     4456  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/schrift/OFL-AbrilFatface.txt
+     8388  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/schrift/ox400.woff2
+    13156  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/schrift/ab400.woff2
+     4918  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/pakete.js
+     1338  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/hls-LICENSE.txt
+    12620  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/rahmen.js
+    39492  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/uez.js
+    12102  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/koerper.js
+    11133  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/haut.css
+     8007  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/mama.js
+    12995  01-02-2027 09:58   Payload/HausiFit.app/www/oeko/cami.css
+   293112  01-02-2027 09:58   Payload/HausiFit.app/Assets.car
+    12462  01-02-2027 09:58   Payload/HausiFit.app/AppIcon76x76@2x~ipad.png
+     1734  01-02-2027 09:58   Payload/HausiFit.app/Info.plist
+        8  01-02-2027 09:58   Payload/HausiFit.app/PkgInfo
+    19424  01-02-2027 09:58   Payload/HausiFit.app/Oxanium-SemiBold.ttf
+---------                     -------
+  4749572                     98 files
+total 4072
+drwxr-xr-x   3 runner  staff       96 Jan  2 09:58 .
+drwxr-xr-x  16 runner  staff      512 Jan  2 09:58 ..
+-rw-r--r--   1 runner  staff  2083326 Jan  2 09:58 Hausi-Fit-iPhone.ipa
+Executable=/Users/runner/work/hausi-fit/hausi-fit/ios/ipa/Build/Products/Release-iphoneos/HausiFit.app/HausiFit
+[Dict]
+	[Key] com.apple.developer.healthkit
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.application-groups
+	[Value]
+		[Array]
+			[String] group.io.github.captheavenger.hausifit

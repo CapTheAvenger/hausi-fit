@@ -1,0 +1,28 @@
+	 Executed 3 tests, with 0 failures (0 unexpected) in 225.162 (225.172) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 225.162 (225.175) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 225.162 (225.178) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 788.937 (788.973) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 788.937 (788.976) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 788.937 (788.986) seconds
+Test Case '-[HausiTest.AppTest test1Health]' passed (165.960 seconds).
+Test Case '-[HausiTest.AppTest test1Health]' started.
+Test Case '-[HausiTest.AppTest test2Pause]' passed (119.796 seconds).
+Test Case '-[HausiTest.AppTest test2Pause]' started.
+Test Case '-[HausiTest.AppTest test3Video]' passed (104.503 seconds).
+Test Case '-[HausiTest.AppTest test3Video]' started.
+Test Case '-[HausiTest.AppTest test4Optionen]' passed (50.484 seconds).
+Test Case '-[HausiTest.AppTest test4Optionen]' started.
+Test Case '-[HausiTest.AppTest test5Cami]' passed (108.703 seconds).
+Test Case '-[HausiTest.AppTest test5Cami]' started.
+Test Case '-[HausiTest.AppTest test6Nachschub]' passed (49.737 seconds).
+Test Case '-[HausiTest.AppTest test6Nachschub]' started.
+Test Case '-[HausiTest.AppTest test7Ohne]' passed (79.710 seconds).
+Test Case '-[HausiTest.AppTest test7Ohne]' started.
+Test Case '-[HausiTest.AppTest test8Konto]' passed (89.897 seconds).
+Test Case '-[HausiTest.AppTest test8Konto]' started.
+Test Case '-[HausiTest.AppTest test9Google]' passed (55.555 seconds).
+Test Case '-[HausiTest.AppTest test9Google]' started.
+Test Case '-[HausiTest.AppTest testX1Sprache]' passed (129.163 seconds).
+Test Case '-[HausiTest.AppTest testX1Sprache]' started.
+Test Case '-[HausiTest.AppTest testX2Einstieg]' passed (60.591 seconds).
+Test Case '-[HausiTest.AppTest testX2Einstieg]' started.

@@ -1,0 +1,346 @@
+Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/HausiTest-project-headers.hmap -Xcc -I/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest-Swift.h -working-directory /Users/runner/work/hausi-fit/hausi-fit/ios -experimental-emit-module-separately -disable-cmo
+
+AppIntentsSSUTraining (in target 'HausiFit' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiFit.app/Info.plist --temp-dir-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiFit.build/ssu --bundle-id io.github.captheavenger.hausifit --product-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiFit.app --extracted-metadata-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiFit.app/Metadata.appintents --metadata-file-list /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiFit.build/HausiFit.DependencyMetadataFileList --source-file /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiFit.app/Info.plist --archive-ssu-assets
+2027-01-02 09:52:14.434 appintentsnltrainingprocessor[29159:85634] Parsing options for appintentsnltrainingprocessor
+2027-01-02 09:52:14.435 appintentsnltrainingprocessor[29159:85634] Starting AppIntents SSU YAML Generation
+2027-01-02 09:52:14.479 appintentsnltrainingprocessor[29159:85634] Training 'Wasser eintragen in ${+applicationName}|Glas Wasser in ${+applicationName}' for de
+2027-01-02 09:52:14.479 appintentsnltrainingprocessor[29159:85634] Training Negative Phrases '' for de
+2027-01-02 09:52:14.479 appintentsnltrainingprocessor[29159:85634] Application name 'CamiFit4U' for de
+2027-01-02 09:52:14.515 appintentsnltrainingprocessor[29159:85634] Generated AppIntents SSU YAML files in file:///Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiFit.build/ssu/
+2027-01-02 09:52:14.515 appintentsnltrainingprocessor[29159:85634] Copied AppIntents SSU YAML files to file:///Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiFit.app/Metadata.appintents/
+Archiving all locales.
+[------------------------------------------------------------] 0% archiving de[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢] 100% archived de[🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢🁢] 100% archived 1 locales/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiFit.app/Metadata.appintents/nlu
+/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiFit.app/Metadata.appintents/nlu/e5f0b7ff28494ac32eb4ec97364860e5.version
+
+
+CodeSign /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiFit.app/HausiFit.debug.dylib (in target 'HausiFit' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiFit.app/HausiFit.debug.dylib
+
+CodeSign /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiFit.app/__preview.dylib (in target 'HausiFit' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiFit.app/__preview.dylib
+
+CodeSign /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiFit.app (in target 'HausiFit' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiFit.app
+
+ValidateEmbeddedBinary /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiFit.app/PlugIns/HausiWidget.appex (in target 'HausiFit' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiFit.app/PlugIns/HausiWidget.appex -signing-cert - -info-plist-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiFit.app/Info.plist
+
+RegisterExecutionPolicyException /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiFit.app (in target 'HausiFit' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiFit.app
+
+Validate /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiFit.app (in target 'HausiFit' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    builtin-validationUtility /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiFit.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiFit.app (in target 'HausiFit' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    /usr/bin/touch -c /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiFit.app
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-681PR951FM98XA2UMH1DKKEGG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-6SNSOSHNEAWU4X5NZHG0H7ED.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-32XZVL997PRQV.swiftmodule
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-2D12JZ613QNJ0.swiftmodule
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ HausiTest (in target 'HausiTest' from project 'HausiFit')
+
+SwiftCompile normal arm64 /Users/runner/work/hausi-fit/hausi-fit/ios/Test/AppTest.swift (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    
+
+SwiftCompile normal arm64 Compiling\ AppTest.swift /Users/runner/work/hausi-fit/hausi-fit/ios/Test/AppTest.swift (in target 'HausiTest' from project 'HausiFit')
+SwiftCompile normal arm64 /Users/runner/work/hausi-fit/hausi-fit/ios/Test/AppTest.swift (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for HausiTest (in target 'HausiTest' from project 'HausiFit')
+
+SwiftDriver\ Compilation\ Requirements HausiTest normal arm64 com.apple.xcode.tools.swift.compiler (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name HausiTest -Onone @/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/HausiTest-generated-files.hmap -Xcc -I/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/HausiTest-own-target-headers.hmap -Xcc -I/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/HausiTest-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/HausiTest-project-headers.hmap -Xcc -I/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest-Swift.h -working-directory /Users/runner/work/hausi-fit/hausi-fit/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/DerivedSources/HausiTest-Swift.h /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest-Swift.h (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest-Swift.h -o /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/DerivedSources/HausiTest-Swift.h
+
+Copy /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest.swiftmodule (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest.swiftmodule /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest.swiftdoc (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest.swiftdoc /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest.abi.json (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest.abi.json /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest.swiftsourceinfo (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest.swiftsourceinfo /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+ProcessInfoPlistFile /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest/Info.plist /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/empty-HausiTest.plist (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    builtin-infoPlistUtility /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/empty-HausiTest.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest/Info.plist
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppTest.swift (in target 'HausiTest' from project 'HausiFit')
+
+SwiftDriver\ Compilation HausiTest normal arm64 com.apple.xcode.tools.swift.compiler (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name HausiTest -Onone @/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/HausiTest-generated-files.hmap -Xcc -I/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/HausiTest-own-target-headers.hmap -Xcc -I/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/HausiTest-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/HausiTest-project-headers.hmap -Xcc -I/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest-Swift.h -working-directory /Users/runner/work/hausi-fit/hausi-fit/ios -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest/HausiTest normal (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -bundle -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest.swiftmodule @/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest-linker-args.resp -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/HausiTest.xctest-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/HausiTest.xctest-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest/HausiTest
+
+ExtractAppIntentsMetadata (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.sAO4Pp/Metal.xctoolchain --module-name HausiTest --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 18.0 --bundle-identifier io.github.captheavenger.hausifit.test --output /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest --target-triple arm64-apple-ios18.0-simulator --binary-file /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest/HausiTest --dependency-file /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest_dependency_info.dat --stringsdata-file /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest.SwiftFileList --metadata-file-list /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/HausiTest.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/HausiTest.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/Objects-normal/arm64/HausiTest.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2027-01-02 09:52:19.363 appintentsmetadataprocessor[29180:85805] Starting appintentsmetadataprocessor export
+2027-01-02 09:52:19.368 appintentsmetadataprocessor[29180:85805] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest/HausiTest --scan-folder /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest/Frameworks --scan-folder /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest/PlugIns --scan-folder /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest/SystemExtensions --scan-folder /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.sAO4Pp/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+AppIntentsSSUTraining (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest/Info.plist --temp-dir-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/ssu --bundle-id io.github.captheavenger.hausifit.test --product-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest --extracted-metadata-path /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Intermediates.noindex/HausiFit.build/Debug-iphonesimulator/HausiTest.build/HausiTest.DependencyMetadataFileList --source-file /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest/Info.plist --archive-ssu-assets
+2027-01-02 09:52:19.430 appintentsnltrainingprocessor[29181:85806] Parsing options for appintentsnltrainingprocessor
+2027-01-02 09:52:19.431 appintentsnltrainingprocessor[29181:85806] Starting AppIntents SSU YAML Generation
+2027-01-02 09:52:19.431 appintentsnltrainingprocessor[29181:85806] No AppShortcuts found - Skipping.
+
+CopyAndPreserveArchs /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/HausiTest-Runner (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/HausiTest-Runner -extract arm64
+
+CopyPlistFile /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/Info.plist /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME HausiTest-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER io.github.captheavenger.hausifit.test.xctrunner --macro-expansion TESTPRODUCTNAME HausiTest --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER io.github.captheavenger.hausifit.test --copy-value UIDeviceFamily /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest/Info.plist --outdir /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app -- /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+MkDir /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    /bin/mkdir -p /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app
+
+Copy /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PkgInfo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app
+
+Copy /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'HausiTest' from project 'HausiFit')
+
+Copy /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework/XCUnit (in target 'HausiTest' from project 'HausiFit')
+
+Copy /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework/XCUIAutomation (in target 'HausiTest' from project 'HausiFit')
+
+Copy /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework/XCTestSupport (in target 'HausiTest' from project 'HausiFit')
+
+Copy /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore (in target 'HausiTest' from project 'HausiFit')
+
+Copy /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/XCTest (in target 'HausiTest' from project 'HausiFit')
+
+Copy /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework/XCTAutomationSupport (in target 'HausiTest' from project 'HausiFit')
+
+Copy /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/Frameworks
+warning: not stripping binary because it is signed: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Testing (in target 'HausiTest' from project 'HausiFit')
+
+CodeSign /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest
+
+CodeSign /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app
+/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app: replacing existing signature
+
+RegisterExecutionPolicyException /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest
+
+Touch /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest (in target 'HausiTest' from project 'HausiFit')
+    cd /Users/runner/work/hausi-fit/hausi-fit/ios
+    /usr/bin/touch -c /Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Build/Products/Debug-iphonesimulator/HausiTest-Runner.app/PlugIns/HausiTest.xctest
+
+note: Run script build phase 'Seiten einpacken' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'HausiFit' from project 'HausiFit')
+2027-01-02 09:52:37.600971+0000 HausiTest-Runner[29867:87579] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 09:52:40.018.
+Test Suite 'HausiTest.xctest' started at 2027-01-02 09:52:40.019.
+Test Suite 'AppTest' started at 2027-01-02 09:52:40.019.
+Test Case '-[HausiTest.AppTest test7Ohne]' started.
+    t =     0.00s Start Test at 2027-01-02 09:52:40.021
+    t =     0.23s Set Up
+    t =     0.24s Open io.github.captheavenger.hausifit
+    t =     0.24s     Launch io.github.captheavenger.hausifit
+2027-01-02 09:52:42.063 xcodebuild[24022:73671] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 09:52:42.063 xcodebuild[24022:73671] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[29867]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106644310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106678398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =    19.77s         Setting up automation session
+    t =    20.08s         Wait for io.github.captheavenger.hausifit to idle
+    t =    35.15s Open io.github.captheavenger.hausifit with URL hausifit://health/#health=SchritteTage%3D02%2E01%2E2027%2C%2000%3A00%0ASchritte%3D4%2E321%0ASchlafVon%3D02%2E01%2E2027%2C%2001%3A00%0A02%2E01%2E2027%2C%2002%3A00%0ASchlafBis%3D02%2E01%2E2027%2C%2002%3A00%0A02%2E01%2E2027%2C%2007%3A36%0ASchlafArt%3DKern%0ATief
+    t =    35.15s     Launch io.github.captheavenger.hausifit
+2027-01-02 09:53:15.311 xcodebuild[24022:73671] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 09:53:15.312 xcodebuild[24022:73671] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    39.80s         Setting up automation session
+    t =    41.87s         Wait for io.github.captheavenger.hausifit to idle
+    t =    51.30s Checking existence of `Any (First Match)`
+    t =    53.70s Terminate io.github.captheavenger.hausifit:30965
+    t =    55.73s Open io.github.captheavenger.hausifit
+    t =    55.73s     Launch io.github.captheavenger.hausifit
+2027-01-02 09:53:35.770 xcodebuild[24022:73671] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 09:53:35.772 xcodebuild[24022:73671] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    56.78s         Setting up automation session
+    t =    58.20s         Wait for io.github.captheavenger.hausifit to idle
+    t =    74.31s Checking existence of `"Anleitung für den Kurzbefehl" Button`
+    t =    79.04s Tear Down
+Test Case '-[HausiTest.AppTest test7Ohne]' passed (79.710 seconds).
+Test Case '-[HausiTest.AppTest test8Konto]' started.
+    t =     0.00s Start Test at 2027-01-02 09:53:59.738
+    t =     0.13s Set Up
+    t =     0.13s Open io.github.captheavenger.hausifit
+    t =     0.14s     Launch io.github.captheavenger.hausifit
+    t =     0.14s         Terminate io.github.captheavenger.hausifit:31161
+2027-01-02 09:54:00.892 xcodebuild[24022:73671] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 09:54:00.892 xcodebuild[24022:73671] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.36s         Setting up automation session
+    t =     5.26s         Wait for io.github.captheavenger.hausifit to idle
+    t =    17.57s Terminate io.github.captheavenger.hausifit:31733
+    t =    18.60s Open io.github.captheavenger.hausifit
+    t =    18.61s     Launch io.github.captheavenger.hausifit
+2027-01-02 09:54:18.688 xcodebuild[24022:73671] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 09:54:18.688 xcodebuild[24022:73671] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    20.00s         Setting up automation session
+    t =    22.32s         Wait for io.github.captheavenger.hausifit to idle
+    t =    33.73s Waiting 12.0s for TextField (First Match) to exist
+    t =    34.74s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    34.75s         Checking existence of `TextField (First Match)`
+    t =    37.39s Tap TextField (First Match)
+    t =    37.39s     Wait for io.github.captheavenger.hausifit to idle
+    t =    37.39s     Find the TextField (First Match)
+    t =    37.52s     Check for interrupting elements affecting TextField
+    t =    40.61s     Synthesize event
+    t =    41.02s     Wait for io.github.captheavenger.hausifit to idle
+    t =    43.25s Type 'gibt-es-nicht@exam...' into TextField at {{20.0, 433.0}, {362.0, 45.0}}
+    t =    43.25s     Wait for io.github.captheavenger.hausifit to idle
+    t =    43.72s     Find the TextField at {{20.0, 433.0}, {362.0, 45.0}}
+    t =    44.46s     Check for interrupting elements affecting TextField
+    t =    45.54s     Synthesize event
+    t =    46.17s     Wait for io.github.captheavenger.hausifit to idle
+    t =    46.18s Waiting 12.0s for SecureTextField (First Match) to exist
+    t =    47.26s     Checking `Expect predicate `existsNoRetry == 1` for object SecureTextField (First Match)`
+    t =    47.26s         Checking existence of `SecureTextField (First Match)`
+    t =    47.58s Tap SecureTextField (First Match)
+    t =    47.58s     Wait for io.github.captheavenger.hausifit to idle
+    t =    47.59s     Find the SecureTextField (First Match)
+    t =    47.91s     Check for interrupting elements affecting SecureTextField
+    t =    48.07s     Synthesize event
+    t =    48.42s     Wait for io.github.captheavenger.hausifit to idle
+    t =    48.59s Type '<redacted>' into SecureTextField at {{20.0, 302.0}, {362.0, 46.0}}
+    t =    48.59s     Wait for io.github.captheavenger.hausifit to idle
+    t =    48.99s     Find the SecureTextField at {{20.0, 302.0}, {362.0, 46.0}}
+    t =    49.63s     Check for interrupting elements affecting SecureTextField
+    t =    49.80s     Synthesize event
+    t =    50.22s     Wait for io.github.captheavenger.hausifit to idle
+    t =    50.22s Waiting 12.0s for "Sign in" Button to exist
+    t =    51.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Sign in" Button`
+    t =    51.27s         Checking existence of `"Sign in" Button`
+    t =    51.67s Tap "Sign in" Button
+    t =    51.67s     Wait for io.github.captheavenger.hausifit to idle
+    t =    51.68s     Find the "Sign in" Button
+    t =    52.20s     Check for interrupting elements affecting "Sign in" Button
+    t =    52.33s     Synthesize event
+    t =    52.68s     Wait for io.github.captheavenger.hausifit to idle
+    t =    89.45s Tear Down
+Test Case '-[HausiTest.AppTest test8Konto]' passed (89.897 seconds).
+Test Case '-[HausiTest.AppTest test9Google]' started.
+    t =     0.00s Start Test at 2027-01-02 09:55:29.635
+    t =     0.08s Set Up
+    t =     0.08s Open io.github.captheavenger.hausifit
+    t =     0.08s     Launch io.github.captheavenger.hausifit
+    t =     0.08s         Terminate io.github.captheavenger.hausifit:32134
+2027-01-02 09:55:30.787 xcodebuild[24022:73671] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-02 09:55:30.788 xcodebuild[24022:73671] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.58s         Setting up automation session
+    t =     5.97s         Wait for io.github.captheavenger.hausifit to idle
+    t =    18.14s Waiting 20.0s for Button (First Match) to exist
+    t =    19.18s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    19.18s         Checking existence of `Button (First Match)`
+    t =    19.57s Tap Button (First Match)
+    t =    19.57s     Wait for io.github.captheavenger.hausifit to idle
+    t =    19.58s     Find the Button (First Match)
+    t =    19.77s     Check for interrupting elements affecting "Sign in with Google" Button
+    t =    19.91s     Synthesize event
+    t =    20.24s     Wait for io.github.captheavenger.hausifit to idle
+    t =    30.65s Waiting 40.0s for "Sign in with Google" Button to exist
+    t =    31.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Sign in with Google" Button`
+    t =    31.65s         Checking existence of `"Sign in with Google" Button`
+    t =    33.10s Tap "Sign in with Google" Button
+    t =    33.10s     Wait for com.apple.mobilesafari to idle
+    t =    33.34s     Find the "Sign in with Google" Button
+    t =    33.45s     Check for interrupting elements affecting "Sign in with Google" Button
+    t =    33.52s     Synthesize event
+    t =    34.00s     Wait for com.apple.mobilesafari to idle
+    t =    55.11s Tear Down
+Test Case '-[HausiTest.AppTest test9Google]' passed (55.555 seconds).
+Test Suite 'AppTest' passed at 2027-01-02 09:56:25.191.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 225.162 (225.172) seconds
+Test Suite 'HausiTest.xctest' passed at 2027-01-02 09:56:25.194.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 225.162 (225.175) seconds
+Test Suite 'Selected tests' passed at 2027-01-02 09:56:25.196.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 225.162 (225.178) seconds
+2027-01-02 09:56:28.228 xcodebuild[24022:73671] [MT] IDETestOperationsObserverDebug: 248.441 elapsed -- Testing started completed.
+2027-01-02 09:56:28.229 xcodebuild[24022:73671] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 09:56:28.229 xcodebuild[24022:73671] [MT] IDETestOperationsObserverDebug: 248.441 sec, +248.441 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/hausi-fit/hausi-fit/ios/bau2/Logs/Test/Test-HausiFit-2027.01.02_09-50-44-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

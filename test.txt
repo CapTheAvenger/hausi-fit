@@ -1,0 +1,37 @@
+Schritte aus Health sichtbar: 9.876
+Leiste Training: ok
+Haken an Übung: ok
+Bearbeiten: ok
+Widget hinzufügen: ok
+Suche: ok
+Hinzufügen: ok
+Wasser im Widget: ok
+Kurs Reconectar: ok
+Woche 1: FEHLT
+iPhone-Einstellungen: ok
+Wasser-Schalter: 1
+Community: ok
+Chats da: false
+Training: ok
+Kurse: ok
+Heute: ok
+Ich: ok
+Nachschub übernommen: true
+Flagge: ok
+Español: ok
+Yo: ok
+Flagge zurück: ok
+Deutsch: ok
+Ohne Konto: ok
+Start: ok
+10 Minuten: ok
+Zurück: ok
+Zurück 2: ok
+Überspringen: ok
+Kurzbefehl in der App: false
+Hinweis ohne Health: false
+E-Mail-Feld: ok
+Passwort-Feld: ok
+Anmelden: ok
+Google-Knopf: ok
+Knopf im Browser: ok
