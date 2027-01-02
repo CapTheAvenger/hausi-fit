@@ -104,12 +104,24 @@ final class AppTest: XCTestCase {
         tippeWeb("== 'Español'", "Español"); sleep(3); bild("t5-hoy")
         tippeWeb("== 'Yo'", "Yo"); sleep(6); bild("t5-yo")
         app.terminate(); app.launchArguments = ["-healthGefragt", "YES", "-ansicht", "optionen"]; app.launch(); sleep(14); bild("t5-ajustes")
+        app.terminate(); app.launchArguments = ["-healthGefragt", "YES"]; app.launch(); sleep(12)   // für die übrigen Tests zurück auf Deutsch
+        tippeWeb("BEGINSWITH 'Elige tu idioma'", "Flagge zurück"); sleep(2); tippeWeb("== 'Deutsch'", "Deutsch"); sleep(2)
+    }
+    /// Neuer Einstieg: ohne Konto starten, Begrüßung, erste Fragen, alles überspringen, landet auf Heute.
+    func test5Einstieg() {
+        app.launchArguments = ["-healthGefragt", "YES", "-abgemeldet", "YES"]; app.launch(); sleep(10)
+        app.swipeUp(); sleep(1)
+        tippeWeb("== 'Start without an account'", "Ohne Konto"); sleep(7); bild("t5-hola")
+        tippeWeb("== 'Start'", "Start"); sleep(2); bild("t5-zeit")
+        tippeWeb("BEGINSWITH '10 minutes'", "10 Minuten"); sleep(2); bild("t5-geburt")
+        tippeWeb("== 'Back'", "Zurück"); sleep(1); tippeWeb("== 'Back'", "Zurück 2"); sleep(1)
+        app.swipeUp(); sleep(1); tippeWeb("== 'Skip everything'", "Überspringen"); sleep(9); bild("t5-neuheute")
     }
     /// Videos: Probe-Code öffnet ein verschlüsseltes Testbild, der Player muss es wirklich abspielen.
     func test3Video() {
         app.launchArguments = ["-healthGefragt", "YES"]; app.launch(); sleep(12)
         app.open(URL(string: "hausifit://health/#health=VIDEO.TESTB11DTESTB11DTEST")!); sleep(8); bild("t3-kurse")
-        tippeWeb("CONTAINS 'Reconectar'", "Kurs Reconectar"); sleep(2)
+        tippeWeb("BEGINSWITH 'Reconectar'", "Kurs Reconectar"); sleep(2)
         tippeWeb("BEGINSWITH 'Woche 1'", "Woche 1"); sleep(8); bild("t3-film")
         app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.32)).tap(); sleep(7); bild("t3-spielt")
     }

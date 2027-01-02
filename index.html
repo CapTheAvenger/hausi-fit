@@ -262,9 +262,9 @@ details.acc .accbody{padding:0 14px 12px}
 .pickchip.must{background:#b8860b;border-color:#e2a400;color:#fff}
 .mdetrow td{background:var(--surface2);font-size:12px;padding:8px 10px}
 </style>
-<link rel="stylesheet" href="oeko/schrift.css"><link rel="stylesheet" href="oeko/rahmen.css?v=fc0e9375"><link rel="stylesheet" href="oeko/haut.css?v=fc0e9375"><link rel="stylesheet" href="oeko/cami.css?v=fc0e9375">
+<link rel="stylesheet" href="oeko/schrift.css"><link rel="stylesheet" href="oeko/rahmen.css?v=c30706ed"><link rel="stylesheet" href="oeko/haut.css?v=c30706ed"><link rel="stylesheet" href="oeko/cami.css?v=c30706ed">
 <link rel="apple-touch-icon" href="zentrale/icon.png"><link rel="icon" href="zentrale/icon.png">
-<script src="oeko/rahmen.js?v=fc0e9375"></script><script src="oeko/koppel.js?v=fc0e9375"></script><script src="oeko/pakete.js?v=fc0e9375"></script><script src="oeko/koerper.js?v=fc0e9375"></script>
+<script src="oeko/rahmen.js?v=c30706ed"></script><script src="oeko/koppel.js?v=c30706ed"></script><script src="oeko/pakete.js?v=c30706ed"></script><script src="oeko/mama.js?v=c30706ed"></script><script src="oeko/koerper.js?v=c30706ed"></script>
 </head>
 <body>
 <header class="app">
@@ -323,6 +323,7 @@ ziel_btn:"Als Tagesziele in „Heute“ übernehmen", ziel_ok:"Tagesziele übern
   guest_start:"Ohne Konto starten",
   guest_note:"Alles läuft lokal auf diesem Gerät. Ein Konto brauchst du erst, wenn deine Daten den Handywechsel überleben sollen – kannst du jederzeit später anlegen.",
   dash_hi_name:"Hi {n} 👋",
+  su_warte:"Einen Moment …", mama_tag:"Wie sieht ein normaler Tag bei dir aus? Nimm das, was am besten passt. Es muss nicht perfekt sein.", mama_genau:"Faktor genau einstellen",
   su0_title:"Willkommen",
   su0_sub:"Fünf kurze Schritte, dann steht dein Plan.",
   su0_name:"Wie heißt du?",
@@ -653,6 +654,7 @@ ziel_btn:"Use as daily targets in Today", ziel_ok:"Daily targets saved", u_plan:
   guest_start:"Start without an account",
   guest_note:"Everything runs locally on this device. You only need an account if your data should survive a change of phone – you can create one any time.",
   dash_hi_name:"Hi {n} 👋",
+  su_warte:"One moment …", mama_tag:"What does a normal day look like for you? Pick the one that fits best. It does not have to be perfect.", mama_genau:"Set the exact factor",
   su0_title:"Welcome",
   su0_sub:"Five short steps and your plan is ready.",
   su0_name:"What is your name?",
@@ -983,6 +985,7 @@ ziel_btn:"Usar como objetivos diarios en Hoy", ziel_ok:"Objetivos guardados", u_
   guest_start:"Empezar sin cuenta",
   guest_note:"Todo funciona localmente en este dispositivo. Solo necesitas una cuenta si tus datos deben sobrevivir a un cambio de móvil; puedes crearla cuando quieras.",
   dash_hi_name:"¡Hola {n}! 👋",
+  su_warte:"Un momento …", mama_tag:"¿Cómo es un día normal para ti? Elige el que más se parezca. No tiene que ser perfecto.", mama_genau:"Ajustar el factor exacto",
   su0_title:"¡Te damos la bienvenida!",
   su0_sub:"Cinco pasos breves y tu plan está listo.",
   su0_name:"¿Cómo te llamas?",
@@ -1732,7 +1735,24 @@ function setupGoal(kind){
   save(); renderHome();
 }
 function fertigHeute(){ zieleRaus(true); RA.post({t:'angemeldet',neu:false}); RA.geh('heute'); }
+/* Einstieg für Mamas liegt in camifit/#inicio. Hier kommt nur an, was der Rechner braucht, sobald er fertig ist. */
+const AKT_MITTEL={a:32,h:163,w:65};
+function einstieg(){
+  const I=MAMA.ini(), da=cloudUser?bereit:S.guest, v=document.getElementById('v-home');
+  v.innerHTML=`<div class="note" style="text-align:center;padding:60px 0">${esc(t('su_warte'))}</div>`;
+  if(!da) return;
+  if(!I || !I.fertig) return RA.geh('inicio');
+  if(I.name && !S.name) S.name=I.name;
+  if(I.fertig==='gym'){ S.setup={done:false,step:0,gym:1}; save(); return renderSetup(); }
+  if(I.fertig==='demo'){ loadDemoData(); return; }
+  const a=MAMA.AKT.find(x=>x.k===I.akt), c=S.calc;
+  c.gender='f'; c.age=I.a||AKT_MITTEL.a; c.height=I.h||AKT_MITTEL.h; c.weight=I.w||AKT_MITTEL.w; c.goal=c.weight;   /* Durchschnitt nie als Messung ablegen */ c.deficit=0;
+  if(a){ c.af=a.af; c.mama=a.k; } else c.af=1.45;
+  S.setup={done:true,step:4}; if(I.w) logWeight(todayISO(), I.w);
+  save(); fertigHeute();
+}
 function renderSetup(){
+  if(!S.setup.gym) return einstieg();
   const c = S.calc, st = S.setup.step||0;
   const R = calcAll(), m = macroCalc(R.intake);
   const inp=(id,lab,val,step,extra)=>`<div class="fld"><label for="su_${id}">${esc(lab)}</label>
@@ -1858,7 +1878,7 @@ function renderHome(){
       <span class="sv" style="color:${st7>=5000?'var(--good)':'var(--muted)'}">${fmt(st7)} ${esc(t('steps_unit'))}</span></div>
       <div class="note" style="margin-top:2px">${esc(t('steps_basis').replace('{n}', stepsDays(7)))}</div>
       <div class="note" style="margin-top:4px">${esc(t(st7>=5000?'steps_af_hi':'steps_af_lo'))}</div>`
-    : `<div class="note" style="margin-top:6px">${esc(t('steps_hint'))}</div>`}
+    : `<div class="note" style="margin-top:6px">${esc(S.calc.gender==='f'?['Trag deine Schritte ein. So siehst du, wie viel du an einem Tag schon leistest.','Add your steps to see how much you already do in a day.','Anota tus pasos y verás cuánto haces ya en un día.'][RA.L()]:t('steps_hint'))}</div>`}
   </div>`;
   // Adhärenz-Checkliste
   const ck = checkState(), done = checkDone(), total = 7;
@@ -2373,9 +2393,10 @@ function renderCalc(){
   if(R.afMode==='af'){
     const cur = afRowFor(R.afPick);
     h += `<div class="note" style="margin:0 0 10px">${esc(t('af_intro'))}</div>`;
+    if(c.gender==='f'){ h = h.slice(0, h.lastIndexOf('<div class="note"')) + `<p style="margin:0 0 12px">${esc(t('mama_tag'))}</p>` + MAMA.wahl(c.mama, a=>`onclick="S.calc.mama='${a.k}';S.calc.af=${a.af};save();renderCalc()"`) + `<details class="acc"><summary>${esc(t('mama_genau'))}</summary><div class="accbody"><div class="note" style="margin:0 0 10px">${esc(t('af_intro'))}</div>`; }
     AF_ROWS.forEach(r=>{
       const on = r===cur;
-      h += `<div class="card" style="margin:0 0 8px;padding:10px 12px;cursor:pointer;${on?'border-color:var(--accent)':''}" onclick="S.calc.af=${r.v};save();renderCalc()">
+      h += `<div class="card" style="margin:0 0 8px;padding:10px 12px;cursor:pointer;${on?'border-color:var(--accent)':''}" onclick="S.calc.af=${r.v};delete S.calc.mama;save();renderCalc()">
         <div style="display:flex;gap:10px;align-items:baseline">
           <div style="font-weight:700;font-variant-numeric:tabular-nums;min-width:62px;color:${on?'var(--accent)':'inherit'}">${r.lo===r.hi?fmt(r.lo,1):fmt(r.lo,1)+'–'+fmt(r.hi,1)}</div>
           <div style="flex:1;min-width:0"><div style="font-weight:${on?'650':'500'}">${esc(t(r.k))}</div>
@@ -2388,6 +2409,7 @@ function renderCalc(){
         <input type="range" tabindex="-1" min="${cur.lo}" max="${cur.hi}" step="0.05" value="${R.afPick}" oninput="document.getElementById('afn').value=this.value" onchange="setCalcNum('af',this.value)">
         <div class="numwrap sldnum"><input type="number" id="afn" inputmode="decimal" min="${cur.lo}" max="${cur.hi}" step="0.05" value="${(+R.afPick).toFixed(2)}" onchange="setCalcNum('af',this.value)"></div></div>`;
     }
+    if(c.gender==='f') h += '</div></details>';
     h += `<div class="statline" style="margin-top:8px"><span class="sl">${esc(t('af_used'))}</span><span class="sv">${fmt(R.afPick,2)}</span></div>
       <div class="note" style="margin-top:8px">${esc(t('af_note'))}</div>`;
   } else {
@@ -3809,7 +3831,7 @@ function renderTabs(){
   if(RA.cami()){   /* oben fünf feste Ziele, darunter nur bei Bedarf eine kleine Auswahl */
     const f=S.foodTab, ziel=activeTab==='food'?({myday:['essen','myday'],log:['essen','myday'],recipes:['rezepte',''],shop:['einkauf','']}[f]||['essen','calc']):({train:['training','train'],hw:['training','hw'],calc:['essen','calc'],home:['ich','home'],meas:['ich','meas'],wissen:['ich','wissen']}[activeTab]||['ich','konto']);
     z.className='oben'; z.innerHTML=RA.oben(b,...ziel);
-    const g=ziel[1]==='myday'?[['essen','myday',t('food_myday')],['essen','log',t('food_log')]]:ziel[1]==='calc'?[['essen','calc',t('tab_calc')],['essen','top',t('food_top')],['essen','db',t('food_db')]]:ziel[1]==='konto'?[['ich','konto',t('u_konto')],['ich','pakete',t('u_pakete')],['anpassen','health','Apple Health'],['kundin','',MEHR.ich[2][1+RA.L()]]]:[];
+    const g=einrichten()?[]:ziel[1]==='myday'?[['essen','myday',t('food_myday')],['essen','log',t('food_log')]]:ziel[1]==='calc'?[['essen','calc',t('tab_calc')],['essen','top',t('food_top')],['essen','db',t('food_db')]]:ziel[1]==='home'?[['ich','home',t('u_home')],['inicio','pruebas',['Meine Tests','My tests','Mis pruebas'][RA.L()]]]:ziel[1]==='konto'?[['ich','konto',t('u_konto')],['ich','pakete',t('u_pakete')],['anpassen','health','Apple Health'],['kundin','',MEHR.ich[2][1+RA.L()]]]:[];
     const an=activeTab==='food'?f:activeTab;
     z2.innerHTML=g.map(x=>`<button type="button" aria-pressed="${x[1]===an}" data-geh="${x[0]}" data-u="${x[1]}">${esc(x[2])}</button>`).join('');
     return;

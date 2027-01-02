@@ -36,7 +36,7 @@ const inZ=/\/zentrale\//.test(location.pathname),inC=/\/camifit\//.test(location
 const look=z=>z&&z.lk?z.look||'glut':'cami',setzLook=z=>{const l=look(z);document.documentElement.dataset.look=l;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=l=='cami'?'#EFE8DD':'#04070b';return l};
 {let z=null;try{z=JSON.parse(localStorage.getItem('zentrale2')||'null')}catch{}setzLook(inC?null:z)}
 const cami=()=>document.documentElement.dataset.look=='cami';
-const CF=['community','kurse','core','pdf','nutri','rezepte','einkauf','kundin','verwaltung','pakete'];
+const CF=['community','kurse','core','pdf','nutri','rezepte','einkauf','kundin','verwaltung','pakete','inicio'];
 // Ziel → Seite. Zentrale: heute, planen, eintragen. App: training, essen, ich.
 const geh=(b,u='')=>{const c=CF.includes(b),z=['heute','planen','eintragen','anpassen'].includes(b);
  if(nativ&&c&&inZ)return post({t:'geh',b:'training',u:'cf_'+b+(u?'.'+u:'')});

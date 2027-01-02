@@ -13,7 +13,7 @@ const att=e=>{for(const a of['aria-label','placeholder','title'])if(e.hasAttribu
 const fest=n=>n.parentElement?.closest('[translate=no],textarea,script,style,pre'),fertig=new WeakSet;
 const lauf=n=>{if(n.nodeType==3){if(fertig.has(n)||fest(n))return;fertig.add(n);const v=tr(n.data);if(v!=n.data)n.data=v;return}if(n.nodeType!=1)return;if(n.closest('[translate=no]'))return;att(n);n.querySelectorAll('[aria-label],[placeholder],[title]').forEach(e=>e.closest('[translate=no]')||att(e));const w=document.createTreeWalker(n,4);let t;while(t=w.nextNode())lauf(t)};
 window.UEZ={dazu,fehlt,LC};window.TR=s=>tr(s);
-document.addEventListener('DOMContentLoaded',()=>{new MutationObserver(L=>{if(RA.L())for(const m of L)for(const n of m.addedNodes)if(n.isConnected)lauf(n)}).observe(document.body,{childList:true,subtree:true})});
+{new MutationObserver(L=>{if(RA.L())for(const m of L)for(const n of m.addedNodes)if(n.isConnected)lauf(n)}).observe(document.documentElement,{childList:true,subtree:true})}   // ab sofort, nicht erst wenn alles geladen ist
 dazu(`
 Rückgängig machen¦Undo¦Deshacer
 Bereiche¦Sections¦Secciones
@@ -102,6 +102,8 @@ Dein Trinkziel ist erreicht.¦You reached your water goal.¦Lograste tu meta de 
 Weiter im CORE-Plan¦Continue your CORE plan¦Sigue tu plan CORE
 ~(.+), Woche (\\d+)¦$1, week $2¦$1, semana $2
 ~([\\d:]+) Min\\.¦$1 min¦$1 min
+Wenig Zeit?¦Short on time?¦¿Poco tiempo?
+10-Minuten-Routinen¦10-minute routines¦Rutinas de 10 minutos
 Gym heute¦Gym today¦Gym hoy
 Plan wählen¦Choose a plan¦Elige un plan
 Nächste Live-Klasse¦Next live class¦Próxima clase en vivo
@@ -112,6 +114,8 @@ Community¦Community¦Comunidad
 Alles gelesen¦All read¦Todo leído
 Essen¦Food¦Comida
 Ideen für heute¦Ideas for today¦Ideas para hoy
+Deine Tests¦Your tests¦Tus pruebas
+~(\\d+) von 3 gemacht¦$1 of 3 done¦$1 de 3 hechas
 Deine Werte¦Your numbers¦Tus datos
 ~Tagesstand (\\d+) Prozent¦Daily progress $1 percent¦Avance del día $1 por ciento
 Tagesstand¦Today¦Tu día
