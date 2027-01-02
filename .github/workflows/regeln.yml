@@ -19,7 +19,7 @@ jobs:
       - run: |
           mkdir -p /tmp/p && cd /tmp/p && npm init -y >/dev/null && npm i --no-fund --no-audit firebase@10.14.1 @firebase/rules-unit-testing@3.0.4 firebase-tools@13.29.1 | tail -2
           cd $GITHUB_WORKSPACE
-          sed "s#'./fb.js'#'firebase/firestore'#" oeko/live.js > server/live.mjs; sed "s#'../oeko/live.js'#'./live.mjs'#;s#'server/firestore.rules'#process.env.REG#" server/test.js > server/t.mjs
+          sed "s#'./fb2.js'#'firebase/firestore'#" oeko/live.js > server/live.mjs; sed "s#'../oeko/live.js'#'./live.mjs'#;s#'server/firestore.rules'#process.env.REG#" server/test.js > server/t.mjs
           cp server/*.mjs /tmp/p/
           echo '{"firestore":{"rules":"server/firestore.rules"},"emulators":{"firestore":{"port":8080},"ui":{"enabled":false}}}' > firebase.json
           REG=$PWD/server/firestore.rules /tmp/p/node_modules/.bin/firebase emulators:exec --only firestore --project demo-cami "node /tmp/p/t.mjs"

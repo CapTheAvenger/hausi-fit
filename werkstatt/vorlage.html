@@ -484,7 +484,7 @@ const auf=()=>{const m=$('m');[...m.children].forEach((e,i)=>e.style.setProperty
 draw();if(!ausAdr())auf();requestAnimationFrame(lauf);ruhig.addEventListener('change',()=>requestAnimationFrame(lauf));
 }</script>
 <script type="module">
-import{start,onAuthStateChanged,doc,getDoc,setDoc}from'../oeko/fb.js';import{live}from'../oeko/live.js';
+import{start,onAuthStateChanged,doc,getDoc,setDoc}from'../oeko/fb2.js';import{live}from'../oeko/live.js?v=__O__';
 const{auth,db}=start(__CFG__),ref=(u,k)=>doc(db,'users',u,'app',k);
 window.FB={save:(u,json,ts)=>setDoc(ref(u,'zentrale'),{json,ts,v:1}),load:async(u,k)=>{const s=await getDoc(ref(u,k));return s.exists()?s.data():null}};
 const L=live(db,true);onAuthStateChanged(auth,u=>{window.onUser(u);L.start(u,window.meinName())});

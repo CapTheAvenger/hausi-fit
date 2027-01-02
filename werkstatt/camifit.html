@@ -350,6 +350,6 @@ const adr=()=>{const[b,u]=location.hash.slice(1).split('-');if(['verwaltung','pa
 }
 </script>
 <script type="module">
-import{start,onAuthStateChanged}from'../oeko/fb.js';import{live}from'../oeko/live.js';
+import{start,onAuthStateChanged}from'../oeko/fb2.js';import{live}from'../oeko/live.js?v=__O__';
 const{auth,db}=start(__CFG__),L=live(db,true);onAuthStateChanged(auth,u=>{let n='';try{n=JSON.parse(localStorage.getItem('hausifit_v1')||'{}').name||''}catch{}L.start(u,n)});
 </script></body></html>

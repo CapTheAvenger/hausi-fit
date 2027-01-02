@@ -1,7 +1,7 @@
 /* Echte Personen: Rollen, Pakete, Chats, Pläne, Termine. Daten liegen in Firestore, wer was darf entscheiden die Regeln auf dem Server (server/firestore.rules).
    Ablage im Gerät: cfrolle = eigene Rechte für alle Seiten (RA.recht), cfgel = bis wann welcher Raum gelesen ist.
    Antwortet der Server nicht oder kennt er die Regeln noch nicht, bleibt alles wie in der Testfassung. */
-import{doc,collection,getDoc,setDoc,updateDoc,deleteDoc,addDoc,onSnapshot,query,orderBy,limitToLast,serverTimestamp}from'./fb.js';
+import{doc,collection,getDoc,setDoc,updateDoc,deleteDoc,addDoc,onSnapshot,query,orderBy,limitToLast,serverTimestamp}from'./fb2.js';
 export function live(db,tief=false){
  const W=window,lies=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}},leg=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
  let u=null,mail='',haupt=[],fein={},R=null,angelegt=false;
@@ -25,7 +25,8 @@ export function live(db,tief=false){
  const anlegen=async n=>{if(angelegt)return;angelegt=true;const x={name:n,mail,paket:'nueva',b:[],seit:serverTimestamp(),gesehen:serverTimestamp(),sp:W.SPRACHE||'es'};
   try{await setDoc(d('leute',u),{...x,rolle:'admin'})}catch{try{await setDoc(d('leute',u),{...x,rolle:'kundin'})}catch{}}};   // Admin lässt der Server nur beim Hauptkonto durch
  L.start=(user,name='')=>{if(user&&user.uid==u)return;leeren();angelegt=false;u=user?.uid||null;if(!u){leg('cfrolle',null);return}mail=user.email||'';const me=u,n=(name||user.displayName||mail.split('@')[0]||'?').slice(0,40);if((lies('cfrolle')||{}).u!=u)leg('cfrolle',null);
-  haupt.push(onSnapshot(d('leute',u),s=>{if(u!=me)return;if(!s.exists()){if(!s.metadata?.fromCache)anlegen(n);return}const neu=!L.an;L.ich=s.data({serverTimestamps:'estimate'});L.an=true;recht();abgleich();schluessel();
+  haupt.push(onSnapshot(d('leute',u),{includeMetadataChanges:true},s=>{if(u!=me||s.metadata?.hasPendingWrites)return;   // nur glauben, was der Server bestätigt hat
+   if(!s.exists()){if(!s.metadata?.fromCache)anlegen(n);return}const neu=!L.an;L.ich=s.data({serverTimestamps:'estimate'});L.an=true;recht();abgleich();schluessel();
    if(neu){if(Date.now()-ms(L.ich.gesehen)>36e5)updateDoc(d('leute',u),{gesehen:serverTimestamp(),sp:W.SPRACHE||'es'}).catch(()=>{});
     haupt.push(onSnapshot(d('plan',u),x=>{L.plan=x.exists()?x.data():null;recht();da({t:'meinplan'})},()=>{}),onSnapshot(d('akte',u),x=>{L.akte=x.exists()?x.data():null;recht();da({t:'meineakte'})},()=>{}));da({t:'an'})}},e=>{if(u==me){leeren();u=null;if(e?.code=='permission-denied')leg('cfrolle',null);da({t:'aus'})}}))};
  const heim=f=>f=='c_uno'?['uno',u]:f.startsWith('u:')?['uno',f.slice(2)]:['raum',f];

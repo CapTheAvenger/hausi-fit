@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#EFE8DD">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CamiFit4U">
 <title>CamiFit4U</title>
-<link rel="apple-touch-icon" href="../zentrale/icon.png"><link rel="icon" href="../zentrale/icon.png"><link rel="stylesheet" href="../oeko/schrift.css?v=07f9adb5"><script src="../oeko/rahmen.js?v=07f9adb5"></script><script src="../oeko/koppel.js?v=07f9adb5"></script><script src="../oeko/kurs.js?v=07f9adb5"></script><script src="../oeko/mama.js?v=07f9adb5"></script><script src="inhalt.js?v=07f9adb5"></script>
+<link rel="apple-touch-icon" href="../zentrale/icon.png"><link rel="icon" href="../zentrale/icon.png"><link rel="stylesheet" href="../oeko/schrift.css?v=ac2d4e7f"><script src="../oeko/rahmen.js?v=ac2d4e7f"></script><script src="../oeko/koppel.js?v=ac2d4e7f"></script><script src="../oeko/kurs.js?v=ac2d4e7f"></script><script src="../oeko/mama.js?v=ac2d4e7f"></script><script src="inhalt.js?v=ac2d4e7f"></script>
 <style>
 :root{color-scheme:light;--bg:#EFE8DD;--bg2:#E3D8C8;--pan:#FBF9F5;--ink:#2B2522;--dim:#5E5249;--a:#D4936A;--ad:#9A5630;--soft:#EFD3BE;--dark:#2F3A33;--dink:#EFE8DD;--line:#2b252226;--r:22px;--rs:14px;--d:'Abril Fatface',Georgia,serif;--b:Poppins,'Segoe UI',sans-serif;--ok:#2F6B4F;--bad:#A3392A}
 *{box-sizing:border-box;min-width:0}
@@ -211,7 +211,7 @@ function film(){const[c,i0]=weg.at(-1).v.split('|'),i=+i0,k=KURSE.find(x=>x[0]==
  return zur(KF.tit(l[0]))+`<p class="dim" style="margin-top:-8px">${_(KF.tit(c))}${l[1]?', '+fmt(l[1])+' min':''}</p>`+h+
  (w>=0&&i<4?card(h2('In dieser Woche|En esta semana|This week')+`<div>${WO[w][i].map(u=>li('<span class="av">'+ic('ent')+'</span>',u)).join('')}</div><p class="sm dim">${_(WARN)}</p>`):w>=0&&i==4?card(h2('Dein Test|Tu test|Your test')+`<p class="dim">${_('Sieh dir das Video an und beantworte danach die drei Fragen.|Mira el video y luego responde las tres preguntas.|Watch the video, then answer the three questions.')}</p>`+btn('Zum Test|Ir al test|Go to the test','test')):'')+
  `<div class="k2"><button class="btn ${done.has(key)?'':'s'}" data-a="hak" data-v="${E(key)}" aria-pressed="${done.has(key)}">${_(done.has(key)?'Geschafft|Lista|Done':'Als geschafft merken|Marcar como lista|Mark as done')}</button>${nx?btn('Nächste|Siguiente|Next','weiterf',c+'|'+(i+1)):btn('Zum Kurs|Al curso|To the course','zur','','s')}</div>`}
-const LADE=()=>new Promise((ok,no)=>{if(window.Hls)return ok();const s=document.createElement('script');s.src='../oeko/hls.js?v=07f9adb5';s.onload=ok;s.onerror=no;document.head.append(s)});
+const LADE=()=>new Promise((ok,no)=>{if(window.Hls)return ok();const s=document.createElement('script');s.src='../oeko/hls.js?v=ac2d4e7f';s.onload=ok;s.onerror=no;document.head.append(s)});
 const PO=je('pos',()=>({})),LAGER=window.VIDEOLAGER||'https://raw.githubusercontent.com/CapTheAvenger/hausi-fit/videos/';
 const blob=(x,t)=>URL.createObjectURL(new Blob([x],{type:t||''})),M3='application/vnd.apple.mpegurl';
 // Verzeichnis beider Qualitäten holen, Schlüssel einsetzen, Adressen vollständig machen. Der Player wählt je nach Netz.
@@ -476,6 +476,6 @@ const adr=()=>{const[b,u]=location.hash.slice(1).split('-');if(['verwaltung','pa
 }
 </script>
 <script type="module">
-import{start,onAuthStateChanged}from'../oeko/fb.js';import{live}from'../oeko/live.js';
+import{start,onAuthStateChanged}from'../oeko/fb2.js';import{live}from'../oeko/live.js?v=ac2d4e7f';
 const{auth,db}=start({apiKey: "AIzaSyDYhquqdbn5fV3kmyZUy9K0xZYmXmbZ8No",authDomain: "hausi-fit.firebaseapp.com",projectId: "hausi-fit",storageBucket: "hausi-fit.firebasestorage.app",messagingSenderId: "1035964548183",appId: "1:1035964548183:web:0f006faf79a759484e0f12"}),L=live(db,true);onAuthStateChanged(auth,u=>{let n='';try{n=JSON.parse(localStorage.getItem('hausifit_v1')||'{}').name||''}catch{}L.start(u,n)});
 </script></body></html>
