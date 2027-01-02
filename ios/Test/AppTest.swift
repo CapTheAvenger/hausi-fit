@@ -91,14 +91,14 @@ final class AppTest: XCTestCase {
     func test5Cami() {
         app.launchArguments = ["-healthGefragt", "YES"]; app.launch(); sleep(12); bild("t5-heute")
         tippeWeb("== 'Community'", "Community"); sleep(5); bild("t5-community")
-        notiz("Chats da: \(app.webViews.staticTexts["Motivation"].firstMatch.waitForExistence(timeout: 8))")
+        notiz("Chats da: \(app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Motivation'")).firstMatch.waitForExistence(timeout: 8))")
         tippeWeb("== 'Training'", "Training"); sleep(5); bild("t5-training")
         tippeWeb("== 'Kurse'", "Kurse"); sleep(4); bild("t5-kurse")
         tippeWeb("== 'Heute'", "Heute"); sleep(3); bild("t5-zurueck")
         tippeWeb("== 'Ich'", "Ich"); sleep(6); bild("t5-ich")
     }
     /// Sprache: Flagge oben, Spanisch wählen, gilt auch auf der zweiten Seite und im Einstellungsblatt.
-    func test5Sprache() {
+    func testX1Sprache() {
         app.launchArguments = ["-healthGefragt", "YES"]; app.launch(); sleep(12)
         tippeWeb("BEGINSWITH 'Sprache wählen'", "Flagge"); sleep(2); bild("t5-flaggen")
         tippeWeb("== 'Español'", "Español"); sleep(3); bild("t5-hoy")
@@ -108,7 +108,7 @@ final class AppTest: XCTestCase {
         tippeWeb("BEGINSWITH 'Elige tu idioma'", "Flagge zurück"); sleep(2); tippeWeb("== 'Deutsch'", "Deutsch"); sleep(2)
     }
     /// Neuer Einstieg: ohne Konto starten, Begrüßung, erste Fragen, alles überspringen, landet auf Heute.
-    func test5Einstieg() {
+    func testX2Einstieg() {
         app.launchArguments = ["-healthGefragt", "YES", "-abgemeldet", "YES"]; app.launch(); sleep(10)
         app.swipeUp(); sleep(1)
         tippeWeb("== 'Start without an account'", "Ohne Konto"); sleep(7); bild("t5-hola")
@@ -121,7 +121,7 @@ final class AppTest: XCTestCase {
     func test3Video() {
         app.launchArguments = ["-healthGefragt", "YES"]; app.launch(); sleep(12)
         app.open(URL(string: "hausifit://health/#health=VIDEO.TESTB11DTESTB11DTEST")!); sleep(8); bild("t3-kurse")
-        tippeWeb("BEGINSWITH 'Reconectar'", "Kurs Reconectar"); sleep(2)
+        app.swipeUp(); sleep(2); tippeWeb("BEGINSWITH 'Reconectar'", "Kurs Reconectar"); sleep(2)
         tippeWeb("BEGINSWITH 'Woche 1'", "Woche 1"); sleep(8); bild("t3-film")
         app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.32)).tap(); sleep(7); bild("t3-spielt")
     }
