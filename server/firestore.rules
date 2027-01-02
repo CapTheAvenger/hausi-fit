@@ -1,0 +1,69 @@
+rules_version = '2';
+// CamiFit4U: wer darf was. Quelle im Repo: server/firestore.rules, geprüft von server/test.js.
+// __CHEF__ wird erst in der Firebase-Konsole durch die Adresse des Hauptadmins ersetzt (Repo ist öffentlich).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function an() { return request.auth != null; }
+    function ich(u) { return an() && request.auth.uid == u; }
+    function chef() { return an() && request.auth.token.get('email', '') == '__CHEF__' && request.auth.token.get('email_verified', false) == true; }
+    function weg(u) { return /databases/$(database)/documents/leute/$(u); }
+    function da() { return an() && exists(weg(request.auth.uid)); }
+    function p() { return get(weg(request.auth.uid)).data; }
+    function admin() { return chef() || (da() && p().rolle == 'admin'); }
+    function team() { return chef() || (da() && p().rolle in ['admin', 'coach']); }
+    function hat(f) { return team() || (da() && f in p().b); }
+    function kurz(x, n) { return x is string && x.size() > 0 && x.size() <= n; }
+    function nurTeam(f) { return f == 'c_an' || (exists(/databases/$(database)/documents/raum/$(f)) && get(/databases/$(database)/documents/raum/$(f)).data.nur == true); }
+    function nachricht() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['uid', 'name', 'text', 't', 'team']) && d.uid == request.auth.uid && kurz(d.text, 2000) && d.t == request.time
+        && da() && d.name == p().name && d.team == team();
+    }
+
+    // Eigene Trainings- und Tagesdaten: nur die Person selbst
+    match /users/{u}/{rest=**} { allow read, write: if ich(u); }
+
+    // Personen, Rollen, Pakete
+    match /leute/{u} {
+      allow get: if ich(u) || team();
+      allow list: if team();
+      allow create: if ich(u)
+        && request.resource.data.keys().hasOnly(['name', 'mail', 'rolle', 'paket', 'b', 'seit', 'gesehen', 'sp'])
+        && kurz(request.resource.data.name, 40) && request.resource.data.mail == request.auth.token.get('email', '')
+        && (chef() || (request.resource.data.rolle == 'kundin' && request.resource.data.paket == 'nueva' && request.resource.data.b == []));
+      allow update: if admin()
+        || (team() && resource.data.rolle == 'kundin' && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['rolle', 'mail']))
+        || (ich(u) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'gesehen', 'sp', 'wunsch']) && kurz(request.resource.data.name, 40)
+            && (!('wunsch' in request.resource.data) || request.resource.data.wunsch in ['', 'core', 'hipo', 'uno', 'todo', 'gym']));
+      allow delete: if admin() && !ich(u);
+    }
+
+    // Chaträume. Wer hinein darf, steht bei der Person unter b.
+    match /raum/{f} {
+      allow read: if an();
+      allow write: if team();
+      match /msg/{m} {
+        allow read: if hat(f);
+        allow create: if nachricht() && (team() || (hat(f) && !nurTeam(f)));
+        allow delete: if team() || (an() && resource.data.uid == request.auth.uid);
+      }
+    }
+    match /uno/{u}/msg/{m} {
+      allow read: if team() || (ich(u) && hat('c_uno'));
+      allow create: if nachricht() && (team() || (ich(u) && hat('c_uno')));
+      allow delete: if team() || (an() && resource.data.uid == request.auth.uid);
+    }
+
+    // Gesundheitsangaben: schreibt nur die Person selbst und nur mit Einwilligung, liest zusätzlich das Team
+    match /akte/{u} {
+      allow read: if ich(u) || team();
+      allow create, update: if ich(u) && request.resource.data.einw is number && request.resource.data.einw > 0
+        && request.resource.data.keys().hasOnly(['einw', 'sig', 'ini', 'form', 't']);
+      allow delete: if ich(u) || admin();
+    }
+    match /plan/{u} { allow read: if ich(u) || team(); allow write: if team(); }
+    match /termin/{t} { allow read: if an(); allow write: if team(); }
+    // Schlüssel für Videos und Rezepte
+    match /geheim/{k} { allow get: if hat('e_ku'); allow write: if team(); }
+  }
+}
