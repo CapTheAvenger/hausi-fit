@@ -36,9 +36,15 @@ const inZ=/\/zentrale\//.test(location.pathname),inC=/\/camifit\//.test(location
 const look=z=>z&&z.lk?z.look||'glut':'cami',setzLook=z=>{const l=look(z);document.documentElement.dataset.look=l;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=l=='cami'?'#EFE8DD':'#04070b';return l};
 {let z=null;try{z=JSON.parse(localStorage.getItem('zentrale2')||'null')}catch{}setzLook(inC?null:z)}
 const cami=()=>document.documentElement.dataset.look=='cami';
+// Rechte des angemeldeten Kontos (schreibt oeko/live.js). Ohne Eintrag ist es die Testfassung: alles offen.
+const js=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}},recht=()=>{const r=js('cfrolle');if(!r)return null;const b=localStorage.getItem('hausifit_basis');return b&&b!=r.u?null:r};
+// Beschwerden aus Einstieg und Tests als kurze Kennung. Solange Cami genau diese nicht freigegeben hat, bleibt das Training zu.
+const beschw=A=>[...(A?.sym||[]).slice().sort(),A?.dia?.spalt===0&&'d',A?.tos?.druck===0&&'p',A?.tos?.urin===0&&'u'].filter(x=>x!==false&&x!=null).join(',');
+const wartet=()=>{const r=recht();if(!r||r.r!='kundin')return false;const s=beschw(js('camifit1')?.ini?.[r.u])||r.sig||'';return!!s&&s!==r.ok};
+const hatR=f=>{const r=recht();return!r||r.r!='kundin'||r.b.includes(f)};
 const CF=['community','kurse','core','pdf','nutri','rezepte','einkauf','kundin','verwaltung','pakete','inicio'];
 // Ziel → Seite. Zentrale: heute, planen, eintragen. App: training, essen, ich.
-const geh=(b,u='')=>{const c=CF.includes(b),z=['heute','planen','eintragen','anpassen'].includes(b);
+const geh=(b,u='')=>{if(b=='training'&&!u&&!hatR('p_gym'))b=hatR('p_ca')?'core':'kurse';if(b=='essen'&&!u&&!hatR('e_ta'))b='rezepte';const c=CF.includes(b),z=['heute','planen','eintragen','anpassen'].includes(b);
  if(nativ&&c&&inZ)return post({t:'geh',b:'training',u:'cf_'+b+(u?'.'+u:'')});
  if(nativ&&!(c||inC&&!z)){post({t:'geh',b,u});if(inC)setTimeout(()=>location.replace('../index.html#training'),400);return} // Trainingsseite schon im Hintergrund laden
  if((c?inC:z?inZ:!inZ&&!inC)&&window.zeige)return window.zeige(b,u);
@@ -50,7 +56,8 @@ const OB={heute:[['heute','','Überblick','Overview','Resumen','heute'],['planen
  community:[['community','chat','Chats','Chats','Chats','com'],['community','cal','Live','Live','En vivo','planen'],['community','uno','1:1 Cami','1:1 Cami','1:1 Cami','ich'],['community','an','News','News','Anuncios','mega']],
  essen:[['essen','myday','Mein Tag','My day','Mi día','essen'],['rezepte','','Rezepte','Recipes','Recetas','topf'],['nutri','','Kurs','Course','Curso','play'],['einkauf','','Einkauf','Shopping','Mercado','korb'],['essen','calc','Rechner','Calories','Calorías','rechner']],
  ich:[['ich','home','Check','Check','Chequeo','ja'],['ich','meas','Messen','Measure','Medidas','linie'],['ich','wissen','Wissen','Guide','Guía','buch'],['verwaltung','','Verwalten','Manage','Admin','zahnrad'],['ich','konto','Konto','Account','Cuenta','ich']]};
-const oben=(a,b,u='')=>OB[a].map(([z,y,de,en,es,i])=>`<button type="button" data-geh="${z}" data-u="${y}" aria-pressed="${z==b&&y==u}">${ic(i,22)}<span>${[de,en,es][L()]}</span></button>`).join('')+flagge();
+const NUR={'training.train':'p_gym','training.hw':'p_hw','core.':'p_ca','community.uno':'c_uno','essen.myday':'e_ta','essen.calc':'e_ca','einkauf.':'e_ei','ich.wissen':'y_wi','verwaltung.':'-'};
+const oben=(a,b,u='')=>OB[a].filter(([z,y])=>hatR(NUR[z+'.'+y]||'')||!NUR[z+'.'+y]).map(([z,y,de,en,es,i])=>`<button type="button" data-geh="${z}" data-u="${y}" aria-pressed="${z==b&&y==u}">${ic(i,22)}<span>${[de,en,es][L()]}</span></button>`).join('')+flagge();
 document.addEventListener('click',e=>{const g=e.target.closest('[data-geh]');if(g){e.preventDefault();geh(g.dataset.geh,g.dataset.u||'')}if(nativ&&e.target.closest('button,summary,input[type=checkbox]'))post({t:'tipp'})},true);
 // Nach dem Öffnen kennt die Webansicht die Ränder des iPhones (Statuszeile, Strich unten) manchmal noch nicht. Dann gelten die zuletzt gemessenen.
 if(nativ){const R=document.documentElement,P=document.createElement('i');P.style.cssText='position:fixed;visibility:hidden;pointer-events:none;width:0;height:0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)';
@@ -59,5 +66,5 @@ if(nativ){const R=document.documentElement,P=document.createElement('i');P.style
   if(!m||!m[0])m=screen.height>=812?[59,34]:[20,0];R.style.setProperty('--st',m[0]+'px');R.style.setProperty('--sb',m[1]+'px')};
  rand();document.addEventListener('DOMContentLoaded',()=>{document.body.append(P);rand();for(const t of[300,1000,3000])setTimeout(rand,t)});addEventListener('resize',rand);document.addEventListener('visibilitychange',rand)}
 if(nativ){document.documentElement.classList.add('nativ');const pruef=()=>{const auf=cami()||!!document.querySelector('dialog[open],.modal.open,#login.open');if(auf!=pruef.v){pruef.v=auf;post({t:'leiste',an:!auf})}};document.addEventListener('DOMContentLoaded',()=>{new MutationObserver(pruef).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open','class']});new MutationObserver(pruef).observe(document.documentElement,{attributes:true,attributeFilter:['data-look']});pruef()})}
-window.RA={sp,sprache,flagge,wahl,sprText:()=>WT[L()],look,setzLook,cami,nativ,ic,geh,leiste,oben,post,N,L};
+window.RA={recht,beschw,wartet,hatR,sp,sprache,flagge,wahl,sprText:()=>WT[L()],look,setzLook,cami,nativ,ic,geh,leiste,oben,post,N,L};
 })();

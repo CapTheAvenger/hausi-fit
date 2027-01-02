@@ -202,6 +202,11 @@ Messung eintragen¦Add measurement¦Anotar medición
 ~(.+): ([\\d.,]+) ?(.*), Wert eingeben¦$1: $2 $3, enter value¦$1: $2 $3, escribir valor
 ~(.+): Ziel geschafft¦$1: goal reached¦$1: meta lograda
 Gehört zu einem Paket, das du noch nicht gebucht hast.¦Part of a plan you don't have yet.¦Hace parte de un plan que aún no tienes.
+Dein Start mit Cami¦Your start with Cami¦Tu inicio con Cami
+Finde, was zu dir passt¦Find what suits you¦Encuentra lo que va contigo
+Zuerst schaut Cami drauf¦Cami takes a look first¦Primero lo revisa Cami
+CORE-Plan¦CORE plan¦Plan CORE
+Dein Training öffnet sich, sobald sie es freigibt¦Your training opens once she approves it¦Tu entreno se abre cuando ella lo apruebe
 Pakete ansehen¦See plans¦Ver planes
 ~(.+) bis (.+)¦$1 to $2¦$1 a $2
 Alle Ziele¦All goals¦Todas las metas

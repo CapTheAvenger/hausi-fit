@@ -262,9 +262,9 @@ details.acc .accbody{padding:0 14px 12px}
 .pickchip.must{background:#b8860b;border-color:#e2a400;color:#fff}
 .mdetrow td{background:var(--surface2);font-size:12px;padding:8px 10px}
 </style>
-<link rel="stylesheet" href="oeko/schrift.css"><link rel="stylesheet" href="oeko/rahmen.css?v=c30706ed"><link rel="stylesheet" href="oeko/haut.css?v=c30706ed"><link rel="stylesheet" href="oeko/cami.css?v=c30706ed">
+<link rel="stylesheet" href="oeko/schrift.css"><link rel="stylesheet" href="oeko/rahmen.css?v=07f9adb5"><link rel="stylesheet" href="oeko/haut.css?v=07f9adb5"><link rel="stylesheet" href="oeko/cami.css?v=07f9adb5">
 <link rel="apple-touch-icon" href="zentrale/icon.png"><link rel="icon" href="zentrale/icon.png">
-<script src="oeko/rahmen.js?v=c30706ed"></script><script src="oeko/koppel.js?v=c30706ed"></script><script src="oeko/pakete.js?v=c30706ed"></script><script src="oeko/mama.js?v=c30706ed"></script><script src="oeko/koerper.js?v=c30706ed"></script>
+<script src="oeko/rahmen.js?v=07f9adb5"></script><script src="oeko/koppel.js?v=07f9adb5"></script><script src="oeko/pakete.js?v=07f9adb5"></script><script src="oeko/mama.js?v=07f9adb5"></script><script src="oeko/koerper.js?v=07f9adb5"></script>
 </head>
 <body>
 <header class="app">
@@ -1737,6 +1737,7 @@ function setupGoal(kind){
 function fertigHeute(){ zieleRaus(true); RA.post({t:'angemeldet',neu:false}); RA.geh('heute'); }
 /* Einstieg für Mamas liegt in camifit/#inicio. Hier kommt nur an, was der Rechner braucht, sobald er fertig ist. */
 const AKT_MITTEL={a:32,h:163,w:65};
+function mamaTag(k){ const l=MAMA.liste(S.calc.mama), i=l.indexOf(k); if(i<0) l.push(k); else if(l.length>1) l.splice(i,1); S.calc.mama=l; S.calc.af=MAMA.af(l); save(); renderCalc(); }
 function einstieg(){
   const I=MAMA.ini(), da=cloudUser?bereit:S.guest, v=document.getElementById('v-home');
   v.innerHTML=`<div class="note" style="text-align:center;padding:60px 0">${esc(t('su_warte'))}</div>`;
@@ -1745,9 +1746,9 @@ function einstieg(){
   if(I.name && !S.name) S.name=I.name;
   if(I.fertig==='gym'){ S.setup={done:false,step:0,gym:1}; save(); return renderSetup(); }
   if(I.fertig==='demo'){ loadDemoData(); return; }
-  const a=MAMA.AKT.find(x=>x.k===I.akt), c=S.calc;
+  const a=MAMA.liste(I.akt), c=S.calc;
   c.gender='f'; c.age=I.a||AKT_MITTEL.a; c.height=I.h||AKT_MITTEL.h; c.weight=I.w||AKT_MITTEL.w; c.goal=c.weight;   /* Durchschnitt nie als Messung ablegen */ c.deficit=0;
-  if(a){ c.af=a.af; c.mama=a.k; } else c.af=1.45;
+  c.af=MAMA.af(a); if(a.length) c.mama=a;
   S.setup={done:true,step:4}; if(I.w) logWeight(todayISO(), I.w);
   save(); fertigHeute();
 }
@@ -2393,7 +2394,7 @@ function renderCalc(){
   if(R.afMode==='af'){
     const cur = afRowFor(R.afPick);
     h += `<div class="note" style="margin:0 0 10px">${esc(t('af_intro'))}</div>`;
-    if(c.gender==='f'){ h = h.slice(0, h.lastIndexOf('<div class="note"')) + `<p style="margin:0 0 12px">${esc(t('mama_tag'))}</p>` + MAMA.wahl(c.mama, a=>`onclick="S.calc.mama='${a.k}';S.calc.af=${a.af};save();renderCalc()"`) + `<details class="acc"><summary>${esc(t('mama_genau'))}</summary><div class="accbody"><div class="note" style="margin:0 0 10px">${esc(t('af_intro'))}</div>`; }
+    if(c.gender==='f'){ h = h.slice(0, h.lastIndexOf('<div class="note"')) + `<p style="margin:0 0 12px">${esc(t('mama_tag'))}</p>` + MAMA.wahl(c.mama, a=>`onclick="mamaTag('${a.k}')"`) + `<details class="acc"><summary>${esc(t('mama_genau'))}</summary><div class="accbody"><div class="note" style="margin:0 0 10px">${esc(t('af_intro'))}</div>`; }
     AF_ROWS.forEach(r=>{
       const on = r===cur;
       h += `<div class="card" style="margin:0 0 8px;padding:10px 12px;cursor:pointer;${on?'border-color:var(--accent)':''}" onclick="S.calc.af=${r.v};delete S.calc.mama;save();renderCalc()">
@@ -3831,7 +3832,7 @@ function renderTabs(){
   if(RA.cami()){   /* oben fünf feste Ziele, darunter nur bei Bedarf eine kleine Auswahl */
     const f=S.foodTab, ziel=activeTab==='food'?({myday:['essen','myday'],log:['essen','myday'],recipes:['rezepte',''],shop:['einkauf','']}[f]||['essen','calc']):({train:['training','train'],hw:['training','hw'],calc:['essen','calc'],home:['ich','home'],meas:['ich','meas'],wissen:['ich','wissen']}[activeTab]||['ich','konto']);
     z.className='oben'; z.innerHTML=RA.oben(b,...ziel);
-    const g=einrichten()?[]:ziel[1]==='myday'?[['essen','myday',t('food_myday')],['essen','log',t('food_log')]]:ziel[1]==='calc'?[['essen','calc',t('tab_calc')],['essen','top',t('food_top')],['essen','db',t('food_db')]]:ziel[1]==='home'?[['ich','home',t('u_home')],['inicio','pruebas',['Meine Tests','My tests','Mis pruebas'][RA.L()]]]:ziel[1]==='konto'?[['ich','konto',t('u_konto')],['ich','pakete',t('u_pakete')],['anpassen','health','Apple Health'],['kundin','',MEHR.ich[2][1+RA.L()]]]:[];
+    const g=einrichten()?[]:ziel[1]==='myday'?[['essen','myday',t('food_myday')],['essen','log',t('food_log')]]:ziel[1]==='calc'?[['essen','calc',t('tab_calc')],['essen','top',t('food_top')],['essen','db',t('food_db')]]:ziel[1]==='home'?[['ich','home',t('u_home')],['inicio','pruebas',['Meine Tests','My tests','Mis pruebas'][RA.L()]]]:ziel[1]==='konto'?[['ich','konto',t('u_konto')],...(RA.recht()?.r==='kundin'?[['kundin','',['Mein Paket','My plan','Mi plan'][RA.L()]],['anpassen','health','Apple Health']]:[['ich','pakete',t('u_pakete')],['anpassen','health','Apple Health'],['kundin','',MEHR.ich[2][1+RA.L()]]])]:[];
     const an=activeTab==='food'?f:activeTab;
     z2.innerHTML=g.map(x=>`<button type="button" aria-pressed="${x[1]===an}" data-geh="${x[0]}" data-u="${x[1]}">${esc(x[2])}</button>`).join('');
     return;
@@ -3856,7 +3857,7 @@ function showTab(id){
   const v=document.getElementById('v-'+(SICHT[id]||id));
   document.querySelectorAll('.view').forEach(x=>x.classList.remove('active')); v.classList.add('active');
   renderTabs();
-  const f=jetzt()[2];
+  const f=jetzt()[2]||(id==='train'&&!PK.an('k_plan',S.pk)&&RA.recht()?'k_plan':null); if(id==='pakete'&&RA.recht()?.r==='kundin') return RA.geh('pakete');
   if(!einrichten() && f && !PK.an(f,S.pk)) v.innerHTML=schloss(f);
   else if(id==='home') renderHome();
   else if(id==='train') renderTrain();
@@ -3880,6 +3881,8 @@ window.zeige=(b,u)=>{
 const APPNAME=()=>RA.cami()?'CamiFit4U':'Hausi Fit';
 /* Neue Bereiche der gemeinsamen App, [Ziel, de, en, es] */
 const MEHR={training:[['kurse','Kurse','Courses','Cursos'],['core','CORE-Plan','CORE plan','Plan CORE'],['pdf','PDF-Pläne','PDF plans','Planes en PDF']],essen:[['nutri','Camilas Kurs','Camila’s course','Curso de Camila']],ich:[['planen','Ziele und Kalender','Goals and calendar','Metas y calendario'],['verwaltung','Verwaltung','Admin','Administración'],['kundin','Als Kundin ansehen','View as client','Ver como clienta']]};
+window.meinName=()=>S.name||'';
+window.liveDa=x=>{ if(x.t!=='recht'||einrichten()) return; const f=document.activeElement; if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)) return; showTab(activeTab); };
 let nachLogin=false; try{ if(sessionStorage.getItem('nachLogin')){ nachLogin=true; sessionStorage.removeItem('nachLogin'); } }catch(e){}
 function ausAdresse(h){ const m=(typeof h==='string'?h:location.hash).match(/^#(training|essen|ich|anmelden)(?:-(\w+))?$/); if(m) window.zeige(m[1],m[2]); return !!m; }
 window.addEventListener('hashchange',ausAdresse);
@@ -3892,7 +3895,8 @@ function renderAll(){
 }
 /* ---- Pakete ---- */
 const PN=x=>x.n[S.lang]||x.n.de;
-const schloss=f=>`<div class="card schloss">${RA.ic('schloss',44)}<h2 style="margin:0">${esc(PN(PK.F.find(x=>x.id===f)))}</h2><div class="note" style="max-width:34ch">${esc(t('zu_text'))}</div><button class="btn" onclick="kaufBox('${f}')">${esc(t('zu_btn'))}</button></div>`;
+const schloss=f=>{ const R=RA.recht(); if(R&&R.r==='kundin'){ const w=RA.wartet()&&R.b.some(x=>x==='p_gym'||x==='p_hw'), T3=a=>esc(a[RA.L()]); return `<div class="card schloss">${RA.ic(w?'uhr':'schloss',44)}<h2 style="margin:0">${w?T3(['Zuerst schaut Cami drauf','Cami takes a look first','Primero lo revisa Cami']):esc(PN(PK.F.find(x=>x.id===f)))}</h2><div class="note" style="max-width:34ch">${w?T3(['Du hast Beschwerden angegeben. Dein Training öffnet sich, sobald Cami es freigibt.','You told us about symptoms. Your training opens once Cami approves it.','Nos contaste que tienes molestias. Tu entreno se abre cuando Cami lo apruebe.']):esc(t('zu_text'))}</div><button class="btn" onclick="${w?"RA.geh('inicio','pruebas')":"RA.geh('pakete')"}">${w?T3(['Meine Antworten','My answers','Mis respuestas']):esc(t('zu_btn'))}</button></div>`; } return schloss0(f); };
+const schloss0=f=>`<div class="card schloss">${RA.ic('schloss',44)}<h2 style="margin:0">${esc(PN(PK.F.find(x=>x.id===f)))}</h2><div class="note" style="max-width:34ch">${esc(t('zu_text'))}</div><button class="btn" onclick="kaufBox('${f}')">${esc(t('zu_btn'))}</button></div>`;
 const preis=p=>(window.PREISE&&window.PREISE[p.id])||p.preis;
 const hatP=p=>((S.pk||{}).kauf||[]).includes(p.id)||(window.KAEUFE||[]).includes(p.id);
 const angebot=p=>`<div class="pk"><span><b>${esc(PN(p))}</b><small>${esc(preis(p))} · ${esc(t(p.typ==='abo'?'pk_abo':'pk_einmal'))}</small></span><button class="btn ${hatP(p)?'':'sec'}" onclick="kaufen('${p.id}')">${esc(t(hatP(p)?'pk_ab':'pk_an'))}</button></div>`;
@@ -3947,6 +3951,7 @@ document.addEventListener('focusin', (e)=>{
 { const h=location.hash; renderAll(); ausAdresse(h); }
 </script>
 <script type="module">
+import { live } from './oeko/live.js';
 import { start, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, sendPasswordResetEmail, signOut, signInWithCredential, doc, getDoc, setDoc } from './oeko/fb.js';
 
 const firebaseConfig = {
@@ -3988,7 +3993,8 @@ try{
     signOut: () => signOut(auth),
   };
   if(!nativ) getRedirectResult(auth).catch(()=>{});
-  onAuthStateChanged(auth, (u) => { try{ window.onAuth(u); }catch(e){ console.error(e); } });
+  const L = live(db);
+  onAuthStateChanged(auth, async (u) => { try{ await window.onAuth(u); }catch(e){ console.error(e); } L.start(u, window.meinName()); });
 }catch(e){
   console.error('Firebase init failed', e);
   try{ window.onAuth(null); }catch(_){ }

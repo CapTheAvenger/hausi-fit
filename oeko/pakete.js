@@ -30,7 +30,9 @@ const P=[
  [B+'wissen','einmal','Wissen und Supplements','Knowledge','Guía y suplementos','2,99 €',['wissen','top']]
 ].map(([id,typ,de,en,es,preis,f])=>({id,typ,n:{de,en,es},preis,f}));
 const leer=()=>({m:'frei',aus:[],kauf:[]});
-const stand=(id,pk)=>{pk=pk||leer();const f=F.find(x=>x.id==id);if(!f)return'an';if((pk.aus||[]).includes(id))return'weg';if(pk.m!='verkauf'||f.gratis)return'an';
+// Mit Konto gilt das Paket, das Cami vergeben hat (RA.recht). Kacheln ohne Recht fallen weg, Bereiche zeigen ein Schloss.
+const REC={k_plan:'p_gym',p_:'p_gym',pause:'p_gym',hw:'p_hw',calc:'e_ca',k_kcal:'e_ca',k_mac:'e_ca',myday:'e_ta',log:'e_ta',top:'e_ta',db:'e_ta',recipes:'e_ku',shop:'e_ei',wissen:'y_wi'};
+const stand=(id,pk)=>{pk=pk||leer();const K=window.RA?.recht?.();if(K&&K.r=='kundin'){if((pk.aus||[]).includes(id))return'weg';const q=REC[id.startsWith('p_')?'p_':id];if(!q)return'an';if(!K.b.includes(q))return id.startsWith('k_')&&id!='k_plan'?'weg':'zu';return/^p_(gym|hw)$/.test(q)&&RA.wartet()?'zu':'an'}const f=F.find(x=>x.id==id);if(!f)return'an';if((pk.aus||[]).includes(id))return'weg';if(pk.m!='verkauf'||f.gratis)return'an';
  const k=new Set([...(pk.kauf||[]),...(window.KAEUFE||[])]);return P.some(p=>k.has(p.id)&&p.f.includes(id))?'an':'zu'};
 window.PK={F,P,G:{heute:['Heute','Today','Hoy'],training:['Training','Training','Entreno'],essen:['Essen','Food','Comida'],planen:['Planen','Plan','Plan'],ich:['Ich','Me','Yo']},leer,stand,an:(id,pk)=>stand(id,pk)=='an',passend:id=>P.filter(p=>p.f.includes(id)).sort((a,b)=>a.f.length-b.f.length)};
 })();

@@ -34,7 +34,7 @@ m=re.search(r'<script>(\{.*?\n\})</script>',o,re.S);open('/home/claude/hausi-fit
 import hashlib,glob;W='/home/claude/hausi-fit/'
 O=hashlib.sha1(b''.join(open(f,'rb').read() for f in sorted(glob.glob(W+'oeko/*.*')))).hexdigest()[:8]
 o=o.replace('__V__',hashlib.sha1((m.group(1)+O).encode()).hexdigest()[:8]).replace('__O__',O)
-cf=open(W+'werkstatt/camifit.html',encoding='utf8').read().replace('/*DATEN*/',open(W+'werkstatt/kurse.js',encoding='utf8').read()).replace('/*INICIO*/',open(W+'werkstatt/inicio.js',encoding='utf8').read()).replace('__O__',O);open(W+'camifit/index.html','w',encoding='utf8').write(cf)
+cf=open(W+'werkstatt/camifit.html',encoding='utf8').read().replace('/*DATEN*/',open(W+'werkstatt/kurse.js',encoding='utf8').read()).replace('/*INICIO*/',open(W+'werkstatt/inicio.js',encoding='utf8').read()).replace('/*LIVE*/',open(W+'werkstatt/live.js',encoding='utf8').read()).replace('__CFG__',re.sub(r'\s*\n\s*','',cfg)).replace('__O__',O);open(W+'camifit/index.html','w',encoding='utf8').write(cf)
 h=open(W+'index.html',encoding='utf8').read();h=re.sub(r'(oeko/[a-z]+\.(?:css|js)\?v=)(?:__O__|[0-9a-f]{8})',lambda k:k.group(1)+O,h);open(W+'index.html','w',encoding='utf8').write(h)
 open('/home/claude/hausi-fit/zentrale/index.html','w',encoding='utf8').write(o); print(len(o.encode()),len(m.group(1).encode()),[(k,[q[0] for q in v]) for k,v in spl.items()])
 # Symbol: ios/HausiFit/Assets.xcassets/AppIcon.appiconset/icon.png, verkleinert als zentrale/icon.png

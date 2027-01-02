@@ -17,8 +17,9 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - run: |
-          mkdir -p /tmp/p && cd /tmp/p && npm init -y >/dev/null && npm i --no-fund --no-audit firebase@10.14.1 @firebase/rules-unit-testing@3.0.4 esbuild@0.24.0 firebase-tools@13.29.1 | tail -2
+          mkdir -p /tmp/p && cd /tmp/p && npm init -y >/dev/null && npm i --no-fund --no-audit firebase@10.14.1 @firebase/rules-unit-testing@3.0.4 firebase-tools@13.29.1 | tail -2
           cd $GITHUB_WORKSPACE
-          NODE_PATH=/tmp/p/node_modules /tmp/p/node_modules/.bin/esbuild server/test.js --bundle --platform=node --format=esm --alias:./fb.js=firebase/firestore --external:firebase --external:firebase/* --external:@firebase/* --outfile=/tmp/p/test.mjs
+          sed "s#'./fb.js'#'firebase/firestore'#" oeko/live.js > server/live.mjs; sed "s#'../oeko/live.js'#'./live.mjs'#;s#'server/firestore.rules'#process.env.REG#" server/test.js > server/t.mjs
+          cp server/*.mjs /tmp/p/
           echo '{"firestore":{"rules":"server/firestore.rules"},"emulators":{"firestore":{"port":8080},"ui":{"enabled":false}}}' > firebase.json
-          /tmp/p/node_modules/.bin/firebase emulators:exec --only firestore --project demo-cami "node /tmp/p/test.mjs"
+          REG=$PWD/server/firestore.rules /tmp/p/node_modules/.bin/firebase emulators:exec --only firestore --project demo-cami "node /tmp/p/t.mjs"
