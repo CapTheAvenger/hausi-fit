@@ -91,6 +91,7 @@ final class AppTest: XCTestCase {
     func test5Cami() {
         app.launchArguments = ["-healthGefragt", "YES"]; app.launch(); sleep(12); bild("t5-heute")
         tippeWeb("== 'Community'", "Community"); sleep(5); bild("t5-community")
+        app.swipeUp(); sleep(1); bild("t5-wisch")
         notiz("Chats da: \(app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Motivation'")).firstMatch.waitForExistence(timeout: 8))")
         tippeWeb("== 'Training'", "Training"); sleep(5); bild("t5-training")
         tippeWeb("== 'Kurse'", "Kurse"); sleep(4); bild("t5-kurse")
@@ -121,7 +122,9 @@ final class AppTest: XCTestCase {
     func test3Video() {
         app.launchArguments = ["-healthGefragt", "YES"]; app.launch(); sleep(12)
         app.open(URL(string: "hausifit://health/#health=VIDEO.TESTB11DTESTB11DTEST")!); sleep(8); bild("t3-kurse")
-        app.swipeUp(); sleep(2); tippeWeb("BEGINSWITH 'Reconectar'", "Kurs Reconectar"); sleep(2)
+        app.swipeUp(); sleep(1); bild("t3-wisch1")
+        app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.62)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.25))); sleep(1); bild("t3-wisch2"); sleep(6); bild("t3-wisch3")
+        tippeWeb("CONTAINS 'Reconectar'", "Kurs Reconectar"); sleep(2)
         tippeWeb("BEGINSWITH 'Woche 1'", "Woche 1"); sleep(8); bild("t3-film")
         app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.32)).tap(); sleep(7); bild("t3-spielt")
     }
