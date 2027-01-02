@@ -16,7 +16,7 @@ const CF=['community','kurse','core','pdf','nutri','rezepte','einkauf','kundin',
 // Ziel → Seite. Zentrale: heute, planen, eintragen. App: training, essen, ich.
 const geh=(b,u='')=>{const c=CF.includes(b),z=['heute','planen','eintragen','anpassen'].includes(b);
  if(nativ&&c&&inZ)return post({t:'geh',b:'training',u:'cf_'+b+(u?'.'+u:'')});
- if(nativ&&!(c||inC&&!z))return post({t:'geh',b,u});
+ if(nativ&&!(c||inC&&!z)){post({t:'geh',b,u});if(inC)setTimeout(()=>location.replace('../index.html#training'),400);return} // Trainingsseite schon im Hintergrund laden
  if((c?inC:z?inZ:!inZ&&!inC)&&window.zeige)return window.zeige(b,u);
  const w=inZ||inC?'../':'',los=()=>location.href=w+(z?'zentrale/index.html':c?'camifit/index.html':'index.html')+'#'+b+(u?'-'+u:'');if(window.vorWechsel)Promise.race([window.vorWechsel(),new Promise(r=>setTimeout(r,1500))]).then(los,los);else los()};
 const leiste=an=>cami()?['heute','training','community','essen','ich'].map(k=>`<button type="button" data-geh="${k}" id="lb-${k}" ${an==k||k=='heute'&&an=='planen'?'aria-current="page"':''}>${ic(k=='community'?'com':k,24)}<span>${N[k][L()]}</span></button>`).join(''):['heute','training','plus','essen','planen'].map(k=>k=='plus'?`<button class="plus" type="button" data-geh="eintragen" id="quick" aria-label="${N.plus[L()]}">${ic('plus',26)}</button>`:`<button type="button" data-geh="${k}" id="lb-${k}" ${an==k?'aria-current="page"':''}>${ic(k)}<span>${N[k][L()]}</span></button>`).join('');

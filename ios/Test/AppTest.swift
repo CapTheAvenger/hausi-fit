@@ -95,7 +95,7 @@ final class AppTest: XCTestCase {
         tippeWeb("== 'Training'", "Training"); sleep(5); bild("t5-training")
         tippeWeb("== 'Kurse'", "Kurse"); sleep(4); bild("t5-kurse")
         tippeWeb("== 'Heute'", "Heute"); sleep(3); bild("t5-zurueck")
-        tippeWeb("== 'Ich'", "Ich"); sleep(4); bild("t5-ich")
+        tippeWeb("== 'Ich'", "Ich"); sleep(6); bild("t5-ich")
     }
     /// Videos: Probe-Code öffnet ein verschlüsseltes Testbild, der Player muss es wirklich abspielen.
     func test3Video() {

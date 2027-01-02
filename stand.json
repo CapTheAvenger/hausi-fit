@@ -1,11 +1,11 @@
 {
- "nr": 1798846482,
+ "nr": 1798848311,
  "bruecke": 1,
  "dateien": {
-  "index.html": "d3fd345e0021aef381f9268558f3a6a50ac360a7a5027f88f6590486a9daef16",
+  "index.html": "26438e48012994ea342d2181256618eb2c47ef2889b131b4b8853386a9a284d4",
   "camifit/camila-avatar.jpg": "f027e8471bf05e36ac2d58395d861247c113bb3076ad7e99aa841461c70717ee",
   "camifit/camila-hero.jpg": "d775fc52b595d8a2d8195fd4dab9d0764b7af66ad802ca4bd1813cb06bc50b3f",
-  "camifit/index.html": "2779e91591c532724fb4bf3464bc458aad5bd1a237302364c507cc746fa63b3b",
+  "camifit/index.html": "791bcbba8d498dc0b28311dfed3e3ad202cb51aff81d70c773fd6162cfef2d69",
   "camifit/inhalt.js": "4602bb590e114d4d4c82bdd8c26ba76a38772863727e1fdbf3bcff181daf3d98",
   "camifit/p/fo1.jpg": "4d5205212b214b2a14dc7bafb885753523475fdc901d6082b3669fc2e3bb4aa7",
   "camifit/p/fo2.jpg": "42e873421dc9b5be0e432c0b487473dd8128626c98a38612bbe0cb4944def9f2",
@@ -41,7 +41,7 @@
   "oeko/kurs.js": "58f71cd30f76cfbd8e6cf7896cd74103ab6e1b6350d7638ec8ea1c547150bfa0",
   "oeko/pakete.js": "3e05872eda1484871220f9a9a1f2ea41bb414d6522c26a7a965787651f33f1c1",
   "oeko/rahmen.css": "40ab4da074536923c8a517339c5d1e12a95c36e7474349c38638d8633d40eac0",
-  "oeko/rahmen.js": "9c6abda398a0ee0248b36e87894f9d880e7d8161d6be2f9e46cc94a38adf558f",
+  "oeko/rahmen.js": "c8802cc25da417380b517ba17612ddd4869f89355caa933e155c78b3d97616e6",
   "oeko/schrift.css": "b5b91f4c6b13a31f6894a6f75aa01bc9e38fc8e871023d0ec779932b54619c94",
   "oeko/schrift/OFL-AbrilFatface.txt": "4e65e75d5b12be85144934d41e8a1895c14600ff6f56467d46acf73440adf0e0",
   "oeko/schrift/OFL-Oxanium.txt": "fe17c0f2581d71b4e1ea7e636e7f4877c29223e11bb1dd1a871e8c3f2a86336b",
@@ -60,6 +60,6 @@
   "oeko/schrift/sa600.woff2": "46d5e23665df2d749b780bb62b6082feb6c9595f822c61fcc6d473478972b9e8",
   "zentrale/app.js": "86bd71735fc12468499b4b63160f8371c07ba0d103a102603a06f134c7ba8840",
   "zentrale/icon.png": "c3416c783df058fdb1bbf9598c6c993a962e68a9b3d8dd2ff5b7d72a33768ecf",
-  "zentrale/index.html": "8c1e5627dafb226425c7bfae1e2275bc2c2a985ce66caa288dc15a6d4e982fda"
+  "zentrale/index.html": "2c7a15ae5655135d3faca3ad0f64e4028f316e43711c9926eab2c7278c0091a1"
  }
 }
