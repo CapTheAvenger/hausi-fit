@@ -21,16 +21,16 @@ enum Erinnerungen {
         for t in 0..<6 {
             let tag = k.date(byAdding: .day, value: t, to: heute)!, wt = (k.component(.weekday, from: tag) + 5) % 7
             if an("training"), t == 0 ? (s.trainPlan && !s.trainDone) : s.tage.contains(wt) {
-                dazu("tr", t, zeit("training", 17 * 60), t == 0 && !s.training.isEmpty ? "Heute: \(s.training)" : "Heute steht Training an", "Deine Gewichte vom letzten Mal stehen bereit.", "training")
+                dazu("tr", t, zeit("training", 17 * 60), t == 0 && !s.training.isEmpty ? tx("Heute|Today|Hoy") + ": \(s.training)" : tx("Heute steht Training an|Training is due today|Hoy te toca entrenar"), tx("Deine Gewichte vom letzten Mal stehen bereit.|Your weights from last time are ready.|Tus pesos de la última vez están listos."), "training")
             }
             if an("wasser"), t > 0 || s.water < s.zwater {
-                for h in [10, 13, 16, 19] { dazu("wa", t, h * 60, "Zeit für ein Glas Wasser", t == 0 && s.water > 0 ? "Bis zum Ziel fehlen \((s.zwater - s.water).formatted(.number.precision(.fractionLength(0...2)))) Liter." : "Kleine Mengen über den Tag reichen.", "heute") }
+                for h in [10, 13, 16, 19] { dazu("wa", t, h * 60, tx("Zeit für ein Glas Wasser|Time for a glass of water|Hora de un vaso de agua"), t == 0 && s.water > 0 ? tx("Liter bis zum Ziel|Liters to your goal|Litros para tu meta") + ": " + (s.zwater - s.water).formatted(.number.precision(.fractionLength(0...2)).locale(ort)) : tx("Kleine Mengen über den Tag reichen.|Small amounts through the day are enough.|Bastan pequeñas cantidades durante el día."), "heute") }
             }
-            if an("supp"), !s.supp.isEmpty { dazu("su", t, zeit("supp", 8 * 60), "Supplements", s.supp.joined(separator: ", "), "planen") }
-            if an("waage"), wt == 0 { dazu("wi", t, zeit("waage", 7 * 60), "Kurz auf die Waage", "Einmal pro Woche reicht für den Trend.", "ich") }
+            if an("supp"), !s.supp.isEmpty { dazu("su", t, zeit("supp", 8 * 60), tx("Supplements|Supplements|Suplementos"), s.supp.joined(separator: ", "), "planen") }
+            if an("waage"), wt == 0 { dazu("wi", t, zeit("waage", 7 * 60), tx("Kurz auf die Waage|Quick weigh-in|Un momento a la báscula"), tx("Einmal pro Woche reicht für den Trend.|Once a week is enough for the trend.|Una vez por semana basta para ver la tendencia."), "ich") }
         }
         if let ab = Profil.ablauf, let w = k.date(byAdding: .day, value: -1, to: ab), w > .now {
-            let c = UNMutableNotificationContent(); c.title = "Test-App läuft morgen ab"; c.body = "Am Laptop mit Sideloadly (oder in Xcode) erneuern. Die App vorher nicht löschen."; c.sound = .default
+            let c = UNMutableNotificationContent(); c.title = tx("Test-App läuft morgen ab|Test app expires tomorrow|La app de prueba vence mañana"); c.body = tx("Am Laptop mit Sideloadly (oder in Xcode) erneuern. Die App vorher nicht löschen.|Renew it on your laptop with Sideloadly (or Xcode). Don't delete the app first.|Renuévala en el computador con Sideloadly (o Xcode). No borres la app antes."); c.sound = .default
             neu.append(.init(identifier: "plan_ablauf", content: c, trigger: UNTimeIntervalNotificationTrigger(timeInterval: w.timeIntervalSinceNow, repeats: false)))
         }
         let fertig = neu
@@ -41,7 +41,7 @@ enum Erinnerungen {
     }
 
     static func pause(_ name: String, _ ende: Date) {
-        let c = UNMutableNotificationContent(); c.title = "Pause vorbei"; c.body = "Weiter mit \(name)."; c.sound = .default; c.userInfo = ["ziel": "training"]; c.interruptionLevel = .active
+        let c = UNMutableNotificationContent(); c.title = tx("Pause vorbei|Rest is over|Se acabó el descanso"); c.body = tx("Weiter mit|Continue with|Sigue con") + " \(name)."; c.sound = .default; c.userInfo = ["ziel": "training"]; c.interruptionLevel = .active
         z.add(.init(identifier: "pause", content: c, trigger: UNTimeIntervalNotificationTrigger(timeInterval: max(1, ende.timeIntervalSinceNow), repeats: false)))
     }
     static func pauseWeg() { z.removePendingNotificationRequests(withIdentifiers: ["pause"]) }

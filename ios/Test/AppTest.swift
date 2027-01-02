@@ -33,7 +33,7 @@ final class AppTest: XCTestCase {
         start.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.62)).press(forDuration: 2.5); sleep(1)
         if tippe(start.buttons["Edit"].firstMatch, "Bearbeiten"), tippe(start.buttons["Add Widget"].firstMatch, "Widget hinzufügen") {
             sleep(3); let s = start.searchFields.firstMatch
-            if tippe(s, "Suche") { s.typeText("Hausi"); sleep(3); bild("t2-suche")
+            if tippe(s, "Suche") { s.typeText("Cami"); sleep(3); bild("t2-suche")
                 start.coordinate(withNormalizedOffset: .init(dx: 0.4, dy: 0.285)).tap(); sleep(3); start.swipeLeft(); sleep(2); bild("t2-galerie")
                 _ = tippe(start.buttons.matching(NSPredicate(format: "label CONTAINS 'Add Widget'")).firstMatch, "Hinzufügen"); sleep(3); bild("t2-widget")
                 start.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.75)).tap(); sleep(2)
@@ -51,7 +51,7 @@ final class AppTest: XCTestCase {
             m.typeText("gibt-es-nicht@example.com")
             let p = app.webViews.secureTextFields.firstMatch
             if tippe(p, "Passwort-Feld") { p.typeText("falsch-1234\n") }
-            _ = tippe(app.webViews.buttons["Anmelden"].firstMatch, "Anmelden"); sleep(8); bild("t3-antwort"); sleep(28); bild("t3-antwort2")
+            _ = tippe(app.webViews.buttons["Sign in"].firstMatch, "Anmelden"); sleep(8); bild("t3-antwort"); sleep(28); bild("t3-antwort2")
         }
     }
     func test4Optionen() {
@@ -97,6 +97,14 @@ final class AppTest: XCTestCase {
         tippeWeb("== 'Heute'", "Heute"); sleep(3); bild("t5-zurueck")
         tippeWeb("== 'Ich'", "Ich"); sleep(6); bild("t5-ich")
     }
+    /// Sprache: Flagge oben, Spanisch wählen, gilt auch auf der zweiten Seite und im Einstellungsblatt.
+    func test5Sprache() {
+        app.launchArguments = ["-healthGefragt", "YES"]; app.launch(); sleep(12)
+        tippeWeb("BEGINSWITH 'Sprache wählen'", "Flagge"); sleep(2); bild("t5-flaggen")
+        tippeWeb("== 'Español'", "Español"); sleep(3); bild("t5-hoy")
+        tippeWeb("== 'Yo'", "Yo"); sleep(6); bild("t5-yo")
+        app.terminate(); app.launchArguments = ["-healthGefragt", "YES", "-ansicht", "optionen"]; app.launch(); sleep(14); bild("t5-ajustes")
+    }
     /// Videos: Probe-Code öffnet ein verschlüsseltes Testbild, der Player muss es wirklich abspielen.
     func test3Video() {
         app.launchArguments = ["-healthGefragt", "YES"]; app.launch(); sleep(12)
@@ -110,6 +118,6 @@ final class AppTest: XCTestCase {
         app.launchArguments = ["-healthGefragt", "YES", "-abgemeldet", "YES"]; app.launch(); sleep(10)
         _ = tippe(app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS 'Google'")).firstMatch, "Google-Knopf", 20); sleep(9); bild("t9-safari")
         let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
-        if tippe(safari.webViews.buttons["Mit Google anmelden"].firstMatch, "Knopf im Browser", 40) { sleep(6); bild("t9-google"); sleep(14); bild("t9-google2") }
+        if tippe(safari.webViews.buttons["Sign in with Google"].firstMatch, "Knopf im Browser", 40) { sleep(6); bild("t9-google"); sleep(14); bild("t9-google2") }
     }
 }

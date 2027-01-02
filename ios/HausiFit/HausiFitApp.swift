@@ -56,13 +56,13 @@ struct Leiste: View {
     let f: Farbwelt
     var body: some View {
         HStack(spacing: 0) {
-            knopf("heute", "Heute", "scope"); knopf("training", "Training", "dumbbell.fill")
+            knopf("heute", tx("Heute|Today|Hoy"), "scope"); knopf("training", tx("Training|Training|Entreno"), "dumbbell.fill")
             Button { kern.geh("eintragen") } label: {
                 Image(systemName: "plus").font(.system(size: 25, weight: .bold)).foregroundStyle(f.grund).frame(width: 56, height: 56)
                     .background(RadialGradient(colors: [f.hell, f.a], center: .init(x: 0.5, y: 0.3), startRadius: 2, endRadius: 40), in: Circle())
                     .shadow(color: f.a.opacity(0.6), radius: 14)
-            }.accessibilityLabel("Schnell eintragen").padding(.horizontal, 4)
-            knopf("essen", "Essen", "fork.knife"); knopf("planen", "Planen", "calendar")
+            }.accessibilityLabel(tx("Schnell eintragen|Quick add|Añadir rápido")).padding(.horizontal, 4)
+            knopf("essen", tx("Essen|Food|Comida"), "fork.knife"); knopf("planen", tx("Planen|Plan|Plan"), "calendar")
         }
         .padding(.horizontal, 10).frame(height: 68).glas(f)
         .padding(.horizontal, 14).padding(.bottom, 2)

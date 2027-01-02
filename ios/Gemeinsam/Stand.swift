@@ -9,6 +9,7 @@ struct Stand: Codable, Equatable {
     var tag = "", score = 0, kcal = 0.0, zkcal = 2200.0, p = 0.0, zp = 150.0, water = 0.0, zwater = 2.0
     var steps = 0.0, zsteps = 10000.0, training = "", trainDone = false, trainPlan = false
     var tage: [Int] = [], supp: [String] = [], look = "cami", name = ""
+    var lang: String?   // Sprache der Seiten: de, en oder es. Optional, damit ältere gespeicherte Stände lesbar bleiben
 
     static func heute(_ d: Date = .now) -> String {
         let c = Calendar.current.dateComponents([.year, .month, .day], from: d)
@@ -28,6 +29,13 @@ struct Stand: Codable, Equatable {
     }
     var farbe: Color { Farbwelt(look).a }
 }
+
+/// Texte stehen als „Deutsch|English|Español“, gezeigt wird die Sprache, die in der App gewählt ist.
+func tx(_ s: String) -> String {
+    let t = s.components(separatedBy: "|"), i = ["de": 0, "es": 2][Stand.lesen().lang ?? "en"] ?? 1
+    return i < t.count ? t[i] : t[0]
+}
+var ort: Locale { Locale(identifier: ["de": "de_DE", "es": "es_CO"][Stand.lesen().lang ?? "en"] ?? "en_US") }
 
 struct Farbwelt {
     let a: Color, hell: Color, kalt: Color, grund: Color
@@ -63,6 +71,6 @@ struct WasserIntent: AppIntent {
         ablage.set(offen, forKey: "wasser")
         s.water += 0.25
         s.sichern()
-        return .result(dialog: "0,25 Liter eingetragen. Heute sind es \(s.water.formatted(.number.precision(.fractionLength(0...2)))) Liter.")
+        return .result(dialog: "\(tx("0,25 Liter eingetragen. Liter heute:|0.25 liters added. Liters today:|0,25 litros anotados. Litros hoy:")) \(s.water.formatted(.number.precision(.fractionLength(0...2)).locale(ort)))")
     }
 }

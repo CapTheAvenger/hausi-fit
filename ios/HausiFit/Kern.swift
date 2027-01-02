@@ -114,7 +114,7 @@ import ActivityKit
         case "wasserOk":
             let ids = Set(d["ids"] as? [String] ?? [])
             ablage.set((ablage.array(forKey: "wasser") as? [[String: Any]] ?? []).filter { !ids.contains($0["id"] as? String ?? "") }, forKey: "wasser")
-        case "healthOk": healthText = "Zuletzt übernommen: " + Date.now.formatted(date: .omitted, time: .shortened) + " Uhr"
+        case "healthOk": healthText = tx("Zuletzt übernommen|Last import|Última importación") + ": " + Date.now.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: ort))
         case "anmelden": geh("anmelden")
         case "angemeldet":
             angemeldet = true
@@ -156,7 +156,7 @@ import ActivityKit
         guard angemeldet, !ohneHealth, Health.moeglich, UserDefaults.standard.bool(forKey: "healthGefragt"), UIApplication.shared.applicationState != .background else { return }
         let tage = await Health.shared.lesen(tage: 7)
         guard !tage.isEmpty, let j = try? JSONSerialization.data(withJSONObject: tage), let s = String(data: j, encoding: .utf8) else {
-            healthText = "Noch keine Werte gefunden. Prüf die Rechte in der Health-App."; return
+            healthText = tx("Noch keine Werte gefunden. Prüf die Rechte in der Health-App.|No values found yet. Check the permissions in the Health app.|Aún no hay datos. Revisa los permisos en la app Salud."); return
         }
         js(zentrale, "window.hausiHealth&&hausiHealth(\(s))")
     }

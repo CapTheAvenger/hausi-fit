@@ -5,6 +5,9 @@ l=[x for x in s.split('\n') if re.match(r'\s*const DATA\s*=',x)][0]; d=json.load
 T=lambda k:re.search(r'\b'+k+r':"([^"]*)"',s).group(1)
 spl={x['id']:[[T(q['nameKey']),[[z['exercise'],z['set'],z['rep']] for z in q['slots']]] for q in x['days']] for x in d['splits']}
 exn={k:v['name'] for k,v in d['exercises'].items()}
+ct=json.loads([x for x in s.split('\n') if x.startswith('const CT = ')][0][11:].strip().rstrip(';'))
+T3=lambda k:re.findall(r'\b'+k+r':"([^"]*)"',s)[:3]   # Reihenfolge in I18N: de, en, es
+EXU='\n'.join(sorted({'¦'.join([n,ct[n]['en'],ct[n]['es']]) for n in exn.values() if n in ct}|{'¦'.join(t) for x in d['splits'] for q in x['days'] for t in [T3(q['nameKey'])] if len(t)==3}|{'¦'.join(y.split(' · ')[-1] for y in t) for x in d['splits'] for q in x['days'] for t in [T3(q['nameKey'])] if len(t)==3}))
 K=[('brust','Brust'),('nacken','Nacken|Oberer Trapez'),('schulter','Schulter'),('trizeps','Trizeps'),('bizeps','Bizeps|Brach'),('ruecken','Latissimus|Rücken|rücken|Trapez'),('quad','ordere Oberschenkel|Rectus'),('ham','intere Oberschenkel'),('po','Gesäß'),('waden','waden|Schollen'),('bauch','auchm|Hüftb')]
 def mus(t):
     o=[]
@@ -18,7 +21,7 @@ mm={k:mus(v.get('muskel','')) for k,v in d['exercises'].items()}
 print('ohne Muskel:',[k for k,v in mm.items() if not v])
 cfg=re.search(r'firebaseConfig = (\{.*?\});',s,re.S).group(1)
 J=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
-o=open('/home/claude/hausi-fit/werkstatt/vorlage.html',encoding='utf8').read().replace('__SPL__',J(spl)).replace('__EXN__',J(exn)).replace('__MUS__',J(mm)).replace('__STEP__',J({k:v['step'] for k,v in d['exercises'].items() if v.get('step') and v['step']!=2.5})).replace('__CFG__',re.sub(r'\s*\n\s*','',cfg))
+o=open('/home/claude/hausi-fit/werkstatt/vorlage.html',encoding='utf8').read().replace('__SPL__',J(spl)).replace('__EXN__',J(exn)).replace('__EXU__',J(EXU)).replace('__MUS__',J(mm)).replace('__STEP__',J({k:v['step'] for k,v in d['exercises'].items() if v.get('step') and v['step']!=2.5})).replace('__CFG__',re.sub(r'\s*\n\s*','',cfg))
 # Körper-Hologramm auch für Hausi Fit bereitstellen (gleicher Code, eine Quelle)
 Q=o.split('\n');von=next(i for i,x in enumerate(Q) if x.startswith('const rgb='));bis=next(i for i,x in enumerate(Q) if x.startswith('const PTS='));kv=next(i for i,x in enumerate(Q) if x.startswith('const lerp='));kb=next(i for i,x in enumerate(Q) if x.startswith('const sicht='))
 kp='/* Erzeugt von werkstatt/bau.py aus vorlage.html, nicht von Hand ändern. */\n(()=>{const MUS='+J(mm)+";\nconst ruhig=matchMedia('(prefers-reduced-motion:reduce)'),cv={b:null,w:null};let FC={},glow=new Set,weak=new Set,mx=0,my=0,wp=0,last=0,lief=0;\n"+'\n'.join(Q[von:bis]+Q[kv:kb])+"""

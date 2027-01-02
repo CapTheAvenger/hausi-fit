@@ -227,10 +227,10 @@ details.acc .accbody{padding:0 14px 12px}
 /* Login */
 #login{
   position:fixed; inset:0; z-index:100; background:var(--bg);
-  display:none; align-items:center; justify-content:center; padding:20px;
+  display:none; overflow:auto; padding:calc(20px + var(--st,env(safe-area-inset-top,0px))) 20px calc(20px + var(--sb,env(safe-area-inset-bottom,0px)));
 }
 #login.open{display:flex}
-.loginbox{width:100%; max-width:380px}
+.loginbox{width:100%; max-width:380px; margin:auto}
 .loginbox h1{font-size:26px; text-align:center; margin:0 0 4px}
 .loginbox .sub{text-align:center; color:var(--muted); font-size:14px; margin-bottom:22px}
 .loginbox .fld{margin-bottom:10px}
@@ -262,14 +262,14 @@ details.acc .accbody{padding:0 14px 12px}
 .pickchip.must{background:#b8860b;border-color:#e2a400;color:#fff}
 .mdetrow td{background:var(--surface2);font-size:12px;padding:8px 10px}
 </style>
-<link rel="stylesheet" href="oeko/schrift.css"><link rel="stylesheet" href="oeko/rahmen.css?v=72548a53"><link rel="stylesheet" href="oeko/haut.css?v=72548a53"><link rel="stylesheet" href="oeko/cami.css?v=72548a53">
+<link rel="stylesheet" href="oeko/schrift.css"><link rel="stylesheet" href="oeko/rahmen.css?v=fc0e9375"><link rel="stylesheet" href="oeko/haut.css?v=fc0e9375"><link rel="stylesheet" href="oeko/cami.css?v=fc0e9375">
 <link rel="apple-touch-icon" href="zentrale/icon.png"><link rel="icon" href="zentrale/icon.png">
-<script src="oeko/rahmen.js?v=72548a53"></script><script src="oeko/koppel.js?v=72548a53"></script><script src="oeko/pakete.js?v=72548a53"></script><script src="oeko/koerper.js?v=72548a53"></script>
+<script src="oeko/rahmen.js?v=fc0e9375"></script><script src="oeko/koppel.js?v=fc0e9375"></script><script src="oeko/pakete.js?v=fc0e9375"></script><script src="oeko/koerper.js?v=fc0e9375"></script>
 </head>
 <body>
 <header class="app">
   <div><h1 id="titel">Hausi Fit</h1><div class="hsub" id="hsub"></div></div>
-  <div class="hbtns"><button class="hbtn" id="ichbtn" data-geh="ich"></button></div>
+  <div class="hbtns"><span id="hspr"></span><button class="hbtn" id="ichbtn" data-geh="ich"></button></div>
 </header>
 <nav class="tabbar" id="tabbar" aria-label="Bereiche"></nav>
 <div class="unter" id="unter" role="group" aria-label="Unterbereiche"></div><div class="unter" id="unter2" role="group" aria-label="Auswahl"></div>
@@ -288,6 +288,7 @@ details.acc .accbody{padding:0 14px 12px}
 <div id="login">
   <div class="loginbox">
     <h1 id="loginH">CamiFit4U</h1>
+    <div class="spkopf" id="loginSp"></div>
     <div class="sub" id="loginSub"></div>
     <button class="gbtn" id="googleBtn" onclick="doGoogle()">
       <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.2 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.2 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.6 39.6 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C41 35.4 44 30.2 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>
@@ -323,7 +324,7 @@ ziel_btn:"Als Tagesziele in „Heute“ übernehmen", ziel_ok:"Tagesziele übern
   guest_note:"Alles läuft lokal auf diesem Gerät. Ein Konto brauchst du erst, wenn deine Daten den Handywechsel überleben sollen – kannst du jederzeit später anlegen.",
   dash_hi_name:"Hi {n} 👋",
   su0_title:"Willkommen",
-  su0_sub:"Fünf kurze Schritte, dann steht dein Plan. Die Reihenfolge ist die aus deinem Kurs.",
+  su0_sub:"Fünf kurze Schritte, dann steht dein Plan.",
   su0_name:"Wie heißt du?",
   su0_ph:"Dein Name",
   su0_goal:"Was ist dein Ziel?",
@@ -653,7 +654,7 @@ ziel_btn:"Use as daily targets in Today", ziel_ok:"Daily targets saved", u_plan:
   guest_note:"Everything runs locally on this device. You only need an account if your data should survive a change of phone – you can create one any time.",
   dash_hi_name:"Hi {n} 👋",
   su0_title:"Welcome",
-  su0_sub:"Five short steps and your plan is ready. The order is the one from your course.",
+  su0_sub:"Five short steps and your plan is ready.",
   su0_name:"What is your name?",
   su0_ph:"Your name",
   su0_goal:"What is your goal?",
@@ -982,8 +983,8 @@ ziel_btn:"Usar como objetivos diarios en Hoy", ziel_ok:"Objetivos guardados", u_
   guest_start:"Empezar sin cuenta",
   guest_note:"Todo funciona localmente en este dispositivo. Solo necesitas una cuenta si tus datos deben sobrevivir a un cambio de móvil; puedes crearla cuando quieras.",
   dash_hi_name:"¡Hola {n}! 👋",
-  su0_title:"Bienvenido",
-  su0_sub:"Cinco pasos breves y tu plan está listo. El orden es el de tu curso.",
+  su0_title:"¡Te damos la bienvenida!",
+  su0_sub:"Cinco pasos breves y tu plan está listo.",
   su0_name:"¿Cómo te llamas?",
   su0_ph:"Tu nombre",
   su0_goal:"¿Cuál es tu objetivo?",
@@ -1329,7 +1330,7 @@ function loadDemoData(){
 }
 function defaultState(withDemo){
   return {
-    lang:'de', theme:'auto', split:'split4', dayIdx:0, fav:null, ts:0, rirOn:false, restOn:true, steps:{},
+    lang:'en', theme:'auto', split:'split4', dayIdx:0, fav:null, ts:0, rirOn:false, restOn:true, steps:{},
     name:'', guest:false, setup:{done:false, step:0},
     sel:{}, ex: withDemo ? seedEx() : {}, custom:{},
     meas: withDemo
@@ -1514,6 +1515,7 @@ document.addEventListener('visibilitychange', async ()=>{
 /* ---- Login UI ---- */
 let authMode = 'login';
 function renderLogin(){
+  document.getElementById('loginSp').innerHTML = `<h2>${esc(RA.sprText())}</h2>${RA.wahl()}`;
   document.getElementById('loginSub').textContent = t('login_sub');
   document.getElementById('googleBtnTxt').textContent = t('google_login');
   document.getElementById('orsep').textContent = t('or');
@@ -1736,7 +1738,7 @@ function renderSetup(){
   const inp=(id,lab,val,step,extra)=>`<div class="fld"><label for="su_${id}">${esc(lab)}</label>
     <input id="su_${id}" type="number" inputmode="decimal" step="${step||1}" min="0" value="${val}"
       onchange="${id==='weight'?'setCalcWeight(+this.value);renderHome()':'S.calc.'+id+'=+this.value;save();renderHome()'}" ${extra||''}></div>`;
-  let h = `<div style="display:flex;gap:4px;margin:14px 2px 10px">
+  let h = (st===0?RA.wahl():'')+`<div style="display:flex;gap:4px;margin:14px 2px 10px">
     ${[0,1,2,3,4].map(i=>`<div style="flex:1;height:4px;border-radius:2px;background:${i<=st?'var(--accent)':'var(--rule,rgba(128,128,128,.25))'}"></div>`).join('')}
   </div>`;
   if(st===0){
@@ -3745,7 +3747,9 @@ function renderMore(){
   TEIL.konto = h;
   document.getElementById('v-more').innerHTML = TEIL[activeTab] ?? h;
 }
-function setLang(l){ S.lang=l; save(); renderAll(); }
+function setLang(l){ RA.sprache(l); }
+/* Auf der Anmeldeseite nur anzeigen, nicht speichern: sonst wäre der Stand hier neuer als der im Konto */
+window.neueSprache=l=>{ S.lang=l; if(cloudUser ? bereit : S.guest) save(); closeModal(); renderAll(); };
 function setTheme(th){
   S.theme=th; save();
   renderAll();
@@ -3796,9 +3800,10 @@ const einrichten=()=>S.setup && !S.setup.done;
 const jetzt=()=>UNTER[BER[activeTab]]().find(u=>u[0]===activeTab && (!u[3] || u[3]===S.foodTab)) || [activeTab];
 function renderTabs(){
   const b=BER[activeTab], nav=document.getElementById('tabbar'), z=document.getElementById('unter');
-  window.SPRACHE=S.lang;
+  S.lang=RA.sp(S.lang);
   nav.innerHTML=RA.leiste(b); nav.hidden=z.hidden=!!einrichten();
   document.getElementById('titel').textContent=einrichten()?APPNAME():RA.N[b][RA.L()];
+  document.getElementById('hspr').innerHTML=einrichten()?'':RA.flagge();
   const i=document.getElementById('ichbtn'); i.innerHTML=RA.ic('ich'); i.setAttribute('aria-label',RA.N.ich[RA.L()]); i.setAttribute('aria-pressed',b==='ich'); i.hidden=!!einrichten();
   const z2=document.getElementById('unter2'); z2.innerHTML='';
   if(RA.cami()){   /* oben fünf feste Ziele, darunter nur bei Bedarf eine kleine Auswahl */
@@ -3816,6 +3821,7 @@ function renderTabs(){
   const e=z.querySelector('[aria-pressed=true]'); if(e) z.scrollLeft=e.offsetLeft-z.clientWidth/2+e.offsetWidth/2;
 }
 function showTab(id){
+  S.lang=RA.sp(S.lang);
   if(!BER[id]) id='train';
   if(einrichten()) id='home';
   activeTab=id;
@@ -3857,7 +3863,7 @@ function ausAdresse(h){ const m=(typeof h==='string'?h:location.hash).match(/^#(
 window.addEventListener('hashchange',ausAdresse);
 function farbwelt(){ const z=ZD(); RA.setzLook(z); }
 function renderAll(){
-  farbwelt();
+  farbwelt(); S.lang=RA.sp(S.lang);
   const dateStr = new Date().toLocaleDateString(S.lang==='de'?'de-DE':(S.lang==='es'?'es-ES':'en-US'),{weekday:'long', day:'numeric', month:'long'});
   document.getElementById('hsub').innerHTML = `<span class="syncdot ${syncState==='ok'?'ok':(syncState==='err'?'err':'')}" id="syncdot"></span>` + esc(dateStr);
   document.documentElement.lang=S.lang; document.title=document.getElementById('loginH').textContent=APPNAME(); { const k=document.getElementById('schauBtn'); k.textContent=['Erst umsehen und Pakete ansehen','Look around and see plans','Mirar primero y ver los planes'][RA.L()]; k.hidden=!RA.cami(); } renderLogin(); showTab(activeTab);
@@ -3956,7 +3962,7 @@ try{
       }
     },
     signInToken: (i) => signInWithCredential(auth, GoogleAuthProvider.credential(i)),
-    resetPw: (e) => sendPasswordResetEmail(auth, e),
+    resetPw: (e) => { auth.languageCode = window.SPRACHE; return sendPasswordResetEmail(auth, e); },
     signOut: () => signOut(auth),
   };
   if(!nativ) getRedirectResult(auth).catch(()=>{});

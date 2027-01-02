@@ -1,11 +1,11 @@
 {
- "nr": 1798848311,
+ "nr": 1798876654,
  "bruecke": 1,
  "dateien": {
-  "index.html": "26438e48012994ea342d2181256618eb2c47ef2889b131b4b8853386a9a284d4",
+  "index.html": "ae519d1cb358b67cb034c98ed43d924ea5e3acd00abae13040625c406845d439",
   "camifit/camila-avatar.jpg": "f027e8471bf05e36ac2d58395d861247c113bb3076ad7e99aa841461c70717ee",
   "camifit/camila-hero.jpg": "d775fc52b595d8a2d8195fd4dab9d0764b7af66ad802ca4bd1813cb06bc50b3f",
-  "camifit/index.html": "791bcbba8d498dc0b28311dfed3e3ad202cb51aff81d70c773fd6162cfef2d69",
+  "camifit/index.html": "0b4dab039b10dc45f8c2fca169862ef91e7f488b343b122e7d6d53bc00cf3e7d",
   "camifit/inhalt.js": "4602bb590e114d4d4c82bdd8c26ba76a38772863727e1fdbf3bcff181daf3d98",
   "camifit/p/fo1.jpg": "4d5205212b214b2a14dc7bafb885753523475fdc901d6082b3669fc2e3bb4aa7",
   "camifit/p/fo2.jpg": "42e873421dc9b5be0e432c0b487473dd8128626c98a38612bbe0cb4944def9f2",
@@ -37,11 +37,11 @@
   "oeko/hls-LICENSE.txt": "ca8773cf798c7ed997d4dd7c8e23c348699f8d5b7462636694cc14de6cda12db",
   "oeko/hls.js": "f842644402736c6834c3b470acdc60e5114bfb8278b9aabeb1c0446dc0e9f5c3",
   "oeko/koerper.js": "abe2be6e74d3018ccb8695b3ad5994d26b71f7a50111bd5cd0c9e3c862cf6be8",
-  "oeko/koppel.js": "cedd871715cbb8dde0d1e4fceccbd4d5ce638a1b3de595f2106b613149f6b54e",
+  "oeko/koppel.js": "55fb59a7cf812b81cc7084e3363f5a894678c2d755571d7bed70b89bd23ebd07",
   "oeko/kurs.js": "58f71cd30f76cfbd8e6cf7896cd74103ab6e1b6350d7638ec8ea1c547150bfa0",
   "oeko/pakete.js": "3e05872eda1484871220f9a9a1f2ea41bb414d6522c26a7a965787651f33f1c1",
   "oeko/rahmen.css": "40ab4da074536923c8a517339c5d1e12a95c36e7474349c38638d8633d40eac0",
-  "oeko/rahmen.js": "c8802cc25da417380b517ba17612ddd4869f89355caa933e155c78b3d97616e6",
+  "oeko/rahmen.js": "101088fbeabae387953e8360b7fa6b4bd81323818aca22b07c9159492c755919",
   "oeko/schrift.css": "b5b91f4c6b13a31f6894a6f75aa01bc9e38fc8e871023d0ec779932b54619c94",
   "oeko/schrift/OFL-AbrilFatface.txt": "4e65e75d5b12be85144934d41e8a1895c14600ff6f56467d46acf73440adf0e0",
   "oeko/schrift/OFL-Oxanium.txt": "fe17c0f2581d71b4e1ea7e636e7f4877c29223e11bb1dd1a871e8c3f2a86336b",
@@ -58,8 +58,9 @@
   "oeko/schrift/sa400.woff2": "363e8e8f648d20c9cfac8b3f156f12bab51395218f653aadb1df50f08b6860c7",
   "oeko/schrift/sa500.woff2": "b0ecc22044dde3a0e8b0979487f4d8dbd7367cdd1dc172277401b1a9ad7b8532",
   "oeko/schrift/sa600.woff2": "46d5e23665df2d749b780bb62b6082feb6c9595f822c61fcc6d473478972b9e8",
-  "zentrale/app.js": "86bd71735fc12468499b4b63160f8371c07ba0d103a102603a06f134c7ba8840",
+  "oeko/uez.js": "bb9df414b137b86f55cb3f90dba50d0221d25029e88d4f5a67a8c788435fcd22",
+  "zentrale/app.js": "d589438a5e84a283bfc73565635491afd1aab00421c49357b18a17782b9c17c0",
   "zentrale/icon.png": "c3416c783df058fdb1bbf9598c6c993a962e68a9b3d8dd2ff5b7d72a33768ecf",
-  "zentrale/index.html": "2c7a15ae5655135d3faca3ad0f64e4028f316e43711c9926eab2c7278c0091a1"
+  "zentrale/index.html": "90b0002914d9e55fc9a410af83fde1f85e5851a31ff3e5ff1e587dc93cb87083"
  }
 }

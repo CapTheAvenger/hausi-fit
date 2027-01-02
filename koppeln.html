@@ -1,23 +1,27 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
-<title>CamiFit4U: In der App anmelden</title><link rel="stylesheet" href="oeko/schrift.css"><link rel="icon" href="zentrale/icon.png">
-<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:#EFE8DD;color:#2B2522;font:17px/1.5 Poppins,system-ui,sans-serif;text-align:center}
+<title>CamiFit4U</title><link rel="stylesheet" href="oeko/schrift.css"><link rel="icon" href="zentrale/icon.png">
+<style>*{box-sizing:border-box}:root{--pan:#FBF9F5;--ink:#2B2522;--line:#2b252229;--a:#9A5630;--low:#EFD3BE80}#spr{position:fixed;right:14px;top:calc(12px + env(safe-area-inset-top,0px))}#spr button{display:flex;gap:7px;align-items:center;width:auto;min-height:44px;padding:4px 12px;background:#FBF9F5;border:1px solid #2b252229;font-size:14px}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:#EFE8DD;color:#2B2522;font:17px/1.5 Poppins,system-ui,sans-serif;text-align:center}
 main{max-width:380px;display:grid;gap:16px;justify-items:center}h1{font:400 32px/1.12 'Abril Fatface',Georgia,serif;margin:0}p{margin:0;color:#5E5249;overflow-wrap:anywhere}.wm{font:400 22px 'Abril Fatface',Georgia,serif;color:#9A5630}
 button,a.k{width:100%;min-height:54px;display:grid;place-items:center;border:1px solid transparent;border-radius:14px;background:#D4936A;color:#2B2522;font:600 17px Poppins,sans-serif;text-decoration:none;cursor:pointer;padding:8px 14px}button.s2,a.s2{background:none;border-color:#2b252240;font-weight:500}button:disabled{opacity:.5}
 #f{color:#A3392A;min-height:1.5em}[hidden]{display:none!important}:focus-visible{outline:3px solid #9A5630;outline-offset:3px}.s{font-size:15px}</style></head>
-<body><main><div class="wm">CamiFit4U</div><h1 id="h">In der App anmelden</h1><p id="p">Einen Moment …</p>
-<button id="d" type="button" hidden>Mit diesem Konto in die App</button><a class="k" id="sf" hidden>In Safari weitermachen</a><button id="g" type="button" hidden>Mit Google anmelden</button><a class="k" id="z" hidden>Zurück zur App</a><p id="f" role="alert"></p>
-<p class="s" id="s">Nur weitermachen, wenn du gerade in der App auf den Google-Knopf getippt hast.</p></main>
-<script src="oeko/koppel.js"></script>
+<body><div id="spr"></div><main><div class="wm">CamiFit4U</div><h1 id="h" data-t="In der App anmelden|Sign in to the app|Entrar en la app">In der App anmelden</h1><p id="p" data-t="Einen Moment …|One moment …|Un momento …">Einen Moment …</p>
+<button id="d" type="button" hidden data-t="Mit diesem Konto in die App|Open the app with this account|Entrar a la app con esta cuenta">Mit diesem Konto in die App</button><a class="k" id="sf" hidden data-t="In Safari weitermachen|Continue in Safari|Continuar en Safari">In Safari weitermachen</a><button id="g" type="button" hidden data-t="Mit Google anmelden|Sign in with Google|Entrar con Google">Mit Google anmelden</button><a class="k" id="z" hidden data-t="Zurück zur App|Back to the app|Volver a la app">Zurück zur App</a><p id="f" role="alert"></p>
+<p class="s" id="s" data-t="Nur weitermachen, wenn du gerade in der App auf den Google-Knopf getippt hast.|Only continue if you just tapped the Google button in the app.|Continúa solo si acabas de tocar el botón de Google en la app.">Nur weitermachen, wenn du gerade in der App auf den Google-Knopf getippt hast.</p></main>
+<script src="oeko/rahmen.js"></script><script src="oeko/koppel.js"></script>
 <script type="module">
 import{start,fluechtig,GoogleAuthProvider,signInWithPopup}from'./oeko/fb.js';
+// Texte als 'Deutsch|English|Español', bleiben am Element und wechseln mit der Flagge
+const zeig=e=>e.textContent=(e.dataset.t||'').split('|')[RA.L()]??'',alle=()=>{document.querySelectorAll('[data-t]').forEach(zeig);$('spr').innerHTML=RA.flagge()};
+Object.defineProperty(HTMLElement.prototype,'txt',{set(t){this.dataset.t=t;zeig(this)}});
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.hash.slice(1)),k=q.get('k')||'',s=q.get('s')||'';
+{const l=q.get('l');let g='';try{g=localStorage.getItem('cfsprache')}catch{}if(['de','en','es'].includes(l))try{localStorage.setItem('cfsprache',l)}catch{}if(l||g)RA.sp(l)}window.neueSprache=alle;alle();
 const frei=(q.get('frei')||'').toUpperCase().replace(/[^0-9A-Z]/g,'');
 if(frei.length==20){ // Freischalt-Link für Camilas Videos: merkt den Code in diesem Browser und reicht ihn an die App weiter
  try{localStorage.setItem('cfcode',frei)}catch{}
- history.replaceState(null,'',location.pathname);document.title='CamiFit4U: Videos freischalten';$('h').textContent='Videos freischalten';$('p').textContent='In diesem Browser ist alles offen. Für die App auf dem iPhone tippe auf den Knopf.';$('s').hidden=true;
- $('z').textContent='In der App freischalten';$('z').href='hausifit://health/#health=VIDEO.'+frei;$('z').hidden=false;$('sf').className='k s2';$('sf').textContent='Hier im Browser ansehen';$('sf').href='camifit/index.html#kurse';$('sf').hidden=false}
-else if(!/^[\w-]{43}$/.test(k)||!/^[\w-]{16}$/.test(s)){$('p').textContent='Diese Seite öffnest du über den Google-Knopf in der App.';$('s').hidden=true}
+ history.replaceState(null,'',location.pathname);$('h').txt="Videos freischalten|Unlock videos|Activar videos";$('p').txt="In diesem Browser ist alles offen. Für die App auf dem iPhone tippe auf den Knopf.|Everything is unlocked in this browser. For the iPhone app, tap the button.|En este navegador ya está todo activado. Para la app del iPhone, toca el botón.";$('s').hidden=true;
+ $('z').txt="In der App freischalten|Unlock in the app|Activar en la app";$('z').href='hausifit://health/#health=VIDEO.'+frei;$('z').hidden=false;$('sf').className='k s2';$('sf').txt="Hier im Browser ansehen|Watch here in the browser|Ver aquí en el navegador";$('sf').href='camifit/index.html#kurse';$('sf').hidden=false}
+else if(!/^[\w-]{43}$/.test(k)||!/^[\w-]{16}$/.test(s)){$('p').txt="Diese Seite öffnest du über den Google-Knopf in der App.|Open this page with the Google button in the app.|Esta página se abre con el botón de Google en la app.";$('s').hidden=true}
 else{const CFG={
   apiKey: "AIzaSyDYhquqdbn5fV3kmyZUy9K0xZYmXmbZ8No",
   authDomain: "hausi-fit.firebaseapp.com",
@@ -25,21 +29,21 @@ else{const CFG={
   storageBucket: "hausi-fit.firebasestorage.app",
   messagingSenderId: "1035964548183",
   appId: "1:1035964548183:web:0f006faf79a759484e0f12"
-},auth=fluechtig(CFG),hier=start(CFG).auth,prov=new GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
-const zurueck=x=>{const u='hausifit://health/#health='+KOPPEL.packen(k,s,x);history.replaceState(null,'',location.pathname);$('h').textContent='Fast geschafft';$('p').textContent='Tippe auf den Knopf. Fragt der Browser nach, erlaube das Öffnen der App.';for(const i of['g','s','d','sf'])$(i).hidden=true;$('f').textContent='';$('z').href=u;$('z').hidden=false;$('z').focus();location.href=u};
+},auth=fluechtig(CFG),hier=start(CFG).auth,prov=new GoogleAuthProvider();auth.languageCode=window.SPRACHE;prov.setCustomParameters({prompt:'select_account'});
+const zurueck=x=>{const u='hausifit://health/#health='+KOPPEL.packen(k,s,x);history.replaceState(null,'',location.pathname);$('h').txt="Fast geschafft|Almost done|Ya casi";$('p').txt="Tippe auf den Knopf. Fragt der Browser nach, erlaube das Öffnen der App.|Tap the button. If the browser asks, allow it to open the app.|Toca el botón. Si el navegador pregunta, permite abrir la app.";for(const i of['g','s','d','sf'])$(i).hidden=true;$('f').txt='';$('z').href=u;$('z').hidden=false;$('z').focus();location.href=u};
 // 1. Wer hier schon angemeldet ist, braucht kein Google-Fenster: Die Anmeldung geht verschlüsselt an die App, die gefragt hat.
 // 2. Chrome auf dem iPhone verliert im Google-Fenster oft den Zustand, deshalb dort zuerst der Weg über Safari.
 // Der Google-Knopf erscheint erst, wenn Firebase bereit ist: Safari erlaubt das Fenster nur direkt nach dem Tippen.
 const warte=a=>Promise.race([a.authStateReady(),new Promise(r=>setTimeout(r,12000))]);await Promise.all([warte(auth),warte(hier)]);
-if(q.get('v')!='2'){$('p').textContent='Deine App ist noch auf dem alten Stand. Schließ sie ganz, öffne sie neu, lass sie eine Minute offen und starte sie noch einmal. Tippe dann wieder auf den Google-Knopf.';$('s').hidden=true}
+if(q.get('v')!='2'){$('p').txt="Deine App ist noch auf dem alten Stand. Schließ sie ganz, öffne sie neu, lass sie eine Minute offen und starte sie noch einmal. Tippe dann wieder auf den Google-Knopf.|Your app is not up to date yet. Close it completely, open it, leave it open for a minute and start it once more. Then tap the Google button again.|Tu app aún no está actualizada. Ciérrala por completo, ábrela, déjala abierta un minuto y vuelve a iniciarla. Después toca otra vez el botón de Google.";$('s').hidden=true}
 else{
 const ich=hier.currentUser,chrome=/CriOS/.test(navigator.userAgent);$('g').hidden=false;
-if(ich){$('p').textContent='Du bist in diesem Browser schon angemeldet als '+(ich.email||'dein Konto')+'.';$('d').hidden=false;$('g').className='s2';$('g').textContent='Anderes Google-Konto nehmen'}
-else $('p').textContent=chrome?'Chrome bricht die Google-Anmeldung auf dem iPhone oft ab. In Safari klappt sie.':'Melde dich mit deinem Google-Konto an.';
-if(chrome&&!ich){$('sf').href='x-safari-'+location.href;$('sf').hidden=false;$('g').className='s2';$('g').textContent='Trotzdem hier versuchen'}
-$('d').onclick=async()=>{$('d').disabled=true;$('f').textContent='';try{await ich.getIdToken(true);zurueck({u:ich.toJSON()})}catch(e){$('d').disabled=false;$('d').hidden=true;$('g').className='';$('g').textContent='Mit Google anmelden';$('f').textContent='Die Anmeldung hier ist abgelaufen. Melde dich noch einmal mit Google an.'}};
-$('g').onclick=async()=>{$('f').textContent='';$('p').textContent='Das Google-Fenster ist offen. Siehst du es nicht, schau in den offenen Tabs nach.';try{const r=await signInWithPopup(auth,prov),c=GoogleAuthProvider.credentialFromResult(r);if(!c?.idToken)throw{code:'kein-token'};
+if(ich){$('p').txt=`Du bist in diesem Browser schon angemeldet als ${ich.email||'dein Konto'}.|You are already signed in on this browser as ${ich.email||'your account'}.|Ya iniciaste sesión en este navegador como ${ich.email||'tu cuenta'}.`;$('d').hidden=false;$('g').className='s2';$('g').txt="Anderes Google-Konto nehmen|Use another Google account|Usar otra cuenta de Google"}
+else $('p').txt=chrome?"Chrome bricht die Google-Anmeldung auf dem iPhone oft ab. In Safari klappt sie.|Chrome often cancels Google sign-in on the iPhone. It works in Safari.|En el iPhone, Chrome suele cancelar el ingreso con Google. En Safari sí funciona.":"Melde dich mit deinem Google-Konto an.|Sign in with your Google account.|Entra con tu cuenta de Google.";
+if(chrome&&!ich){$('sf').href='x-safari-'+location.href;$('sf').hidden=false;$('g').className='s2';$('g').txt="Trotzdem hier versuchen|Try here anyway|Intentar aquí de todos modos"}
+$('d').onclick=async()=>{$('d').disabled=true;$('f').txt='';try{await ich.getIdToken(true);zurueck({u:ich.toJSON()})}catch(e){$('d').disabled=false;$('d').hidden=true;$('g').className='';$('g').txt="Mit Google anmelden|Sign in with Google|Entrar con Google";$('f').txt="Die Anmeldung hier ist abgelaufen. Melde dich noch einmal mit Google an.|The sign-in here has expired. Please sign in with Google again.|La sesión de este navegador venció. Entra otra vez con Google."}};
+$('g').onclick=async()=>{$('f').txt='';$('p').txt="Das Google-Fenster ist offen. Siehst du es nicht, schau in den offenen Tabs nach.|The Google window is open. If you don't see it, check your open tabs.|La ventana de Google está abierta. Si no la ves, revisa tus pestañas.";try{const r=await signInWithPopup(auth,prov),c=GoogleAuthProvider.credentialFromResult(r);if(!c?.idToken)throw{code:'kein-token'};
  zurueck({i:c.idToken})}
- catch(e){const c=''+(e&&e.code);$('f').textContent=c.includes('popup-closed')||c.includes('cancelled')?'Das Google-Fenster wurde geschlossen. Versuch es noch einmal.':c.includes('blocked')?'Dein Browser hat das Google-Fenster blockiert. Erlaube Pop-ups für diese Seite und tippe noch einmal.':c.includes('network')?'Keine Verbindung. Prüf dein Internet und versuch es noch einmal.':'Das hat nicht geklappt ('+c+'). Versuch es noch einmal.'}}}
+ catch(e){const c=''+(e&&e.code);$('f').txt=c.includes('popup-closed')||c.includes('cancelled')?"Das Google-Fenster wurde geschlossen. Versuch es noch einmal.|The Google window was closed. Please try again.|Se cerró la ventana de Google. Intenta otra vez.":c.includes('blocked')?"Dein Browser hat das Google-Fenster blockiert. Erlaube Pop-ups für diese Seite und tippe noch einmal.|Your browser blocked the Google window. Allow pop-ups for this page and tap again.|Tu navegador bloqueó la ventana de Google. Permite las ventanas emergentes de esta página y toca otra vez.":c.includes('network')?"Keine Verbindung. Prüf dein Internet und versuch es noch einmal.|No connection. Check your internet and try again.|Sin conexión. Revisa tu internet e intenta otra vez.":`Das hat nicht geklappt (${c}). Versuch es noch einmal.|That didn't work (${c}). Please try again.|No funcionó (${c}). Intenta otra vez.`}}}
 }
 </script></body></html>

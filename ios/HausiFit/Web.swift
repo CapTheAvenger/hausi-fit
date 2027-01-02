@@ -76,8 +76,8 @@ extension Kern: WKScriptMessageHandler, WKNavigationDelegate, WKUIDelegate {
     func webView(_ w: WKWebView, runJavaScriptConfirmPanelWithMessage t: String, initiatedByFrame f: WKFrameInfo) async -> Bool {
         await withCheckedContinuation { k in
             let a = UIAlertController(title: nil, message: t, preferredStyle: .alert)
-            a.addAction(UIAlertAction(title: "Abbrechen", style: .cancel) { _ in k.resume(returning: false) })
-            a.addAction(UIAlertAction(title: "Ja", style: .destructive) { _ in k.resume(returning: true) })
+            a.addAction(UIAlertAction(title: tx("Abbrechen|Cancel|Cancelar"), style: .cancel) { _ in k.resume(returning: false) })
+            a.addAction(UIAlertAction(title: tx("Ja|Yes|Sí"), style: .destructive) { _ in k.resume(returning: true) })
             guard let v = UIApplication.shared.connectedScenes.compactMap({ ($0 as? UIWindowScene)?.keyWindow?.rootViewController }).first, v.presentedViewController == nil else { return k.resume(returning: false) }
             v.present(a, animated: true)
         }
